@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O metodzie: jak SprawdźKurs liczy wypłaty po podatku</title>
+<meta name="description" content="Jak liczymy kurs efektywny i wypłatę po podatku 12%, skąd bierzemy kursy STS, Fortuny i Superbetu, jak często je odświeżamy. 18+.">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f2f3f5;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--soft:#f1f5f9;--g:#15803d;--b:#1d4ed8;--nav:#0b1220;--y:#facc15}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.in{max-width:820px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#f8fafc}
+.bar1{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.4px;color:#fff;text-decoration:none;display:flex;gap:3px}
+.logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
+.back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
+.age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
+.hd{padding:26px 0 30px}
+.hd h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.8px}
+.hd p{margin:10px 0 0;color:#cbd5e1;max-width:60ch}
+main{padding:22px 0 10px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px}
+h2{margin:0 0 8px;font-size:20px;letter-spacing:-.3px}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.f{background:var(--soft);border-left:4px solid var(--y);border-radius:0 10px 10px 0;padding:10px 14px;font-weight:700;font-variant-numeric:tabular-nums;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px}
+.mut{color:var(--mut);font-size:14px}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Mecze i kupon</a><span class="age">18+</span></div>
+  <div class="hd">
+   <h1>O metodzie</h1>
+   <p>Jak liczymy, ile naprawdę wypłaca kurs po polskim podatku, skąd bierzemy dane i jak często je odświeżamy.</p>
+  </div>
+ </div>
+</header>
+
+<main class="in">
+ <section>
+  <h2>Stan danych</h2>
+  <p id="stan"><span class="live"></span>Sprawdzam, z której godziny są kursy…</p>
+  <p class="mut">Strona metody: wersja z 4 grudnia 2026.</p>
+ </section>
+
+ <section>
+  <h2>1. Kurs efektywny, czyli kurs po podatku</h2>
+  <p>W Polsce od każdego zakładu potrąca się 12% stawki (podatek od gier). Do gry trafia więc 88% tego, co wpłacasz. Dlatego liczymy kurs efektywny:</p>
+  <div class="f">kurs efektywny = kurs × 0,88</div>
+  <p>Przykład: kurs 2,10 przy stawce 30 zł. W grze zostaje 26,40 zł, wypłata to 26,40 × 2,10 = 55,44 zł. Kurs efektywny wynosi 1,85, a nie 2,10.</p>
+  <p>Wszyscy trzej porównywani bukmacherzy potrącają te same 12%. Najwyższy kurs oznacza więc zawsze najwyższą wypłatę. Dlatego na liście meczów wyróżniamy najwyższy kurs, a w kuponie pokazujemy kwoty w złotówkach.</p>
+ </section>
+
+ <section>
+  <h2>2. Kupon AKO: podatek płacisz raz</h2>
+  <p>W kuponie łączonym (AKO) kursy się mnożą, a 12% potrąca się raz, od stawki całego kuponu, nie od każdego zdarzenia.</p>
+  <div class="f">wypłata = stawka × 0,88 × (kurs 1 × kurs 2 × … × kurs n)</div>
+  <p>Wygrana powyżej 2280 zł podlega dodatkowo podatkowi dochodowemu. Kalkulator domyślnie liczy 10% i pozwala wybrać inną stawkę. Promocji „bez podatku” nie wliczamy, bo ich warunki zależą od bukmachera i zmieniają się.</p>
+ </section>
+
+ <section>
+  <h2>3. Liczba na górze strony</h2>
+  <p>Duża kwota na stronie głównej to różnica wypłaty za ten sam kupon u różnych bukmacherów. Liczymy ją zawsze tak samo:</p>
+  <ul>
+   <li>bierzemy 3 najbliższe mecze, które mają kursy u wszystkich trzech bukmacherów;</li>
+   <li>w każdym meczu wybieramy faworyta (typ 1 albo 2 z niższym średnim kursem);</li>
+   <li>liczymy kupon AKO za 30 zł: 30 zł × 0,88 × kurs łączny, osobno u każdego bukmachera;</li>
+   <li>pokazujemy różnicę między najwyższą a najniższą wypłatą.</li>
+  </ul>
+  <p>Kwota zmienia się razem z kursami. To nie jest typ ani zachęta do gry. Pokazujemy tylko, ile kosztuje wybór gorszego kursu.</p>
+ </section>
+
+ <section>
+  <h2>4. Skąd bierzemy kursy</h2>
+  <table>
+   <tr><th>Co</th><th>Jak</th></tr>
+   <tr><td>Bukmacherzy</td><td>STS, Fortuna, Superbet: tylko legalni bukmacherzy z zezwoleniem Ministerstwa Finansów</td></tr>
+   <tr><td>Rozgrywki</td><td>Ekstraklasa i I liga</td></tr>
+   <tr><td>Rynek</td><td>1X2 (wygrana gospodarzy, remis, wygrana gości)</td></tr>
+   <tr><td>Źródło</td><td>Agregator kursów OddsPapi (API), który zapisuje kursy bukmacherów wraz z czasem zmiany</td></tr>
+   <tr><td>Odświeżanie</td><td>W ostatnich 2 godzinach przed meczem co 5 minut, wcześniej co godzinę. Strona przelicza dane co 5 minut.</td></tr>
+   <tr><td>Ruch kursu ▲▼</td><td>Porównanie z kursem sprzed około 12 godzin</td></tr>
+  </table>
+  <p>Co 5 minut sprawdzamy też automatycznie, czy każda drużyna należy do składu swojej ligi. Niezgodność trafia do naszej listy alarmów i jest sprawdzana ręcznie.</p>
+ </section>
+
+ <section>
+  <h2>5. Czego nie robimy</h2>
+  <ul>
+   <li>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</li>
+   <li>Nie dajemy typów i nie obiecujemy wygranej.</li>
+   <li>Nie mamy współpracy afiliacyjnej z żadnym bukmacherem.</li>
+  </ul>
+  <p>Kursy mogą zmienić się w każdej chwili. Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu.</p>
+ </section>
+</main>
+
+<footer>
+ <div class="in">
+  <p class="note"><b>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b></p>
+  <p class="note"><b>18+. Hazard może uzależniać.</b> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
+ </div>
+</footer>
+<script>
+fetch('https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/sk_dane',{method:'POST',headers:{apikey:'sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw','Content-Type':'application/json'},body:'{}'})
+.then(r=>{if(!r.ok)throw 0;return r.json()})
+.then(d=>{const t=new Date(d.pobrano);document.getElementById('stan').innerHTML='<span class="live"></span>Ostatnie kursy w bazie: <b>'+t.toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'</b> · '+d.mecze.length+' nadchodzących meczów · STS, Fortuna, Superbet'})
+.catch(()=>{document.getElementById('stan').textContent='Nie udało się teraz sprawdzić stanu danych.'});
+</script>
+</body>
+</html>
