@@ -351,8 +351,9 @@ function renderSlip(){
   box.hidden=false;
   box.innerHTML='<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek 12% płacisz raz od stawki całego kuponu</p>'+
     ok.map((r,i)=>{const w=payout(s,r.k),d=w-wlo,best=i===0&&hi>lo;
-      return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+BK[r.b]+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
+      return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+BK[r.b]+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(s*(1-(+$('tx').value))*r.k>2280?' · po podatku od wygranej '+zl(s*(1-(+$('tx').value))*r.k-w):'')+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
     per.filter(r=>!r.k).map(r=>'<div class="pw"><span class="n">'+BK[r.b]+'</span><span class="a">–</span><span class="l">brak któregoś typu w ofercie</span></div>').join('')+
+    '<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po 12% od stawki i 10% od wygranej powyżej 2280 zł (jeśli dotyczy)</p>'+
     '<div class="pacts"><button type="button" class="bp" id="gocalc">Sprawdź swój kupon</button><button type="button" class="howk" id="howk" aria-expanded="false">Jak liczymy? ▾</button></div>'+
     '<p class="howp" id="howp" hidden>Wypłata = stawka × 0,88 × kurs łączny u danego bukmachera (kurs łączny to iloczyn kursów wszystkich typów). Podatek 12% od stawki płacisz raz za cały kupon. Od wygranej powyżej 2280 zł dochodzi podatek 10%. Więcej: <a href="/metoda.html">O metodzie</a>.</p>';
   ul.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{slip.splice(+b.dataset.rm,1);save('cm-slip',slip);render()});
