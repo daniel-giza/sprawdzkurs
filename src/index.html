@@ -77,6 +77,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .upd{display:flex;align-items:flex-start;gap:10px;margin:2px 2px 6px;font-size:13.5px;color:var(--mut)}
 .upd b{color:var(--ink)}
 .upd .live{flex:none;margin-top:6px}
+.stale{display:block;margin-top:4px;color:#92400e;font-weight:600}
 .upd.old .live{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.18)}
 .pr0{background:#fff;border:1px solid var(--line);border-left:4px solid var(--y);border-radius:12px;padding:10px 14px;margin:0 0 8px;font-size:14px}
 .pr0 summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;min-height:32px}
@@ -371,7 +372,7 @@ function renderSlip(){
     ok.map((r,i)=>{const w=payout(s,r.k),d=w-wlo,best=i===0&&hi>lo;
       return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+BK[r.b]+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(s*(1-(+$('tx').value))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-(+$('tx').value))*r.k-w):'')+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
     per.filter(r=>!r.k).map(r=>'<div class="pw"><span class="n">'+BK[r.b]+'</span><span class="a">–</span><span class="l">brak któregoś typu w ofercie</span></div>').join('')+
-    '<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł (jeśli dotyczy)</p>'+
+    (DATA&&Date.now()-new Date(DATA.pobrano)>36e5?'<p class="kinfo stale" style="margin:4px 0 0">Kwoty z kursów sprzed ponad godziny. Sprawdź aktualny kurs u bukmachera przed postawieniem.</p>':'')+'<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł (jeśli dotyczy)</p>'+
     '<div class="pacts"><button type="button" class="bp" id="gocalc">Sprawdź swój kupon</button><button type="button" class="howk" id="howk" aria-expanded="false">Jak liczymy? ▾</button></div>'+
     '<p class="howp" id="howp" hidden>Wypłata = stawka × '+MN+' × kurs łączny u danego bukmachera (kurs łączny to iloczyn kursów wszystkich typów). Podatek '+pc(PODATEK.stawka)+' od stawki płacisz raz za cały kupon. Od wygranej powyżej '+PR+' zł dochodzi podatek '+pc(PODATEK.wygrana)+' od całej kwoty. Więcej: <a href="/metoda.html">O metodzie</a>.</p>';
   ul.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{slip.splice(+b.dataset.rm,1);save('cm-slip',slip);render()});
@@ -454,8 +455,8 @@ function refresh(){get().then(d=>{
 }).catch(()=>{if(!DATA)$('list').innerHTML='<p class="note">Nie udało się wczytać kursów.</p>'})}
 function promo(){const p=(DATA&&DATA.promo)||[];$('promo').innerHTML=p.map(x=>'<details class="pr0"><summary><span class="t">Bez podatku</span><span><b>'+esc(BK[x.b]||({'betclic.pl':'Betclic'})[x.b]||x.b.replace(/\.pl$/,''))+'</b>: '+esc(x.k)+'</span><span class="w">Haczyk ›</span></summary><p>'+esc(x.h)+'</p><p>Informacja, nie zachęta do gry. Warunki sprawdzone '+esc(new Date(x.s).toLocaleDateString('pl-PL'))+' w źródłach: '+x.z.map((u,i)=>'<a href="'+esc(u)+'" rel="nofollow noopener" target="_blank">'+(i+1)+'</a>').join(', ')+'. Zawsze czytaj aktualny regulamin bukmachera. Promocji nie wliczamy do porównania kursów.</p></details>').join('')}
 function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Math.round((Date.now()-t)/60000));
-  const e=$('upd');e.classList.toggle('old',min>75);
-  e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · przed meczem co 5 min, w innym czasie co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku</span>'}
+  const e=$('upd');e.classList.toggle('old',min>60);
+  e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · przed meczem co 5 min, w innym czasie co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>'}
 {const sn=document.getElementById('snap');if(sn){try{DATA=JSON.parse(sn.textContent);$('stamp').textContent='Kursy z '+new Date(DATA.pobrano).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' · '+DATA.mecze.length+' meczów · STS, Fortuna, Superbet';upd();promo();render()}catch(e){}}}
 refresh();setInterval(refresh,5*60*1000);setInterval(upd,60*1000);
 }

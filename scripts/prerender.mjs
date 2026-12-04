@@ -3,8 +3,15 @@
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const tpl = readFileSync('src/index.html', 'utf8');
 const data = readFileSync('data.json', 'utf8');
+// Stawki podatku: jedno źródło = tabela cm.podatek (pole "podatek" w sk_dane).
+const pod = JSON.parse(data).podatek;
+let tpl = readFileSync('src/index.html', 'utf8');
+if (pod && [pod.stawka, pod.wygrana, pod.prog].every(Number.isFinite)) {
+  const re = /const PODATEK=\{[^}]*\};/;
+  if (!re.test(tpl)) { console.error('Brak stałej PODATEK w szablonie'); process.exit(1); }
+  tpl = tpl.replace(re, `const PODATEK={stawka:${pod.stawka},wygrana:${pod.wygrana},prog:${pod.prog}};`);
+} else console.warn('Brak pola podatek w danych, zostaje wartość z szablonu');
 const d = JSON.parse(data);
 if (!Array.isArray(d.mecze) || d.mecze.length === 0) { console.error('brak meczow w danych, nie nadpisuje'); process.exit(1); }
 
