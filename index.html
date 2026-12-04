@@ -7,143 +7,154 @@
 <meta name="description" content="Porównanie kursów legalnych bukmacherów (STS, Fortuna, Superbet) po podatku 12%. Kalkulator kuponu i AKO. 18+.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <style>
-/* VOICE: rzeczowy dział graficzny gazety — liczby, nie obietnice
-   IDEA: tablica kursów jak tabela notowań; każdy kurs przeliczony na to, co realnie wypłaci
-   PICTURE: kalkulator wypłaty z dużym wynikiem + lista meczów z paskami kursu efektywnego
-   COLOUR and TYPE: biel, atrament #101418, jedna plama żółci #ffd84a pod kluczową liczbą; Manrope
-   LAYOUT: liczba-teza na górze, kalkulator, potem tabela meczów; stos na telefonie */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#26303a);--y:#ffd84a;--yi:#101418;--card:light-dark(#f6f8fa,#161d24);--best:light-dark(#101418,#ffd84a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Kierunek 1 "Jasny rachunek" (wybór Daniela 3.12): biel, czarne liczby, zieleń tylko przy najlepszej wypłacie,
+   jedna najważniejsza liczba na ekran, kontrast WCAG AA, mobile-first */
+:root{color-scheme:light;--bg:#fff;--ink:#111827;--mut:#374151;--line:#d1d5db;--soft:#f3f4f6;--g:#15803d;--gs:#f0fdf4;--b:#1d4ed8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
-.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px);max-width:1240px;margin:0 auto;border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-decoration:none}.logo span{background:var(--y);color:var(--yi);padding:0 .15em;border-radius:3px}
-.tag{font-size:14px;color:var(--mut)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
-h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance;max-width:20ch}
-h2{font-size:22px;margin:0 0 6px;font-weight:800}
-.lead{color:var(--mut);max-width:62ch;margin:0}
-.slab{background:var(--y);color:var(--yi);padding:0 .18em;border-radius:3px}
-.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
-label{font-size:13px;color:var(--mut);display:block;margin-bottom:4px}
-input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,button:focus{outline:3px solid var(--y);outline-offset:1px}
-.big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;margin:8px 0 2px;white-space:nowrap}
-.brk{font-size:14px;color:var(--mut);margin:0}
-.brk b{color:var(--ink);font-weight:700;white-space:nowrap}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.chip{font:inherit;font-size:14px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.match{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px}
-.mh b{display:block;font-size:16px}.mh span{font-size:13px;color:var(--mut)}
-.outs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.out h3{font-size:13px;margin:0 0 6px;color:var(--mut);font-weight:600}
-.bk{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.6em;align-items:center;gap:6px;font-size:13px;margin:3px 0}
-.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--mut);border-radius:5px}
-.bk.best .bar i{background:var(--best)}.bk.best{font-weight:800}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.gain{font-size:12px;color:var(--mut);margin-top:4px}
-.gain b{color:var(--ink)}
-.note{font-size:13px;color:var(--mut);max-width:80ch}
-footer{border-top:1px solid var(--line)}
-.rg{font-weight:700}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:4px 0 18px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.ctrl fieldset{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.ctrl legend,.ctrl .lb{font-size:12px;color:var(--mut);padding:0;margin-bottom:4px;display:block}
-.ctrl select,.ctrl input{min-height:40px;padding:6px 10px;font-size:14px;width:auto}
-.ctrl input[type=number]{width:5.2em}
-.tick{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer}
-.tick input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--ink)}
-.mv{font-size:11px;margin-left:3px}.up{color:#1a7f4b}.dn{color:#b3261e}
-.bk.off{opacity:.35}
-.add{font:inherit;font-size:12px;margin-top:6px;padding:4px 10px;min-height:32px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.add[aria-pressed=true]{background:var(--y);color:var(--yi);border-color:var(--y);font-weight:700}
-.out.dim{opacity:.35}
-.slip{margin:14px 0 4px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
-.slip ul{list-style:none;margin:6px 0;padding:0}.slip li{display:flex;justify-content:space-between;gap:8px;margin:3px 0}
-.slip li button{font:inherit;font-size:12px;border:0;background:none;color:var(--mut);cursor:pointer;text-decoration:underline;min-height:24px}
-.slipbk{display:grid;grid-template-columns:6em 1fr auto;gap:6px;font-size:13px}.slipbk .best{font-weight:800}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:72px}
+a{color:var(--b)}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:14px 0 10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--ink);text-decoration:none}.logo span{background:var(--b);color:#fff;padding:0 4px;border-radius:3px;margin-left:1px}
+.age{font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:1px 8px}
+.tag{font-size:14px;color:var(--mut);margin:0 0 4px}
+.hero{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0 18px;margin-bottom:16px}
+.hero .lbl{font-size:15px;font-weight:700;margin:0}
+.hero .num{font-size:clamp(48px,14vw,64px);font-weight:800;line-height:1.05;margin:4px 0 6px;letter-spacing:-1px;color:var(--g);font-variant-numeric:tabular-nums}
+.hero .sub{font-size:16px;margin:0}
+.meth{font-size:13px;color:var(--mut);margin:10px 0 0;line-height:1.45}
+.meth b{color:var(--ink)}
+h2{font-size:20px;font-weight:800;margin:20px 0 6px}
+.lead{color:var(--mut);margin:0 0 10px;font-size:14.5px}
+.filters{display:flex;gap:8px;margin:10px 0;overflow-x:auto}
+.chip{font:inherit;font-size:14px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.opts{border:1px solid var(--line);border-radius:12px;margin:0 0 12px}
+details.opts summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:14.5px;min-height:44px;display:flex;align-items:center}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:4px 14px 14px}
+.ctrl fieldset{border:0;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+.lb,.ctrl legend{font-size:13px;color:var(--mut);padding:0;margin-bottom:4px;display:block}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid #6b7280;border-radius:8px;background:#fff;color:var(--ink)}
+.ctrl input[type=number]{width:5.5em}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:1px}
+.tick{display:inline-flex;align-items:center;gap:6px;font-size:14px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.tick input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--g)}
 .count{font-size:13px;color:var(--mut);margin:0 0 8px}
-@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.outs{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+.match{border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;margin:0 0 10px}
+.mt{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}
+.mt span{font-weight:500;font-size:13px;color:var(--mut);white-space:nowrap}
+.grid{display:grid;grid-template-columns:2.2em repeat(3,minmax(0,1fr)) 2.75em;gap:6px;align-items:center}
+.gh{font-size:12px;color:var(--mut);text-align:center}
+.ty{font-weight:800;font-size:15px;text-align:center}
+.o{background:var(--soft);border-radius:8px;text-align:center;padding:7px 2px;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;min-height:40px;display:flex;align-items:center;justify-content:center;gap:2px}
+.o.best{background:var(--g);color:#fff}
+.o.off{opacity:.45}
+.o.none{background:none;color:var(--mut);font-weight:400}
+.mv{font-size:10px}.up{color:#166534}.dn{color:#b91c1c}.o.best .mv{color:#fff}
+.add{font:inherit;font-size:20px;font-weight:700;width:2.75em;min-height:40px;border-radius:8px;border:1px solid #6b7280;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.add[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.gain{font-size:13px;color:var(--mut);margin:6px 0 0}
+.gain b{color:var(--ink)}
+.calc{border:2px solid var(--ink);border-radius:14px;padding:16px;margin:24px 0 8px;scroll-margin-top:12px}
+.calc h2{margin:0 0 10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.row input,.row select{width:100%}
+.big{font-size:clamp(44px,13vw,60px);font-weight:800;line-height:1;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.brk{font-size:14px;color:var(--mut);margin:0}
+.brk b{color:var(--ink);white-space:nowrap}
+.slip{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px}
+.slip ul{list-style:none;margin:6px 0;padding:0}.slip li{display:flex;justify-content:space-between;gap:8px;margin:4px 0}
+.slip li button{font:inherit;font-size:13px;border:0;background:none;color:var(--b);cursor:pointer;text-decoration:underline;min-height:32px}
+.sbk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 6px}
+.sbk b{font-size:18px;font-variant-numeric:tabular-nums}
+.sbk.best{border:2px solid var(--g);background:var(--gs)}
+.btn{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;margin:6px 6px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:15px;text-decoration:none;z-index:5}
+.bar b{font-size:17px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:14px 0 8px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.rg{font-weight:800;color:var(--ink)}
+@media(min-width:760px){body{padding-bottom:0}.bar{display:none!important}}
 </style>
 </head>
 <body>
-<div class="brand"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><span class="tag">Sprawdź, ile naprawdę wypłaca Twój kurs</span></div>
-<header class="band top">
-  <div>
-    <h1 id="headline">Ten sam typ, różna wypłata</h1>
-    <p class="lead" id="sub">Porównujemy kursy legalnych bukmacherów na Ekstraklasie i I lidze po odjęciu podatku 12% od stawki. Liczy się to, co realnie trafi na Twoje konto, a nie kurs na kuponie.</p>
-    <p class="note" id="stamp" style="margin-top:14px"></p>
-  </div>
-  <form class="calc" id="calc" aria-label="Kalkulator wypłaty">
-    <h2>Ile naprawdę dostaniesz</h2>
-    <div class="row">
-      <div><label for="st">Stawka (zł)</label><input id="st" type="number" inputmode="decimal" min="1" step="1" value="50"></div>
-      <div><label for="od">Kurs łączny na kuponie</label><input id="od" type="number" inputmode="decimal" min="1.01" step="0.01" value="3.00"></div>
-    </div>
-    <div class="row">
-      <div><label for="tx">Podatek od stawki</label><select id="tx"><option value="0.12" selected>12% (standard)</option><option value="0">0% (promocja bez podatku)</option></select></div>
-      <div><label for="pit">Podatek od wygranej &gt; 2280 zł</label><select id="pit"><option value="0.10" selected>10%</option><option value="0.15">15%</option></select></div>
-    </div>
-    <p class="brk" style="margin-top:8px">Na konto trafi</p>
-    <p class="big" id="net">0 zł</p>
-    <p class="brk" id="brk"></p>
-    <div class="slip" id="slip" hidden></div>
-  </form>
-</header>
+<div class="wrap">
+<div class="brand"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><span class="age" title="Tylko dla pełnoletnich">18+</span></div>
+<p class="tag">Sprawdź, ile naprawdę wypłaca Twój kurs</p>
 
-<main class="band" style="padding-top:0">
-  <h2>Mecze i najlepsza wypłata</h2>
-  <p class="lead">Pasek pokazuje kurs efektywny, czyli kurs × 0,88. Pogrubiona książka wypłaca najwięcej. Strzałka ▲▼ pokazuje, jak kurs zmienił się w ciągu ostatnich ~12 godzin. Przycisk „Do kuponu” buduje AKO i liczy, która książka wypłaci najwięcej za cały kupon.</p>
-  <div class="filters" role="group" aria-label="Liga">
-    <button class="chip" data-l="all" aria-pressed="true" type="button">Wszystkie</button>
-    <button class="chip" data-l="Ekstraklasa" aria-pressed="false" type="button">Ekstraklasa</button>
-    <button class="chip" data-l="I liga" aria-pressed="false" type="button">I liga</button>
-  </div>
-  <div class="ctrl" id="ctrl">
-    <fieldset id="mybk"><legend>Moje książki (gdzie masz konto)</legend></fieldset>
-    <div><label class="lb" for="sort">Sortuj</label><select id="sort"><option value="t">Po godzinie meczu</option><option value="g">Największa różnica wypłaty</option></select></div>
-    <div><label class="lb" for="mingap">Różnica wypłaty co najmniej</label><select id="mingap"><option value="0">dowolna</option><option value="0.03">3%</option><option value="0.05">5%</option><option value="0.08">8%</option></select></div>
-    <div><span class="lb">Kurs na kuponie od–do</span><input id="kmin" type="number" inputmode="decimal" step="0.05" min="1" placeholder="od" aria-label="Kurs od"> <input id="kmax" type="number" inputmode="decimal" step="0.05" min="1" placeholder="do" aria-label="Kurs do"></div>
-  </div>
-  <p class="count" id="count"></p>
-  <div id="list"><p class="note">Ładuję kursy…</p></div>
-</main>
+<section class="hero" aria-live="polite">
+  <p class="lbl">Ten sam kupon, różna wypłata</p>
+  <p class="num" id="hnum">…</p>
+  <p class="sub" id="hsub">Ładuję kursy STS, Fortuny i Superbetu.</p>
+  <p class="meth" id="hmeth"></p>
+</section>
 
-<footer class="band">
+<h2>Mecze i najlepszy kurs</h2>
+<p class="lead">Zielony kurs wypłaca najwięcej. Strzałka ▲▼ pokazuje zmianę kursu w ciągu ~12 godzin. Przycisk + dodaje typ do kuponu AKO.</p>
+<div class="filters" role="group" aria-label="Liga">
+  <button class="chip" data-l="all" aria-pressed="true" type="button">Wszystkie</button>
+  <button class="chip" data-l="Ekstraklasa" aria-pressed="false" type="button">Ekstraklasa</button>
+  <button class="chip" data-l="I liga" aria-pressed="false" type="button">I liga</button>
+</div>
+<details class="opts"><summary>Filtry i moje książki</summary>
+ <div class="ctrl">
+  <fieldset id="mybk"><legend>Moje książki (gdzie masz konto)</legend></fieldset>
+  <div><label class="lb" for="sort">Sortuj</label><select id="sort"><option value="t">Po godzinie meczu</option><option value="g">Największa różnica wypłaty</option></select></div>
+  <div><label class="lb" for="mingap">Różnica wypłaty co najmniej</label><select id="mingap"><option value="0">dowolna</option><option value="0.03">3%</option><option value="0.05">5%</option><option value="0.08">8%</option></select></div>
+  <div><span class="lb">Kurs od–do</span><input id="kmin" type="number" inputmode="decimal" step="0.05" min="1" placeholder="od" aria-label="Kurs od"> <input id="kmax" type="number" inputmode="decimal" step="0.05" min="1" placeholder="do" aria-label="Kurs do"></div>
+ </div>
+</details>
+<p class="count" id="count"></p>
+<div id="list"><p class="note">Ładuję kursy…</p></div>
+
+<form class="calc" id="calc" aria-label="Kalkulator wypłaty">
+  <h2>Ile naprawdę dostaniesz</h2>
+  <div class="row">
+    <div><label class="lb" for="st">Stawka (zł)</label><input id="st" type="number" inputmode="decimal" min="1" step="1" value="30"></div>
+    <div><label class="lb" for="od">Kurs łączny</label><input id="od" type="number" inputmode="decimal" min="1.01" step="0.01" value="3.00"></div>
+  </div>
+  <div class="row">
+    <div><label class="lb" for="tx">Podatek od stawki</label><select id="tx"><option value="0.12" selected>12%</option><option value="0">0% (promocja)</option></select></div>
+    <div><label class="lb" for="pit">Podatek od wygranej &gt; 2280 zł</label><select id="pit"><option value="0.10" selected>10%</option><option value="0.15">15%</option></select></div>
+  </div>
+  <p class="brk" style="margin-top:6px">Na konto trafi</p>
+  <p class="big" id="net">0 zł</p>
+  <p class="brk" id="brk"></p>
+  <div class="slip" id="slip" hidden></div>
+</form>
+
+<footer>
   <p class="note"><span class="rg">18+. Hazard może uzależniać.</span> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Ta strona nie przyjmuje zakładów i nie daje typów. Pokazuje tylko, ile realnie wypłaca każdy kurs. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
   <p class="note">SprawdźKurs porównuje kursy STS, Fortuny i Superbetu. Kursy odświeżamy automatycznie, przed meczem nawet co kilka minut. Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu. Serwis nie ma współpracy afiliacyjnej z żadnym bukmacherem.</p>
+  <p class="note" id="stamp"></p>
 </footer>
-
+</div>
+<a class="bar" id="bar" href="#calc" hidden></a>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet'};
-const OUT=[['1','1 (gospodarz)'],['X','X (remis)'],['2','2 (gość)']];
+const BKS=Object.keys(BK);
+const OUT=['1','X','2'];
 const TAX=0.88;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n2=v=>v.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
 const zl=v=>n2(v)+' zł';
 const pct=v=>(v*100).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-const dt=s=>{const d=new Date(s);return d.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'})+', '+d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})};
+const dt=s=>{const d=new Date(s);return d.toLocaleDateString('pl-PL',{weekday:'short',day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let DATA=null,league='all';
-let my=load('cm-my',Object.keys(BK));
-let slip=load('cm-slip',[]); // [{id,o}]
+let my=load('cm-my',BKS);
+let slip=load('cm-slip',[]);
 const st=load('cm-flt',{sort:'t',mingap:'0',kmin:'',kmax:''});
 const mid=m=>m.t+'|'+m.h+'|'+m.a;
 
-// Moje książki
-$('mybk').insertAdjacentHTML('beforeend',Object.entries(BK).map(([b,n])=>'<label class="tick"><input type="checkbox" value="'+b+'"'+(my.includes(b)?' checked':'')+'>'+n+'</label>').join(''));
+$('mybk').insertAdjacentHTML('beforeend',BKS.map(b=>'<label class="tick"><input type="checkbox" value="'+b+'"'+(my.includes(b)?' checked':'')+'>'+BK[b]+'</label>').join(''));
 $('mybk').addEventListener('change',()=>{my=[...$('mybk').querySelectorAll('input:checked')].map(i=>i.value);save('cm-my',my);render()});
 ['sort','mingap','kmin','kmax'].forEach(id=>{$(id).value=st[id];$(id).addEventListener('input',()=>{st[id]=$(id).value;save('cm-flt',st);render()})});
 
+function payout(s,od){const tx=+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>2280?g*(1-pit):g}
 function calc(){
   const s=+$('st').value||0, od=+$('od').value||0, tx=+$('tx').value, pit=+$('pit').value;
   const base=s*(1-tx), gross=base*od, pitAmt=gross>2280?gross*pit:0, net=gross-pitAmt, eff=s>0?net/s:0;
@@ -154,66 +165,75 @@ function calc(){
   save('cm-calc',{st:s,od});
   renderSlip();
 }
-function payout(s,od){const tx=+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>2280?g*(1-pit):g}
+
+/* Haczyk (reguła 3.12): AKO 3 zdarzenia × 30 zł, faworyci 3 najbliższych meczów z kursami u wszystkich 3 książek, po podatku 12% od stawki */
+function hook(){
+  const now=Date.now();
+  const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&OUT.every(o=>BKS.every(b=>m.k[o+'|'+b]))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,3);
+  if(ms.length<3){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';return}
+  const picks=ms.map(m=>{const o=['1','2'].reduce((a,c)=>BKS.reduce((s,b)=>s+m.k[c+'|'+b],0)<BKS.reduce((s,b)=>s+m.k[a+'|'+b],0)?c:a);return {m,o}});
+  const per=BKS.map(b=>{const k=picks.reduce((p,x)=>p*x.m.k[x.o+'|'+b],1);return {b,k,w:30*TAX*k}}).sort((a,b)=>b.w-a.w);
+  const hi=per[0],lo=per[per.length-1];
+  $('hnum').textContent='+'+zl(hi.w-lo.w);
+  $('hsub').innerHTML=esc(BK[hi.b])+' wypłaca <b>'+zl(hi.w)+'</b>, '+esc(BK[lo.b])+' <b>'+zl(lo.w)+'</b>';
+  $('hmeth').innerHTML='Metoda: AKO 3 zdarzenia, stawka 30 zł, faworyci 3 najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata po podatku 12% od stawki. To nie jest typ.';
+}
 
 function renderSlip(){
-  const box=$('slip');
-  if(!DATA){box.hidden=true;return}
+  const box=$('slip'),bar=$('bar');
+  if(!DATA){box.hidden=true;bar.hidden=true;return}
   const ms=new Map(DATA.mecze.map(m=>[mid(m),m]));
   slip=slip.filter(x=>ms.has(x.id));
-  if(!slip.length){box.hidden=true;return}
-  const books=my.length?my:Object.keys(BK);
+  if(!slip.length){box.hidden=true;bar.hidden=true;return}
+  const books=my.length?my:BKS;
   const s=+$('st').value||0;
   const per=books.map(b=>{let k=1;for(const x of slip){const v=ms.get(x.id).k[x.o+'|'+b];if(!v)return {b,k:null};k*=v}return {b,k}});
-  const ok=per.filter(r=>r.k),hi=ok.length?Math.max(...ok.map(r=>r.k)):0,lo=ok.length?Math.min(...ok.map(r=>r.k)):0;
+  const ok=per.filter(r=>r.k).sort((a,b)=>b.k-a.k),hi=ok.length?ok[0].k:0,lo=ok.length?ok[ok.length-1].k:0;
   box.hidden=false;
-  box.innerHTML='<b>Twój kupon AKO ('+slip.length+')</b> · podatek 12% płacisz raz, od stawki całego kuponu'+
+  box.innerHTML='<b>Twój kupon AKO ('+slip.length+')</b>, podatek 12% płacisz raz, od stawki całego kuponu'+
     '<ul>'+slip.map((x,i)=>{const m=ms.get(x.id);return '<li><span>'+esc(m.h)+' – '+esc(m.a)+': <b>'+x.o+'</b></span><button type="button" data-rm="'+i+'">usuń</button></li>'}).join('')+'</ul>'+
-    '<div class="slipbk">'+per.map(r=>r.k?'<span class="'+(r.k===hi&&hi>lo?'best':'')+'">'+BK[r.b]+'</span><span>kurs '+n2(r.k)+'</span><span class="'+(r.k===hi&&hi>lo?'best':'')+'">'+zl(payout(s,r.k))+'</span>':'<span>'+BK[r.b]+'</span><span style="grid-column:span 2">brak któregoś typu</span>').join('')+'</div>'+
-    (ok.length>1&&hi>lo?'<p class="brk" style="margin-top:6px">Ten sam kupon: <b>'+BK[ok.find(r=>r.k===hi).b]+'</b> wypłaci o <b>'+zl(payout(s,hi)-payout(s,lo))+'</b> więcej niż najsłabsza książka.</p>':'')+
-    '<button type="button" class="add" id="useslip">Wstaw najlepszy kurs do kalkulatora</button> <button type="button" class="add" id="clrslip">Wyczyść kupon</button>';
+    ok.map(r=>'<div class="sbk'+(r.k===hi&&hi>lo?' best':'')+'"><span>'+BK[r.b]+' · kurs '+n2(r.k)+'</span><b>'+zl(payout(s,r.k))+'</b></div>').join('')+
+    per.filter(r=>!r.k).map(r=>'<div class="sbk"><span>'+BK[r.b]+'</span><span>brak któregoś typu</span></div>').join('')+
+    (ok.length>1&&hi>lo?'<p class="brk" style="margin-top:6px">Ten sam kupon: <b>'+BK[ok[0].b]+'</b> wypłaci o <b>'+zl(payout(s,hi)-payout(s,lo))+'</b> więcej niż najsłabsza książka.</p>':'')+
+    '<button type="button" class="btn" id="useslip">Wstaw najlepszy kurs do kalkulatora</button><button type="button" class="btn" id="clrslip">Wyczyść kupon</button>';
   box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{slip.splice(+b.dataset.rm,1);save('cm-slip',slip);render()});
   $('useslip').onclick=()=>{if(hi){$('od').value=hi.toFixed(2);calc()}};
   $('clrslip').onclick=()=>{slip=[];save('cm-slip',slip);render()};
+  bar.hidden=false;
+  bar.innerHTML='<span>Kupon ('+slip.length+')'+(hi?' · kurs '+n2(hi):'')+'</span><b>'+(hi?zl(payout(s,hi)):'zobacz')+' ›</b>';
 }
 
 function render(){
-  const books=Object.keys(BK).filter(b=>my.includes(b));
+  const books=BKS.filter(b=>my.includes(b));
   const kmin=parseFloat(st.kmin)||0,kmax=parseFloat(st.kmax)||Infinity,mingap=+st.mingap;
-  let maxGap=0,maxGapTxt='';
-  const rows=DATA.mecze.filter(m=>league==='all'||m.l===league).map(m=>{
-    let mg=0,anyIn=false;
-    const outs=OUT.map(([o,name])=>{
-      const all=Object.keys(BK).map(b=>({b,k:m.k[o+'|'+b],p:(m.p||{})[o+'|'+b]})).filter(r=>r.k);
-      const mine=all.filter(r=>books.includes(r.b));
-      if(!all.length)return {html:''};
-      const effs=mine.map(r=>r.k*TAX),hi=effs.length?Math.max(...effs):0,lo=effs.length?Math.min(...effs):0;
-      const top=Math.max(...all.map(r=>r.k*TAX))*1.04,gap=lo>0?hi/lo-1:0;
-      if(gap>mg)mg=gap;
-      if(gap>maxGap){maxGap=gap;maxGapTxt=m.h+' – '+m.a}
-      const bestK=hi/TAX,inR=mine.length&&bestK>=kmin&&bestK<=kmax;if(inR)anyIn=true;
-      const bars=all.map(r=>{const e=r.k*TAX,isMine=books.includes(r.b);
+  const inL=DATA.mecze.filter(m=>league==='all'||m.l===league);
+  const rows=inL.map(m=>{
+    let mg=0,anyIn=false,gtxt='';
+    const lines=OUT.map(o=>{
+      const all=BKS.map(b=>({b,k:m.k[o+'|'+b],p:(m.p||{})[o+'|'+b]}));
+      const mine=all.filter(r=>r.k&&books.includes(r.b));
+      const hi=mine.length?Math.max(...mine.map(r=>r.k)):0,lo=mine.length?Math.min(...mine.map(r=>r.k)):0,gap=lo>0?hi/lo-1:0;
+      if(gap>mg){mg=gap;gtxt=mine.filter(r=>r.k===hi).map(r=>BK[r.b]).join(', ')+' na typ '+o+' wypłaca o '+pct(gap)+' więcej niż najsłabsza książka'}
+      if(mine.length&&hi>=kmin&&hi<=kmax)anyIn=true;
+      const cells=all.map(r=>{
+        if(!r.k)return '<div class="o none">–</div>';
+        const isMine=books.includes(r.b),best=isMine&&r.k===hi&&gap>0;
         const mv=r.p?(r.k>r.p?'<span class="mv up" title="było '+n2(r.p)+'">▲</span>':'<span class="mv dn" title="było '+n2(r.p)+'">▼</span>'):'';
-        return '<div class="bk'+(isMine&&e===hi&&gap>0?' best':'')+(isMine?'':' off')+'"><span>'+esc(BK[r.b])+'</span><span class="bar"><i style="width:'+(e/top*100).toFixed(1)+'%"></i></span><span class="num">'+e.toFixed(2)+mv+'</span></div>'}).join('');
-      const bestNames=mine.filter(r=>r.k*TAX===hi).map(r=>BK[r.b]).join(', ');
-      const g=!mine.length?'<div class="gain">Żadna z Twoich książek nie ma tego kursu</div>':gap>0?'<div class="gain"><b>'+esc(bestNames)+'</b> wypłaca o '+pct(gap)+' więcej niż najsłabsza</div>':'<div class="gain">'+(mine.length>1?'Wszyscy płacą tyle samo':'Kurs tylko w '+esc(bestNames))+'</div>';
+        return '<div class="o'+(best?' best':'')+(isMine?'':' off')+'" title="'+BK[r.b]+'">'+n2(r.k)+mv+'</div>'}).join('');
       const on=slip.some(x=>x.id===mid(m)&&x.o===o);
-      return {html:'<div class="out'+(inR?'':' dim')+'"><h3>'+name+'</h3>'+bars+g+'<button type="button" class="add" data-id="'+esc(mid(m))+'" data-o="'+o+'" aria-pressed="'+on+'">'+(on?'W kuponie':'Do kuponu')+'</button></div>'};
-    });
-    return {m,mg,anyIn,html:'<article class="match"><div class="mh"><b>'+esc(m.h)+' – '+esc(m.a)+'</b><span>'+esc(m.l)+' · '+esc(dt(m.t))+'</span></div><div class="outs">'+outs.map(x=>x.html).join('')+'</div></article>'};
+      return '<div class="ty">'+o+'</div>'+cells+'<button type="button" class="add" data-id="'+esc(mid(m))+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+(on?'Usuń z kuponu':'Dodaj do kuponu')+': '+esc(m.h)+' – '+esc(m.a)+', typ '+o+'">'+(on?'✓':'+')+'</button>';
+    }).join('');
+    return {m,mg,anyIn,html:'<article class="match"><div class="mt">'+esc(m.h)+' – '+esc(m.a)+'<span>'+esc(dt(m.t))+'</span></div><div class="grid"><span></span>'+BKS.map(b=>'<span class="gh">'+BK[b]+'</span>').join('')+'<span></span>'+lines+'</div>'+(mg>0?'<p class="gain"><b>'+esc(gtxt.split(' na typ')[0])+'</b> na typ'+esc(gtxt.split(' na typ')[1]||'')+'</p>':'')+'</article>'};
   }).filter(r=>r.anyIn&&r.mg>=mingap);
   if(st.sort==='g')rows.sort((a,b)=>b.mg-a.mg);
   $('list').innerHTML=rows.map(r=>r.html).join('')||'<p class="note">Żaden mecz nie spełnia filtrów. Poluzuj zakres kursu albo próg różnicy.</p>';
-  $('count').textContent='Pokazuję '+rows.length+' z '+DATA.mecze.filter(m=>league==='all'||m.l===league).length+' meczów'+(books.length<3?' · liczę tylko Twoje książki: '+books.map(b=>BK[b]).join(', '):'');
+  $('count').textContent='Pokazuję '+rows.length+' z '+inL.length+' meczów'+(books.length<3?' · liczę tylko Twoje książki: '+books.map(b=>BK[b]).join(', '):'');
   $('list').querySelectorAll('.add').forEach(b=>b.onclick=()=>{
     const id=b.dataset.id,o=b.dataset.o,i=slip.findIndex(x=>x.id===id);
     if(i>=0&&slip[i].o===o)slip.splice(i,1);else if(i>=0)slip[i].o=o;else slip.push({id,o});
     save('cm-slip',slip);render();
   });
-  if(league==='all'&&maxGap>0&&books.length===3){
-    $('headline').innerHTML='Na tym samym typie wypłata różni się nawet o <span class="slab">'+pct(maxGap)+'</span>';
-    $('sub').textContent='Największa różnica w tej kolejce: '+maxGapTxt+'. Porównujemy STS, Fortunę i Superbet po odjęciu podatku 12% od stawki. Liczy się to, co realnie trafi na Twoje konto.';
-  }
+  hook();
   renderSlip();
 }
 
