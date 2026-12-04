@@ -55,7 +55,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  <section>
   <h2>Stan danych</h2>
   <p id="stan"><span class="live"></span>Sprawdzam, z której godziny są kursy…</p>
-  <p class="mut">Strona metody: wersja z 4 grudnia 2026.</p>
+  <p class="mut">Strona metody: wersja z 4 grudnia 2026. Stawki podatków: 12% od stawki i 10% od wygranej powyżej 2280 zł (stan prawny na grudzień 2026).</p>
  </section>
 
  <section>
@@ -70,7 +70,10 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <h2>2. Kupon AKO: podatek płacisz raz</h2>
   <p>W kuponie łączonym (AKO) kursy się mnożą, a 12% potrąca się raz, od stawki całego kuponu, nie od każdego zdarzenia.</p>
   <div class="f">wypłata = stawka × 0,88 × (kurs 1 × kurs 2 × … × kurs n)</div>
-  <p>Wygrana powyżej 2280 zł podlega dodatkowo podatkowi dochodowemu. Kalkulator domyślnie liczy 10% i pozwala wybrać inną stawkę. Promocji „bez podatku” nie wliczamy, bo ich warunki zależą od bukmachera i zmieniają się.</p>
+  <p><b>Podatek od wygranej:</b> gdy jednorazowa wygrana z jednego kuponu przekracza 2280 zł, bukmacher potrąca 10% od pełnej kwoty wygranej, a nie tylko od nadwyżki ponad próg (art. 30 ust. 1 pkt 2 i art. 21 ust. 1 pkt 6a ustawy o podatku dochodowym od osób fizycznych). Wygraną liczymy po potrąceniu 12% od stawki, bez odejmowania stawki.</p>
+  <div class="f">jeśli stawka × 0,88 × kurs &gt; 2280 zł: wypłata = stawka × 0,88 × kurs × 0,90</div>
+  <p>Dlatego przy progu powstaje uskok: przy stawce 100 zł kurs 25,90 daje na konto 2279,20 zł, a kurs 26,00 tylko 2059,20 zł.</p>
+  <p>Promocji „bez podatku” nie wliczamy do porównania, bo ich warunki zależą od bukmachera i od historii gracza.</p>
  </section>
 
  <section>

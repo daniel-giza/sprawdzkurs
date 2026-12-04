@@ -205,7 +205,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
     <p class="kick"><span class="live" aria-hidden="true"></span>Ten sam kupon 30 zł · 3 zdarzenia</p>
     <p class="num" id="hnum">…</p>
     <p class="sub" id="hsub">Ładuję kursy STS, Fortuny i Superbetu.</p>
-    <p class="note2">różnica po 12% podatku, liczona na żywo · <a href="#jak" id="jaklink">jak liczymy?</a></p>
+    <p class="note2">różnica po <span data-tx>12%</span> podatku, liczona na żywo · <a href="#jak" id="jaklink">jak liczymy?</a></p>
     <div class="cta"><a class="b1" href="#calc" data-open>Sprawdź swój kupon</a><a class="b2" href="#mecze">Zobacz mecze</a></div>
     <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth"></p></details>
   </section>
@@ -274,7 +274,12 @@ const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet'};
 const BKS=Object.keys(BK);
 const BKW={'sts.pl':'w STS','efortuna.pl':'w Fortunie','superbet.pl':'w Superbecie'};
 const OUT=['1','X','2'];
-const TAX=0.88;
+/* PODATKI: jedyne miejsce ze stawkami. Zmiana ustawy = zmiana tej stałej. */
+const PODATEK={stawka:0.12,wygrana:0.10,prog:2280};
+const TAX=1-PODATEK.stawka;
+const pc=v=>Math.round(v*100)+'%';
+const PR=PODATEK.prog.toLocaleString('pl-PL').replace(/\s/g,'');
+const MN=TAX.toLocaleString('pl-PL',{minimumFractionDigits:2});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n2=v=>v.toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -305,10 +310,14 @@ document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e
 $('jaklink').onclick=e=>{e.preventDefault();const d=$('jak');d.open=!d.open};
 addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
 
-function payout(s,od){const tx=+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>2280?g*(1-pit):g}
+$('tx').innerHTML='<option value="'+PODATEK.stawka+'" selected>'+pc(PODATEK.stawka)+'</option><option value="0">0% (promocja)</option>';
+$('pit').innerHTML='<option value="'+PODATEK.wygrana+'" selected>'+pc(PODATEK.wygrana)+'</option>';
+document.querySelector('label[for=pit]').textContent='Podatek od wygranej > '+PR+' zł';
+document.querySelectorAll('[data-tx]').forEach(e=>e.textContent=pc(PODATEK.stawka));
+function payout(s,od){const tx=+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>PODATEK.prog?g*(1-pit):g}
 function calc(){
   const s=+$('st').value||0, od=+$('od').value||0, tx=+$('tx').value, pit=+$('pit').value;
-  const base=s*(1-tx), gross=base*od, pitAmt=gross>2280?gross*pit:0, net=gross-pitAmt, eff=s>0?net/s:0;
+  const base=s*(1-tx), gross=base*od, pitAmt=gross>PODATEK.prog?gross*pit:0, net=gross-pitAmt, eff=s>0?net/s:0;
   $('net').textContent=zl(net);
   $('brk').innerHTML='Podatek od stawki <b>'+zl(s*tx)+'</b> · w grze <b>'+zl(base)+'</b><br>'+
     'Wygrana brutto <b>'+zl(gross)+'</b>'+(pitAmt?' · podatek od wygranej <b>'+zl(pitAmt)+'</b>':'')+'<br>'+
@@ -327,7 +336,7 @@ function hook(){
   const hi=per[0],lo=per[per.length-1];
   $('hnum').textContent=zl(hi.w-lo.w);
   $('hsub').innerHTML='więcej wypłacisz <b>'+esc(BKW[hi.b])+'</b> niż '+esc(BKW[lo.b]);
-  $('hmeth').innerHTML='Kupon AKO z 3 zdarzeń, stawka 30 zł: faworyci 3 najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = 30 zł × 0,88 × kurs łączny, czyli po podatku 12% od stawki: '+per.map(r=>esc(BK[r.b])+' '+zl(r.w)).join(', ')+'. Liczba odświeża się co 5 minut. To nie jest typ.';
+  $('hmeth').innerHTML='Kupon AKO z 3 zdarzeń, stawka 30 zł: faworyci 3 najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = 30 zł × '+MN+' × kurs łączny, czyli po podatku '+pc(PODATEK.stawka)+' od stawki: '+per.map(r=>esc(BK[r.b])+' '+zl(r.w)).join(', ')+'. Liczba odświeża się co 5 minut. To nie jest typ.';
 }
 
 const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'zdarzenia':'zdarzeń');
@@ -349,13 +358,13 @@ function renderSlip(){
   ul.innerHTML=slip.map((x,i)=>{const m=ms.get(x.id);return '<li><span>'+esc(m.h)+' – '+esc(m.a)+'<b>'+x.o+'</b></span><button type="button" data-rm="'+i+'" aria-label="Usuń z kuponu">×</button></li>'}).join('');
   const wlo=payout(s,lo);
   box.hidden=false;
-  box.innerHTML='<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek 12% płacisz raz od stawki całego kuponu</p>'+
+  box.innerHTML='<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek '+pc(PODATEK.stawka)+' płacisz raz od stawki całego kuponu</p>'+
     ok.map((r,i)=>{const w=payout(s,r.k),d=w-wlo,best=i===0&&hi>lo;
-      return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+BK[r.b]+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(s*(1-(+$('tx').value))*r.k>2280?' · po podatku od wygranej '+zl(s*(1-(+$('tx').value))*r.k-w):'')+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
+      return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+BK[r.b]+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(s*(1-(+$('tx').value))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-(+$('tx').value))*r.k-w):'')+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
     per.filter(r=>!r.k).map(r=>'<div class="pw"><span class="n">'+BK[r.b]+'</span><span class="a">–</span><span class="l">brak któregoś typu w ofercie</span></div>').join('')+
-    '<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po 12% od stawki i 10% od wygranej powyżej 2280 zł (jeśli dotyczy)</p>'+
+    '<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł (jeśli dotyczy)</p>'+
     '<div class="pacts"><button type="button" class="bp" id="gocalc">Sprawdź swój kupon</button><button type="button" class="howk" id="howk" aria-expanded="false">Jak liczymy? ▾</button></div>'+
-    '<p class="howp" id="howp" hidden>Wypłata = stawka × 0,88 × kurs łączny u danego bukmachera (kurs łączny to iloczyn kursów wszystkich typów). Podatek 12% od stawki płacisz raz za cały kupon. Od wygranej powyżej 2280 zł dochodzi podatek 10%. Więcej: <a href="/metoda.html">O metodzie</a>.</p>';
+    '<p class="howp" id="howp" hidden>Wypłata = stawka × '+MN+' × kurs łączny u danego bukmachera (kurs łączny to iloczyn kursów wszystkich typów). Podatek '+pc(PODATEK.stawka)+' od stawki płacisz raz za cały kupon. Od wygranej powyżej '+PR+' zł dochodzi podatek '+pc(PODATEK.wygrana)+' od całej kwoty. Więcej: <a href="/metoda.html">O metodzie</a>.</p>';
   ul.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{slip.splice(+b.dataset.rm,1);save('cm-slip',slip);render()});
   $('gocalc').onclick=()=>{adv.open=true;adv.scrollIntoView({behavior:'smooth',block:'start'})};
   $('howk').onclick=()=>{const p=$('howp');p.hidden=!p.hidden;$('howk').setAttribute('aria-expanded',String(!p.hidden))};
