@@ -30,11 +30,18 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visi
 .nav a:hover{background:var(--nav2);color:#fff}
 .age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;color:#f8fafc;border-radius:999px;padding:1px 8px;white-space:nowrap}
 /* haczyk */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:center;padding:22px 0 30px;position:relative;z-index:1}
+.tag{font-size:13px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero{padding:34px 0 40px;position:relative;z-index:1;max-width:760px}
+.note2{margin:10px 0 0;font-size:13.5px;color:#94a3b8}.note2 a{color:#cbd5e1}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none}
+.b1{background:var(--y);color:var(--nav)}.b2{border:1.5px solid #475569;color:#f8fafc}
+.b1:hover{background:#fde047}.b2:hover{border-color:#cbd5e1}
+.how:not([open]){display:none}
 .kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#cbd5e1}
 .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
 .hero .num{margin:0;font-size:clamp(52px,9vw,84px);font-weight:800;line-height:.95;letter-spacing:-3px;color:var(--y);font-variant-numeric:tabular-nums}
-.hero .sub{margin:10px 0 0;font-size:17px;line-height:1.4;color:#e2e8f0;max-width:30ch}
+.hero .sub{margin:10px 0 0;font-size:19px;line-height:1.4;color:#e2e8f0;max-width:34ch}
 .hero .sub b{color:#fff}
 .how{margin-top:14px;font-size:13px;color:#cbd5e1}
 .how summary{cursor:pointer;font-weight:600;color:#e2e8f0;display:inline-flex;align-items:center;gap:6px;min-height:36px;list-style:none}
@@ -71,24 +78,25 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .day span{font-size:13px;font-weight:500;color:var(--mut)}
 .list{display:flex;flex-direction:column;gap:8px}
 /* wiersz meczu */
-.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,330px);gap:6px 14px;align-items:center}
-.m .when{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.2}
-.m .when small{display:block;font-size:11.5px;font-weight:600;color:var(--mut);margin-top:3px}
-.tm{display:flex;flex-direction:column;gap:5px}
-.tm div{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cr{flex:none;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff}
+.m{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:8px 16px;align-items:center}
+.mi .lg{font-size:12.5px;font-weight:600;color:var(--mut)}
+.mi .vs{font-weight:700;font-size:16px;line-height:1.3;margin-top:2px}
+.mi .vs i{font-style:normal;font-weight:500;color:var(--mut);margin:0 4px}
 .ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.odd{border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:56px;padding:5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1;transition:background .15s,border-color .15s}
+.odd{border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:60px;padding:5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;color:#64748b;transition:background .15s,border-color .15s}
 .odd:hover{border-color:#94a3b8}
-.odd .ty{font-size:11.5px;font-weight:700;color:var(--mut)}
-.odd .k{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
-.odd .bk{font-size:10.5px;font-weight:600;color:var(--mut);white-space:nowrap}
-.odd[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#fff}
-.odd[aria-pressed=true] .k{color:var(--y)}.odd[aria-pressed=true] .ty,.odd[aria-pressed=true] .bk{color:#cbd5e1}
+.odd .ty{font-size:11px;font-weight:700}
+.odd .k{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.odd .bk{font-size:10.5px;font-weight:600;white-space:nowrap}
+.odd .gp{font-size:10px;font-weight:800;color:var(--g);text-align:center;line-height:1.15}
+.odd.sig{background:#fff;border:2px solid var(--g);color:var(--ink)}
+.odd.sig .k{font-size:19px;font-weight:800}
+.odd[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#cbd5e1}
+.odd[aria-pressed=true] .k{color:var(--y)}.odd[aria-pressed=true] .gp{color:#86efac}
 .odd:disabled{cursor:default;opacity:.5}
-.meta{grid-column:2/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
-.gap{font-weight:700;color:#713f12;background:#fef9c3;border-radius:999px;padding:2px 9px}
-.cmp{border:0;background:none;color:var(--b);font-size:12.5px;font-weight:700;cursor:pointer;min-height:30px;padding:0;margin-left:auto}
+.meta>*{white-space:nowrap}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;font-size:12.5px;color:var(--mut)}
+.cmp{border:0;background:none;color:var(--b);font-size:12.5px;font-weight:600;cursor:pointer;min-height:32px;padding:0}
 .tbl{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
 .tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
 .tbl th{font-size:12px;color:var(--mut);font-weight:600;text-align:center;padding:2px 4px 6px}
@@ -130,7 +138,6 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .rg{font-weight:800;color:var(--ink)}
 @media(max-width:980px){
  .main{grid-template-columns:minmax(0,1fr)}
- .hero{grid-template-columns:minmax(0,1fr);gap:18px}
  .side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:8;transform:translateY(105%);transition:transform .25s;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;background:#fff}
  .side.open{transform:none}
  .calc{border:0;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
@@ -138,12 +145,12 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 }
 @media(max-width:700px){
  .nav{display:none}.age{margin-left:auto}
- .hero{padding:8px 0 18px;gap:14px}
- .pay{padding:12px 14px}.legs{font-size:12px;margin-bottom:6px}.pr{margin:6px 0}.how{margin-top:6px}
- .hero .sub{font-size:16px}
- .m{grid-template-columns:3em minmax(0,1fr);padding:12px}
- .ob{grid-column:1/-1}
- .meta{grid-column:1/-1}
+ .hero{padding:18px 0 28px}
+ .tag{font-size:11.5px;white-space:normal;line-height:1.25;max-width:150px}
+ .bar1{gap:10px}
+ .cta a{flex:1 1 140px;padding:0 12px;font-size:15px;white-space:nowrap}
+ .hero .sub{font-size:17px}
+ .m{grid-template-columns:minmax(0,1fr);padding:12px}
  .seg button{padding:4px 11px}
 }
 @media(min-width:981px){body{padding-bottom:0}.sbar,.bd{display:none!important}}
@@ -152,17 +159,16 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 <body>
 <header class="top">
  <div class="in">
-  <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a>
+  <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><span class="tag">kursy legalnych bukmacherów po podatku</span>
    <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open>Kalkulator</a><a href="#jak">Jak liczymy</a></nav>
    <span class="age" title="Tylko dla pełnoletnich">18+</span></div>
   <section class="hero" aria-live="polite">
-   <div>
-    <p class="kick"><span class="live" aria-hidden="true"></span>Ten sam kupon, różna wypłata</p>
+    <p class="kick"><span class="live" aria-hidden="true"></span>Ten sam kupon 30 zł · 3 zdarzenia</p>
     <p class="num" id="hnum">…</p>
     <p class="sub" id="hsub">Ładuję kursy STS, Fortuny i Superbetu.</p>
+    <p class="note2">różnica po 12% podatku, liczona na żywo · <a href="#jak" id="jaklink">jak liczymy?</a></p>
+    <div class="cta"><a class="b1" href="#calc" data-open>Sprawdź swój kupon</a><a class="b2" href="#mecze">Zobacz mecze</a></div>
     <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth"></p></details>
-   </div>
-   <div class="pay" id="hpay" hidden><h3>Kupon AKO 3 × 30 zł, wypłata po podatku 12%</h3><p class="legs" id="hlegs"></p><div id="hrows"></div></div>
   </section>
  </div>
 </header>
@@ -220,6 +226,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet'};
 const BKS=Object.keys(BK);
+const BKW={'sts.pl':'w STS','efortuna.pl':'w Fortunie','superbet.pl':'w Superbecie'};
 const OUT=['1','X','2'];
 const TAX=0.88;
 const $=id=>document.getElementById(id);
@@ -231,6 +238,7 @@ const tm=s=>new Date(s).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-dig
 const dayName=s=>{const d=new Date(s),t=new Date(Date.now()),k=x=>x.toDateString();const j=new Date(t);j.setDate(t.getDate()+1);const full=d.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});if(k(d)===k(t))return ['Dziś',full];if(k(d)===k(j))return ['Jutro',full];return [full.charAt(0).toUpperCase()+full.slice(1),'']};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+// crest removed v3.1
 const HUES=[211,152,262,12,190,330,32,280,100,0];
 const crest=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return '<span class="cr" aria-hidden="true" style="background:hsl('+HUES[h%HUES.length]+' 55% 38%)">'+esc(n.charAt(0))+'</span>'};
 let DATA=null,league='all';
@@ -248,6 +256,7 @@ $('mybk').addEventListener('change',()=>{my=[...$('mybk').querySelectorAll('inpu
 const sheet=on=>{$('side').classList.toggle('open',on);$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':''};
 $('bar').onclick=()=>sheet(true);$('bd').onclick=()=>sheet(false);$('close').onclick=()=>sheet(false);
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<=980){e.preventDefault();sheet(true)}}));
+$('jaklink').onclick=e=>{e.preventDefault();const d=$('jak');d.open=!d.open};
 addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
 
 function payout(s,od){const tx=+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>2280?g*(1-pit):g}
@@ -266,17 +275,13 @@ function calc(){
 function hook(){
   const now=Date.now();
   const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&OUT.every(o=>BKS.every(b=>m.k[o+'|'+b]))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,3);
-  if(ms.length<3){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';$('hpay').hidden=true;return}
+  if(ms.length<3){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';return}
   const picks=ms.map(m=>{const o=['1','2'].reduce((a,c)=>BKS.reduce((s,b)=>s+m.k[c+'|'+b],0)<BKS.reduce((s,b)=>s+m.k[a+'|'+b],0)?c:a);return {m,o}});
   const per=BKS.map(b=>{const k=picks.reduce((p,x)=>p*x.m.k[x.o+'|'+b],1);return {b,k,w:30*TAX*k}}).sort((a,b)=>b.w-a.w);
   const hi=per[0],lo=per[per.length-1];
-  $('hnum').textContent='+'+zl(hi.w-lo.w);
-  $('hsub').innerHTML='tyle więcej wypłaca <b>'+esc(BK[hi.b])+'</b> niż '+esc(BK[lo.b])+' za ten sam kupon na 3 najbliższe mecze';
-  $('hmeth').innerHTML='Kupon AKO z 3 zdarzeń po 30 zł: faworyci 3 najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = 30 zł × 0,88 × kurs łączny, czyli po podatku 12% od stawki. Liczba odświeża się co 5 minut. To nie jest typ.';
-  $('hlegs').innerHTML=picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+' <b style="color:#e2e8f0">'+x.o+'</b>').join(' · ');
-  const top=hi.w;
-  $('hrows').innerHTML=per.map((r,i)=>'<div class="pr'+(i===0?' best':'')+'"><span>'+esc(BK[r.b])+'</span><span class="t"><i style="width:'+(55+45*(r.w-lo.w)/Math.max(top-lo.w,0.01)).toFixed(1)+'%"></i></span><span class="v">'+zl(r.w)+'</span></div>').join('');
-  $('hpay').hidden=false;
+  $('hnum').textContent=zl(hi.w-lo.w);
+  $('hsub').innerHTML='więcej wypłacisz <b>'+esc(BKW[hi.b])+'</b> niż '+esc(BKW[lo.b]);
+  $('hmeth').innerHTML='Kupon AKO z 3 zdarzeń, stawka 30 zł: faworyci 3 najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = 30 zł × 0,88 × kurs łączny, czyli po podatku 12% od stawki: '+per.map(r=>esc(BK[r.b])+' '+zl(r.w)).join(', ')+'. Liczba odświeża się co 5 minut. To nie jest typ.';
 }
 
 function renderSlip(){
@@ -317,19 +322,19 @@ function render(){
       return {o,all,hi,gap,who:mine.filter(r=>r.k===hi).map(r=>BK[r.b])};
     });
     const btns=info.map(x=>{
-      const on=slip.some(s=>s.id===id&&s.o===x.o);
+      const on=slip.some(s=>s.id===id&&s.o===x.o),sig=x.o===mgo&&mg>0;
       const who=x.who.length>2?'wszędzie':x.who.join(', ');
-      return '<button type="button" class="odd" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(on?', w kuponie':'')+'"><span class="ty">'+x.o+'</span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span><span class="bk">'+(x.hi?esc(who):'')+'</span></button>'}).join('');
+      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż najgorsza książka':'')+(on?', w kuponie':'')+'"><span class="ty">'+x.o+'</span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span><span class="bk">'+(x.hi?esc(who):'')+'</span>'+(sig?'<span class="gp">+'+pct(mg)+' vs najgorsza</span>':'')+'</button>'}).join('');
     const isOpen=open.has(id);
     const tbl=isOpen?'<div class="tbl"><table><tr><th></th>'+BKS.map(b=>'<th>'+BK[b]+'</th>').join('')+'</tr>'+info.map(x=>'<tr><td>'+x.o+'</td>'+x.all.map(r=>{
         if(!r.k)return '<td class="off">–</td>';
         const mine=books.includes(r.b),best=mine&&r.k===x.hi&&x.gap>0;
         const mv=r.p?(r.k>r.p?'<span class="mv up" title="było '+n2(r.p)+'">▲</span>':'<span class="mv dn" title="było '+n2(r.p)+'">▼</span>'):'';
         return '<td class="'+(best?'best':'')+(mine?'':' off')+'">'+n2(r.k)+mv+'</td>'}).join('')+'</tr>').join('')+'</table><p>▲▼ ruch kursu w ostatnich godzinach. Zielony = najwyższy kurs, czyli najwyższa wypłata po podatku.</p></div>':'';
-    const html='<article class="m"><div class="when">'+esc(tm(m.t))+'<small>'+(m.l==='Ekstraklasa'?'Ekstra':'I liga')+'</small></div>'+
-      '<div class="tm"><div>'+crest(m.h)+esc(m.h)+'</div><div>'+crest(m.a)+esc(m.a)+'</div></div>'+
+    const dd=new Date(m.t),wd=dd.toLocaleDateString('pl-PL',{weekday:'long'});
+    const html='<article class="m"><div class="mi"><div class="lg">'+esc(m.l)+' · '+esc(wd.charAt(0).toUpperCase()+wd.slice(1))+' '+esc(tm(m.t))+'</div><div class="vs">'+esc(m.h)+'<i>vs</i>'+esc(m.a)+'</div></div>'+
       '<div class="ob">'+btns+'</div>'+
-      '<div class="meta">'+(mg>=0.02?'<span class="gap">różnica do '+pct(mg)+' na '+mgo+'</span>':'<span>kursy zbliżone u wszystkich</span>')+'<button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':'Porównaj 3 książki')+'</button></div>'+tbl+'</article>';
+      '<div class="meta"><span>Klik = dodaj do kuponu</span><button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':'3 książki · 12% podatku policzony ›')+'</button></div>'+tbl+'</article>';
     return {m,mg,anyIn,html};
   }).filter(r=>r.anyIn&&r.mg>=mingap);
   if(st.sort==='g')rows.sort((a,b)=>b.mg-a.mg);
