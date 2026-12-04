@@ -1,0 +1,43 @@
+name: Prerender kursow
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', '.github/workflows/prerender.yml']
+permissions:
+  contents: write
+concurrency:
+  group: prerender
+  cancel-in-progress: false
+jobs:
+  prerender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Pobierz kursy
+        run: |
+          curl -sf -X POST 'https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/sk_dane' \
+            -H 'apikey: sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw' \
+            -H 'Content-Type: application/json' -d '{}' -o data.json
+          test -s data.json
+      - name: Prerender
+        run: node scripts/prerender.mjs
+      - name: Commit
+        run: |
+          git config user.name 'sprawdzkurs-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add index.html data.json
+          if git diff --cached --quiet; then echo 'bez zmian'; exit 0; fi
+          git commit -m 'Prerender kursow'
+          git push
