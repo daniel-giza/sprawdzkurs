@@ -149,7 +149,7 @@ const hm=t=>new Date(t).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',ho
 const dd=s=>{const d=new Date(s);return d.toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'2-digit'})};
 const rpc=(fn,body)=>fetch(BASE+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const P=new URLSearchParams(location.search),F=P.get('f')||'';
-let TX=.12,PIT={prog:2280,w:.1},M=null,X=null,OUT='1';
+let SER=null,TX=.12,PIT={prog:2280,w:.1},M=null,X=null,OUT='1';
 const pay=(s,k)=>{let g=s*(1-TX)*k;if(g>PIT.prog)g*=1-PIT.w;return gr(g)};
 const kv=(o,b)=>{const v=M&&M.k?M.k[o+'|'+b]:null;return v>1?+v:null};
 const mid=m=>m.t+'|'+m.h+'|'+m.a;
@@ -168,6 +168,7 @@ rpc('sk_dane').catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{
   $('tt').innerHTML=esc(M.h)+' – '+esc(M.a)+' <span class="flag">wersja testowa</span>';
   const g=M.g||d.pobrano;$('ts').textContent='Kursy pobrane '+(g?hm(g):'niedawno')+'. Wszystkie wypłaty po 12% podatku od stawki.';
   renderOdds();
+  Promise.all([rpc('ser_druzyna',{p_nazwa:M.h}).catch(()=>null),rpc('ser_druzyna',{p_nazwa:M.a}).catch(()=>null)]).then(r=>{SER=r;if(X)renderRest()});
   return rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}).then(x=>{X=x||{};renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
 }).catch(()=>{$('ld').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
 
@@ -234,6 +235,19 @@ function renderChart(){
   const out=()=>{xh.setAttribute('visibility','hidden');if(tip){tip.remove();tip=null}};
   hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',out);
 }
+
+/* 5. Serie i prawda o nich (dane: dział statystyk, ser_druzyna) */
+const TYP={bez_wygranej:'meczów bez wygranej',wygrane:'wygranych',bez_porazki:'meczów bez porażki',porazki:'porażek',remisy:'remisów',bez_remisu:'meczów bez remisu',over25:'meczów z ponad 2,5 gola',under25:'meczów z najwyżej 2 golami',btts:'meczów, w których strzelały obie drużyny',bez_btts:'meczów, w których nie strzelały obie drużyny'};
+const CEL={wygrana:'wygrana',remis:'remis',porazka:'porażka','porażka':'porażka',btts:'obie drużyny strzeliły',over25:'ponad 2,5 gola',under25:'najwyżej 2 gole',bez_wygranej:'brak wygranej',bez_porazki:'brak porażki'};
+function serCard(d,nm){
+  if(!d||!d.serie)return '';
+  const ss=d.serie.slice(0,4);
+  return '<div><h3 style="margin:8px 0 4px;font-size:15px">'+esc(nm)+'</h3>'+(ss.length?'<ul class="ml">'+ss.map(x=>{const zr=x.dom==null?'':x.dom?' u siebie':' na wyjeździe';const roz=x.czestosc_kurs-x.p_kurs;
+    return '<li style="display:block"><b>'+x.dl+' '+esc(TYP[x.typ]||x.typ)+' z rzędu'+zr+'.</b> Następny mecz po takiej serii: '+esc(CEL[x.cel]||x.cel)+' w <b>'+n1(x.czestosc_kurs)+'%</b> przypadków, kurs zakładał <b>'+n1(x.p_kurs)+'%</b>. <span class="mut">'+x.n_kurs.toLocaleString('pl-PL')+' przypadków'+(x.grupa==='POL'?' w ligach polskich':' w 38 ligach')+', niepewność ±'+n1(x.ci_pp)+' p.p.'+(Math.abs(roz)<=x.ci_pp?' Różnica mieści się w niepewności: kurs dobrze wycenia tę serię.':' Różnica jest za mała, żeby pokryć podatek 12%.')+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak serii dłuższych niż 1 mecz.</p>')+'</div>'}
+function serSection(){
+  if(!SER||(!SER[0]&&!SER[1]))return '';
+  const a=serCard(SER[0],M.h),b=serCard(SER[1],M.a);if(!a&&!b)return '';
+  return '<section class="card" aria-labelledby="serh"><h2 id="serh">Serie i prawda o nich</h2><p class="sub">Trwające serie drużyn i to, co działo się po takich samych seriach w naszej bazie 229 tys. meczów od 2005 r. To nie jest typ: kursy wyceniają serie co do ok. 1 punktu procentowego, więc żadna seria nie pokonuje podatku 12%.</p>'+a+b+'</section>'}
 /* 4. Tabela, forma, H2H */
 const res=(g,s)=>g>s?'W':g<s?'P':'R';
 function fstats(a){if(!a||!a.length)return null;const n=a.length;return{n,gz:a.reduce((s,x)=>s+x.g,0)/n,gs:a.reduce((s,x)=>s+x.s,0)/n,o25:a.filter(x=>x.g+x.s>2.5).length/n,btts:a.filter(x=>x.g>0&&x.s>0).length/n,w:a.filter(x=>x.g>x.s).length,r:a.filter(x=>x.g===x.s).length,p:a.filter(x=>x.g<x.s).length}}
@@ -244,17 +258,18 @@ function formCard(side){const nm=side==='h'?M.h:M.a,fo=X.forma||{},all=fo[side]|
   return '<section class="card" aria-label="Forma '+esc(nm)+'"><h2>'+esc(nm)+'</h2><div class="seg" role="group"><button type="button" data-fs="'+side+'" data-m="all" aria-pressed="'+(mode==='all')+'">Wszystkie</button><button type="button" data-fs="'+side+'" data-m="dom" aria-pressed="'+(mode==='dom')+'">Tylko '+segL+'</button></div>'+
    (st?'<div class="fr" aria-label="Ostatnie mecze, od najnowszego">'+last5.map(x=>{const r=res(x.g,x.s);return '<span class="fw f'+r+'" title="'+esc(x.rywal)+' '+x.g+':'+x.s+'">'+r+'</span>'}).join('')+'</div>'+
    '<div class="sts"><div class="st"><b>'+n1(st.gz)+'</b><span>gole strzelone / mecz</span></div><div class="st"><b>'+n1(st.gs)+'</b><span>gole stracone / mecz</span></div><div class="st"><b>'+Math.round(st.o25*100)+'%</b><span>powyżej 2,5 gola</span></div><div class="st"><b>'+Math.round(st.btts*100)+'%</b><span>obie strzeliły</span></div></div>'+
-   '<p class="mut" style="margin:0 0 6px">Ostatnie '+st.n+' meczów ligowych: '+st.w+' W · '+st.r+' R · '+st.p+' P</p><ul class="ml">'+arr.map(x=>{const r=res(x.g,x.s);return '<li><span class="d">'+esc(dd(x.d))+'</span><span>'+(x.dom===undefined?(mode==='dom'&&side==='h'?'dom':'wyjazd'):(x.dom?'dom':'wyjazd'))+' · '+esc(x.rywal)+'</span><span class="s">'+x.g+':'+x.s+'</span><span class="fw f'+r+'">'+r+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak meczów w naszej bazie.</p>')+'</section>'}
+   '<p class="mut" style="margin:0 0 6px">Mecze ligowe ('+st.n+', najnowsze u góry): '+st.w+' W · '+st.r+' R · '+st.p+' P</p><ul class="ml">'+arr.map(x=>{const r=res(x.g,x.s);return '<li><span class="d">'+esc(dd(x.d))+'</span><span>'+(x.dom===undefined?(mode==='dom'&&side==='h'?'dom':'wyjazd'):(x.dom?'dom':'wyjazd'))+' · '+esc(x.rywal)+'</span><span class="s">'+x.g+':'+x.s+'</span><span class="fw f'+r+'">'+r+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak meczów w naszej bazie.</p>')+'</section>'}
 function renderRest(err){
   renderChart();
   const R=$('rest');if(!R)return;
   if(err){R.innerHTML='<section class="card"><p class="warn">Nie udało się wczytać tabeli i formy. Odśwież stronę za chwilę.</p></section>';return}
-  if(X.brak_historii||X.brak_nazw||!X.druzyny){R.innerHTML='<section class="card"><h2>Tabela, forma i H2H</h2><p class="mut">Dla tej ligi ('+esc(M.l)+') nie mamy jeszcze historii wyników. Dokładamy ją w dziale statystyk.</p></section>';return}
+  if(X.brak_historii||X.brak_nazw||!X.druzyny){R.innerHTML='<section class="card"><h2>Tabela, forma i H2H</h2><p class="mut">Dla tej ligi ('+esc(M.l)+') nie mamy jeszcze historii wyników. Dokładamy ją w dziale statystyk.</p></section>'+serSection();return}
   const [wh,wa]=X.druzyny;let h='';
   h+='<div class="g2">'+formCard('h')+formCard('a')+'</div>';
+  h+=serSection();
   const hh=X.h2h||[];
   if(hh.length){let w=0,r=0,p=0,go=0,o25=0,bt=0;hh.forEach(x=>{const hg=x.home===wh?x.hg:x.ag,ag=x.home===wh?x.ag:x.hg;hg>ag?w++:hg<ag?p++:r++;go+=x.hg+x.ag;if(x.hg+x.ag>2.5)o25++;if(x.hg>0&&x.ag>0)bt++});
-    h+='<section class="card" aria-labelledby="hh"><h2 id="hh">Bezpośrednie mecze (H2H)</h2><p class="sub">Ostatnie '+hh.length+' meczów ligowych tych drużyn w naszej bazie. Z perspektywy '+esc(M.h)+': '+w+' W · '+r+' R · '+p+' P · średnio '+n1(go/hh.length)+' gola · powyżej 2,5: '+o25+' z '+hh.length+' · obie strzeliły: '+bt+' z '+hh.length+'.</p><ul class="ml">'+hh.map(x=>'<li><span class="d">'+esc(dd(x.d))+'</span><span>'+esc(x.home)+' – '+esc(x.away)+'</span><span class="s">'+x.hg+':'+x.ag+'</span></li>').join('')+'</ul></section>'}
+    h+='<section class="card" aria-labelledby="hh"><h2 id="hh">Bezpośrednie mecze (H2H)</h2><p class="sub">Mecze ligowe tych drużyn w naszej bazie: '+hh.length+' (najnowsze u góry). Z perspektywy '+esc(M.h)+': '+w+' W · '+r+' R · '+p+' P · średnio '+n1(go/hh.length)+' gola · powyżej 2,5: '+o25+' z '+hh.length+' · obie strzeliły: '+bt+' z '+hh.length+'.</p><ul class="ml">'+hh.map(x=>'<li><span class="d">'+esc(dd(x.d))+'</span><span>'+esc(x.home)+' – '+esc(x.away)+'</span><span class="s">'+x.hg+':'+x.ag+'</span></li>').join('')+'</ul></section>'}
   else h+='<section class="card"><h2>Bezpośrednie mecze (H2H)</h2><p class="mut">Te drużyny nie grały ze sobą w lidze w okresie, który obejmuje nasza baza.</p></section>';
   const tb=X.tabela||[];
   if(tb.length)h+='<section class="card" aria-labelledby="tbh"><h2 id="tbh">Tabela: '+esc(M.l)+'</h2><p class="sub">Liczona z wyników w naszej bazie, stan na '+esc(dd(X.stan_na))+'. Może się różnić od oficjalnej, np. przy walkowerach lub odjętych punktach.</p><div class="tw"><table class="tb"><thead><tr><th class="n">#</th><th>Drużyna</th><th class="n">M</th><th class="n">W</th><th class="n">R</th><th class="n">P</th><th class="n">Bramki</th><th class="n">Pkt</th></tr></thead><tbody>'+tb.map((r,i)=>'<tr'+(r.t===wh||r.t===wa?' class="me"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.t)+'</td><td class="n">'+r.m+'</td><td class="n">'+r.w+'</td><td class="n">'+r.r+'</td><td class="n">'+r.p+'</td><td class="n">'+r.gz+':'+r.gs+'</td><td class="n"><b>'+r.pkt+'</b></td></tr>').join('')+'</tbody></table></div></section>';
