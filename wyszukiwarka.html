@@ -87,10 +87,11 @@ table.fm>tbody>tr:not(.det):hover{background:#fffbeb}
 .lgs button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:600;cursor:pointer}
 .lgs button[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}
 .lgs button[aria-pressed=true]::before{content:"✓ "}
-.fi{display:flex;flex-direction:column;gap:4px}.fi span{font-size:13px;font-weight:600;color:var(--mut)}
+.fi{display:flex;flex-direction:column;gap:4px}.fi span{font-size:14.5px;font-weight:800;color:var(--ink)}
 .fi input,.fi select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;width:100%}
 .ft2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-table.fm{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px;min-width:760px}
+table.fm{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px;min-width:700px}
+table.fm td.mm{white-space:normal;min-width:180px}.ma{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}.sb.mo{background:var(--nav);color:#fff;border-color:var(--nav)}
 table.fm th,table.fm td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:left;white-space:nowrap;vertical-align:top}
 table.fm th{font-size:12px;color:var(--mut)}
 table.fm td.o{text-align:right}
@@ -152,7 +153,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
    <label class="fi"><span>Sortuj</span><select id="fs"><option value="t">najbliższe najpierw</option><option value="r">największa różnica między bukmacherami</option><option value="m">najniższa marża rynku</option></select></label>
   </div>
   <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p>
-  <div class="tw"><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża</th><th></th></tr></thead><tbody id="ftb"></tbody></table></div>
+  <div class="tw"><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża</th></tr></thead><tbody id="ftb"></tbody></table></div>
   <p class="mut" style="font-size:13px;margin:8px 0 0">Pod kursem: ile wypłaci 100 zł po 12% podatku u najlepszego bukmachera i różnica do najsłabszego. „Więcej rynków” pokazuje gole, obie strzelą, podwójną szansę i kursy każdego bukmachera. „Historia” wypełnia wyszukiwarkę historyczną kursami tego meczu. Kursy zmieniają się: przed postawieniem sprawdź kurs u bukmachera.</p>
  </section>
  <details class="hist" id="hist"><summary>Historia: jak kończyły się podobne mecze<small>Dla zainteresowanych. Mecze z przeszłości z wynikami i kursami średnimi rynku (football-data.co.uk).</small></summary>
@@ -407,8 +408,8 @@ function render(){
     const box=(o,tag,lab)=>{const a=m.o[o];if(!a.length)return '<'+tag+' class="o" data-l="'+lab+'">–</'+tag+'>';const b=a[0],lo=a[a.length-1];
       return '<'+tag+' class="o" data-l="'+esc(lab)+'"><b>'+n2(b.k)+'</b>'+bkt(b.b)+'<small>'+n2(gr(100*(1-TX)*b.k))+' zł</small>'+(a.length>1&&lo.k<b.k?'<small>+'+n2(gr(100*(1-TX)*b.k)-gr(100*(1-TX)*lo.k))+' zł vs '+BK[lo.b]+'</small>':'')+
       '<button type="button" class="sb'+(inS(m,o)?' on':'')+'" data-add="'+i+'" data-o="'+o+'" aria-pressed="'+inS(m,o)+'">'+(inS(m,o)?'✓ dodano':'+ kupon')+'</button></'+tag+'>'};const cell=o=>box(o,'td',o);
-    const det=OPEN.has(mid(m))?'<tr class="det"><td colspan="8">'+MG.map(g=>{const bs=g[1].filter(o=>m.o[o].length).map(o=>box(o,'div',XS[o])).join('');return bs?'<p class="mgl">'+g[0]+'</p><div class="mgr">'+bs+'</div>':''}).join('')+'<p class="mgl">Kursy 1X2 u każdego bukmachera</p><table><tr><th>Bukmacher</th><th>1</th><th>X</th><th>2</th></tr>'+BKS.filter(b=>OS.some(o=>m.k[o+'|'+b])).map(b=>'<tr><td>'+bkt(b)+'</td>'+OS.map(o=>'<td>'+(m.k[o+'|'+b]?n2(m.k[o+'|'+b])+' <span class="mut">('+n2((1-TX)*m.k[o+'|'+b])+' po podatku)</span>':'–')+'</td>').join('')+'</tr>').join('')+'</table></td></tr>':'';
-    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'</td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td><td><button type="button" class="sb" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">'+(OPEN.has(mid(m))?'Zwiń':'Więcej rynków ('+m.nm+')')+'</button> <button type="button" class="sb" data-h="'+i+'">Historia</button></td></tr>'+det}).join('');
+    const det=OPEN.has(mid(m))?'<tr class="det"><td colspan="7">'+MG.map(g=>{const bs=g[1].filter(o=>m.o[o].length).map(o=>box(o,'div',XS[o])).join('');return bs?'<p class="mgl">'+g[0]+'</p><div class="mgr">'+bs+'</div>':''}).join('')+'<p class="mgl">Kursy 1X2 u każdego bukmachera</p><table><tr><th>Bukmacher</th><th>1</th><th>X</th><th>2</th></tr>'+BKS.filter(b=>OS.some(o=>m.k[o+'|'+b])).map(b=>'<tr><td>'+bkt(b)+'</td>'+OS.map(o=>'<td>'+(m.k[o+'|'+b]?n2(m.k[o+'|'+b])+' <span class="mut">('+n2((1-TX)*m.k[o+'|'+b])+' po podatku)</span>':'–')+'</td>').join('')+'</tr>').join('')+'</table></td></tr>':'';
+    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td class="mm"><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'<div class="ma"><button type="button" class="sb mo" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">'+(OPEN.has(mid(m))?'Zwiń rynki':'Więcej rynków ('+m.nm+') ›')+'</button> <button type="button" class="sb" data-h="'+i+'">Historia</button></div></td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td></tr>'+det}).join('');
   const R=r.slice(0,150);
   $('ftb').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const m=R[+b.dataset.add],o=b.dataset.o,id=mid(m),j=slip.findIndex(x=>x.id===id);
     if(j>=0&&slip[j].o===o)slip.splice(j,1);else if(j>=0)slip[j].o=o;else slip.push({id,o});localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup()});
