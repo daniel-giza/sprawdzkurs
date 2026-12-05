@@ -423,14 +423,14 @@ function calc(){
   renderSlip();
 }
 
-/* Haczyk (decyzja Daniela 5.12, wersja zgodna z art. 29b): typowy kupon, różnica w procentach (nie zależy od stawki).
-   Z 12 najbliższych meczów z kursami u wszystkich 3 bukmacherów bierzemy w każdym typ z kursem do 2,50 z największą różnicą kursów,
+/* Haczyk (decyzje Daniela 5.12): kwota w zł przy stałej stawce 20 zł, pierwszy slajd = największa różnica z aktualnych kursów, bez zachęt do wyższej stawki.
+   Z 12 najbliższych meczów z kursami u wszystkich 3 bukmacherów bierzemy w każdym typ z kursem do 4,00 z największą różnicą kursów,
    potem 3 mecze z największą różnicą. AKO 3 zdarzenia × 20 zł, po podatku. Zawsze wszyscy 3 bukmacherzy. Zaokrąglamy w dół. */
-const HN=3,HS=20,HPOOL=12,HCAP=2.5;const fl1=v=>(Math.floor(v*10)/10).toFixed(1).replace('.',','),zlf=v=>zl(Math.floor(v*100+1e-6)/100);let HEX=[],hexI=0,hexT=0,hexK='';
+const HN=3,HS=20,HPOOL=12,HCAP=4;const fl1=v=>(Math.floor(v*10)/10).toFixed(1).replace('.',','),zlf=v=>zl(Math.floor(v*100+1e-6)/100);let HEX=[],hexI=0,hexT=0,hexK='';
 function showHex(anim){const c=HEX[hexI];if(!c)return;const picks=c.pk.slice().sort((a,b)=>a.m.t<b.m.t?-1:1),per=c.per,hi=per[0],lo=per[per.length-1],box=$('hero1');
-  const put=()=>{$('hkick').textContent='Przykład z aktualnych kursów '+(hexI+1)+'/'+HEX.length+' · '+HN+' mecze · stawka '+HS+' zł';
-  $('hnum').textContent=fl1((hi.w/lo.w-1)*100)+'%';
-  $('hsub').innerHTML='<b>tyle zostawiasz</b>, grając ten sam kupon u bukmachera z najniższą wypłatą. W tym przykładzie to '+zlf(hi.w-lo.w)+'.';
+  const put=()=>{$('hkick').textContent=(hexI===0?'Największa różnica w aktualnych kursach':'Przykład z aktualnych kursów '+(hexI+1)+'/'+HEX.length)+' · '+HN+' mecze · stawka '+HS+' zł';
+  $('hnum').textContent=zlf(hi.w-lo.w);
+  $('hsub').innerHTML='<b>tyle zostawiasz</b>, grając ten sam kupon za '+HS+' zł u bukmachera z najniższą wypłatą. U najlepszego dostajesz o '+fl1((hi.w/lo.w-1)*100)+'% więcej.';
   $('hex').innerHTML='<ol>'+picks.map(x=>'<li><span>'+esc(x.m.h)+' – '+esc(x.m.a)+'</span><b>typ '+x.o+'</b></li>').join('')+'</ol><div class="hp">'+per.map(r=>'<div>'+bkb(r.b)+'<strong>'+zl(r.w)+'</strong>kurs '+r.k.toFixed(2).replace('.',',')+'</div>').join('')+'</div>';
   $('hex').hidden=false;box.style.opacity=1};
   if(anim){box.style.opacity=0;setTimeout(put,250)}else put()}
@@ -441,7 +441,7 @@ function hook(){
   if(cand.length<HN){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';$('hex').hidden=true;clearInterval(hexT);return}
   const top=cand.sort((a,b)=>b.r-a.r).slice(0,8),combos=[];
   for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++)for(let c=b+1;c<top.length;c++){const pk=[top[a],top[b],top[c]];
-    const per=BKS.map(bk=>{const k=pk.reduce((p,x)=>p*x.m.k[x.o+'|'+bk],1);return {b:bk,k,w:payout(HS,k)}}).sort((x,y)=>y.w-x.w);combos.push({pk,per,d:per[0].w/per[per.length-1].w})}
+    const per=BKS.map(bk=>{const k=pk.reduce((p,x)=>p*x.m.k[x.o+'|'+bk],1);return {b:bk,k,w:payout(HS,k)}}).sort((x,y)=>y.w-x.w);combos.push({pk,per,d:per[0].w-per[per.length-1].w})}
   combos.sort((x,y)=>y.d-x.d);const NX=[];
   for(const c of combos){if(NX.length>=6)break;if(NX.every(h=>h.pk.filter(x=>c.pk.includes(x)).length<=1))NX.push(c)}
   const key=NX.map(c=>c.pk.map(x=>mid(x.m)+x.o).join()+c.d.toFixed(5)).join('|');if(key===hexK&&hexT)return;hexK=key;HEX=NX;
