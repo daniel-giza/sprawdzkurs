@@ -237,13 +237,14 @@ function renderChart(){
 }
 
 /* 5. Serie i prawda o nich (dane: dział statystyk, ser_druzyna) */
-const TYP={bez_wygranej:'meczów bez wygranej',wygrane:'wygranych',bez_porazki:'meczów bez porażki',porazki:'porażek',remisy:'remisów',bez_remisu:'meczów bez remisu',over25:'meczów z ponad 2,5 gola',under25:'meczów z najwyżej 2 golami',btts:'meczów, w których strzelały obie drużyny',bez_btts:'meczów, w których nie strzelały obie drużyny'};
+const TYP={bez_wygranej:'bez wygranej',wygrane:'z wygraną',bez_porazki:'bez porażki',porazki:'z porażką',remisy:'z remisem',bez_remisu:'bez remisu',over25:'z ponad 2,5 gola',under25:'z najwyżej 2 golami',btts:', w których strzelały obie drużyny',bez_btts:', w których nie strzelały obie drużyny'};
+const plm=n=>n===1?'mecz':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'mecze':'meczów';
 const CEL={wygrana:'wygrana',remis:'remis',porazka:'porażka','porażka':'porażka',btts:'obie drużyny strzeliły',over25:'ponad 2,5 gola',under25:'najwyżej 2 gole',bez_wygranej:'brak wygranej',bez_porazki:'brak porażki'};
 function serCard(d,nm){
   if(!d||!d.serie)return '';
   const ss=d.serie.slice(0,4);
   return '<div><h3 style="margin:8px 0 4px;font-size:15px">'+esc(nm)+'</h3>'+(ss.length?'<ul class="ml">'+ss.map(x=>{const zr=x.dom==null?'':x.dom?' u siebie':' na wyjeździe';const roz=x.czestosc_kurs-x.p_kurs;
-    return '<li style="display:block"><b>'+x.dl+' '+esc(TYP[x.typ]||x.typ)+' z rzędu'+zr+'.</b> Następny mecz po takiej serii: '+esc(CEL[x.cel]||x.cel)+' w <b>'+n1(x.czestosc_kurs)+'%</b> przypadków, kurs zakładał <b>'+n1(x.p_kurs)+'%</b>. <span class="mut">'+x.n_kurs.toLocaleString('pl-PL')+' przypadków'+(x.grupa==='POL'?' w ligach polskich':' w 38 ligach')+', niepewność ±'+n1(x.ci_pp)+' p.p.'+(Math.abs(roz)<=x.ci_pp?' Różnica mieści się w niepewności: kurs dobrze wycenia tę serię.':' Różnica jest za mała, żeby pokryć podatek 12%.')+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak serii dłuższych niż 1 mecz.</p>')+'</div>'}
+    return '<li style="display:block"><b>'+x.dl+' '+plm(x.dl)+' z rzędu'+zr+((TYP[x.typ]||'').startsWith(',')?'':' ')+esc(TYP[x.typ]||x.typ)+'.</b> Następny mecz po takiej serii: '+esc(CEL[x.cel]||x.cel)+' w <b>'+n1(x.czestosc_kurs)+'%</b> przypadków, kurs zakładał <b>'+n1(x.p_kurs)+'%</b>. <span class="mut">'+x.n_kurs.toLocaleString('pl-PL')+' przypadków'+(x.grupa==='POL'?' w ligach polskich':' w 38 ligach')+', niepewność ±'+n1(x.ci_pp)+' p.p.'+(Math.abs(roz)<=x.ci_pp?' Różnica mieści się w niepewności: kurs dobrze wycenia tę serię.':' Różnica jest za mała, żeby pokryć podatek 12%.')+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak serii dłuższych niż 1 mecz.</p>')+'</div>'}
 function serSection(){
   if(!SER||(!SER[0]&&!SER[1]))return '';
   const a=serCard(SER[0],M.h),b=serCard(SER[1],M.a);if(!a&&!b)return '';
