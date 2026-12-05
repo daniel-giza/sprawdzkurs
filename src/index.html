@@ -94,11 +94,11 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .mi .vs{font-weight:700;font-size:16px;line-height:1.3;margin-top:2px}
 .mi .vs i{font-style:normal;font-weight:500;color:var(--mut);margin:0 4px}
 .ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.odd{border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:60px;padding:5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15;color:#64748b;transition:background .15s,border-color .15s}
+.odd{border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:60px;padding:5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;line-height:1.15;color:#64748b;transition:background .15s,border-color .15s}
 .odd:hover{border-color:#94a3b8}
-.odd .ty{font-size:11px;font-weight:700}
-.odd .k{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
-.odd .bk{font-size:10px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:100%;margin-top:2px}
+.odd .ty{font-size:11px;font-weight:700;line-height:13px;padding-left:2px}
+.odd .k{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1;margin:auto 0}
+.odd .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:3px;width:100%;margin-bottom:2px}.odd .bk{font-size:9px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;min-width:0;line-height:13px}
 .bkb{display:inline-block;border-radius:3px;padding:0 4px;font-size:9px;font-weight:800;line-height:13px;letter-spacing:.2px;vertical-align:middle;margin:0 1px;white-space:nowrap}.odd .bkb{margin:0}
 .bkd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:baseline}
 .bk-sts{background:linear-gradient(90deg,#f7941d 0 50%,#1d4ed8 50% 100%);color:#fff;text-shadow:0 0 1px rgba(0,0,0,.35)}.bk-efortuna{background:#ffd400;color:#000}.bk-superbet{background:#fff;color:#e2001a;box-shadow:inset 0 0 0 1px #f2b8bf}.bk-betclic{background:#e30613;color:#fff}.bkd.bk-superbet{background:#e2001a;box-shadow:none}
@@ -443,7 +443,7 @@ function render(){
     const btns=info.map(x=>{
       const on=slip.some(s=>s.id===id&&s.o===x.o),sig=x.o===mgo&&mg>0;
       const who=x.who.length>2?'wszędzie':x.who.join(', '),whoH=x.wb.length>2?'wszędzie':x.wb.map(bkb).join('');
-      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="ty">'+x.o+'</span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span><span class="bk">'+(x.hi?whoH:'')+'</span>'+(sig?'<span class="gp">+'+pct(mg)+' vs najgorsza</span>':'')+'</button>'}).join('');
+      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="hd"><span class="ty">'+x.o+'</span><span class="bk">'+(x.hi?whoH:'')+'</span></span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span>'+(sig?'<span class="gp">+'+pct(mg)+' vs najgorsza</span>':'')+'</button>'}).join('');
     const isOpen=open.has(id);
     const tbl=isOpen?'<div class="tbl"><table><tr><th></th>'+BKS.map(b=>'<th>'+bkb(b)+'</th>').join('')+'</tr>'+info.map(x=>'<tr><td>'+x.o+'</td>'+x.all.map(r=>{
         if(!r.k)return '<td class="off">–</td>';
