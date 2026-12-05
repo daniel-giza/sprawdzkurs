@@ -435,8 +435,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205222306"></script>
-<script src="/alerty.js?v=20261205222306"></script>
+<script src="/serie.js?v=20261205222652"></script>
+<script src="/alerty.js?v=20261205222652"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -554,18 +554,19 @@ function showHex(anim){const c=HEX[hexI];if(!c)return;const picks=c.pk.slice().s
   if(anim){box.style.opacity=0;setTimeout(put,250)}else put()}
 function hook(){
   const now=Date.now();
-  const fbk=m=>BKS.filter(b=>OUT.every(o=>m.k[o+'|'+b]));
+  /* audyt 5.12: w przykładzie tylko kursy z tej samej chwili (ta sama zasada 20 min co w kuponie) */
+  const FB=new Map(),fbk=m=>{if(FB.has(m))return FB.get(m);const a=BKS.filter(b=>OUT.every(o=>m.k[o+'|'+b])),nw=a.length?Math.max(...a.map(b=>+ageOf(m,b))):0,r=a.filter(b=>nw-ageOf(m,b)<=AGW);FB.set(m,r);return r};
   const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&fbk(m).length>=3).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,HPOOL);
   const cand=[];ms.forEach(m=>{let best=null;const fb=fbk(m);OUT.forEach(o=>{const ks=fb.map(b=>m.k[o+'|'+b]),es=fb.map(b=>ef(b,m.k[o+'|'+b]));if(Math.max(...ks)>HCAP)return;const r=Math.max(...es)/Math.min(...es);if(!best||r>best.r)best={m,o,r}});if(best)cand.push(best)});
   if(cand.length<HN){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u co najmniej trzech bukmacherów.';$('hmeth').textContent='';$('hex').hidden=true;clearInterval(hexT);return}
   const top=cand.sort((a,b)=>b.r-a.r).slice(0,8),combos=[];
   for(let a=0;a<top.length;a++)for(let b=a+1;b<top.length;b++)for(let c=b+1;c<top.length;c++){const pk=[top[a],top[b],top[c]];
-    const per=BKS.filter(bk=>pk.every(x=>x.m.k[x.o+'|'+bk])).map(bk=>{const k=pk.reduce((p,x)=>p*x.m.k[x.o+'|'+bk],1);return {b:bk,k,w:payout(HS,k,bk)}});if(per.length<3)continue;per.sort((x,y)=>y.w-x.w);combos.push({pk,per,d:per[0].w-per[per.length-1].w})}
+    const per0=BKS.filter(bk=>pk.every(x=>fbk(x.m).includes(bk))).map(bk=>{const k=pk.reduce((p,x)=>p*x.m.k[x.o+'|'+bk],1);return {b:bk,k,w:payout(HS,k,bk),age:Math.min(...pk.map(x=>+ageOf(x.m,bk)))}}),nw=per0.length?Math.max(...per0.map(r=>r.age)):0,per=per0.filter(r=>nw-r.age<=AGW);if(per.length<3)continue;per.sort((x,y)=>y.w-x.w);combos.push({pk,per,d:per[0].w-per[per.length-1].w})}
   combos.sort((x,y)=>y.d-x.d);const NX=[];
   for(const c of combos){if(NX.length>=6)break;if(NX.length>=2&&c.d<100)break;if(NX.every(h=>h.pk.filter(x=>c.pk.includes(x)).length<=1))NX.push(c)}
   const key=NX.map(c=>c.pk.map(x=>mid(x.m)+x.o).join()+c.d.toFixed(5)).join('|');if(key===hexK&&hexT)return;hexK=key;HEX=NX;
   hexI=0;showHex();clearInterval(hexT);if(HEX.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)hexT=setInterval(()=>{hexI=(hexI+1)%HEX.length;showHex(true)},6000);
-  $('hmeth').innerHTML='Przykład liczony na bieżąco z kursów wszystkich porównywanych bukmacherów, którzy mają te mecze w ofercie: spośród '+HPOOL+' najbliższych meczów wybieramy '+HN+', w których kursy na ten sam typ (do '+n2(HCAP)+') różnią się najbardziej. Kupon AKO, stawka '+HS+' zł. Wypłata = '+HS+' zł × '+MN+' × kurs łączny, po podatku '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł. Procent i różnicę w zł zaokrąglamy w dół. Przykład odświeża się co 5 minut. To nie jest typ ani rekomendacja zakładu.';
+  $('hmeth').innerHTML='Przykład liczony na bieżąco z kursów wszystkich porównywanych bukmacherów, którzy mają te mecze w ofercie, wyłącznie z kursów pobranych w tym samym czasie (do 20 min różnicy): spośród '+HPOOL+' najbliższych meczów wybieramy '+HN+', w których kursy na ten sam typ (do '+n2(HCAP)+') różnią się najbardziej. Kupon AKO, stawka '+HS+' zł. Wypłata = '+HS+' zł × '+MN+' × kurs łączny, po podatku '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł. Procent i różnicę w zł zaokrąglamy w dół. Przykład odświeża się co 5 minut. To nie jest typ ani rekomendacja zakładu.';
 }
 
 const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'zdarzenia':'zdarzeń');
@@ -850,7 +851,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205222306',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205222652',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
