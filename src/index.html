@@ -71,7 +71,7 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visi
 .lg .ga{color:var(--mut);font-weight:500}.shotb{display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 4px;font-weight:700}.shoti{font-size:12.5px;color:var(--mut);margin:0 0 8px}.pw .ag{font-weight:400;color:var(--mut)}.pw .ag.old{color:#b45309;font-weight:700}.ptg{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;color:var(--mut);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 10px;margin:6px 0}.ptg input{margin-top:2px;flex-shrink:0}.lg .ga.old{color:#b45309}
 .seg button{border:0;background:none;font-size:14px;font-weight:600;min-height:36px;padding:4px 14px;border-radius:9px;cursor:pointer;color:var(--mut);white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
-.fbtn{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:12px;min-height:42px;padding:4px 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.fbtn{flex-shrink:0;margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:12px;min-height:42px;padding:4px 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .fbtn[aria-pressed=true]{border-color:var(--ink)}
 .fbtn i{font-style:normal;background:var(--y);color:var(--nav);font-size:12px;font-weight:800;border-radius:999px;padding:0 6px}
 .ctrl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 10px}
@@ -112,7 +112,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .pr .pv{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;color:#334155;font-variant-numeric:tabular-nums}.pr .pv b{color:#0f172a}
 .odd{border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:60px;padding:5px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;line-height:1.15;color:#64748b;transition:background .15s,border-color .15s}
 .odd:hover{border-color:#94a3b8}
-.odd .ty{font-size:12px;font-weight:700;line-height:13px;padding-left:2px}
+.odd .ty{font-size:12px;font-weight:700;line-height:13px;padding-left:2px;min-width:max-content}
 .odd .k{font-size:17px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1;margin:auto 0}
 .odd .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:3px;width:100%;margin-bottom:2px}.odd .bk{font-size:12px;font-weight:600;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px;min-width:0;line-height:13px}
 .bkb{display:inline-block;border-radius:3px;padding:0 4px;font-size:12px;font-weight:800;line-height:13px;letter-spacing:.2px;vertical-align:middle;margin:0 1px;white-space:nowrap}.odd .bkb{margin:0}
@@ -775,6 +775,6 @@ function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Mat
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205153543',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205154057',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
