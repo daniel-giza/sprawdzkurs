@@ -23,7 +23,7 @@ button,input,select{font:inherit;color:inherit}
 .logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
 .back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
 .age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
-.hd{padding:18px 0 22px}
+.hd{padding-top:18px;padding-bottom:22px}
 .hd h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.6px}
 .hd p{margin:8px 0 0;color:#cbd5e1;max-width:70ch}
 .flag{display:inline-block;background:var(--y);color:var(--nav);font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
@@ -74,7 +74,14 @@ table.m td b{color:var(--g)}
 .empty{padding:20px;color:var(--mut)}
 footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
 .note{font-size:13px;color:var(--mut);margin:0 0 10px}
-.fut h2{margin:0 0 10px;font-size:20px;letter-spacing:-.3px}
+.fut{border-top:5px solid var(--y)}
+.fut h2{margin:0 0 10px;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--g);background:#dcfce7;border-radius:999px;padding:2px 10px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a;animation:pl 1.6s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}}
+.lgs button[aria-pressed=true]{background:var(--y)!important;color:var(--nav)!important;border-color:var(--y)!important}
+table.fm>tbody>tr:not(.det):hover{background:#fffbeb}
 .fut .row{margin-bottom:10px}
 .lgs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
 .lgs button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:600;cursor:pointer}
@@ -87,12 +94,14 @@ table.fm{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;f
 table.fm th,table.fm td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:left;white-space:nowrap;vertical-align:top}
 table.fm th{font-size:12px;color:var(--mut)}
 table.fm td.o{text-align:right}
-table.fm td.o b{display:block;font-size:15px}
+table.fm td.o b{display:block;font-size:17px;color:var(--g)}
+table.fm td.o small:first-of-type{color:var(--ink);font-weight:600}
 table.fm td.o small{display:block;color:var(--mut);font-size:11.5px}
 .bkt{display:inline-block;border-radius:5px;padding:0 5px;font-size:11px;font-weight:800;margin-top:2px}
 .bk-sts{background:linear-gradient(90deg,#f7941d 0 50%,#1d4ed8 50% 100%);color:#fff}.bk-efortuna{background:#ffd400;color:#000}.bk-superbet{background:#e2001a;color:#fff}.bk-betclic{background:#e30613;color:#fff}.bk-betfan{background:#0b2545;color:#ffd23f}
 .sb{min-height:36px;border-radius:10px;padding:0 10px;font-weight:700;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
-.sb.on{background:var(--g);border-color:var(--g);color:#fff}
+.sb[data-add]{border-color:var(--y);background:#fef9c3}.sb[data-add]:hover{background:var(--y)}
+.sb.on{background:var(--g)!important;border-color:var(--g)!important;color:#fff}
 tr.det td{background:var(--soft);white-space:normal}
 .det table{border-collapse:collapse;font-size:13px}
 .mgl{margin:10px 0 4px;font-weight:800;font-size:13px}.mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -103,7 +112,14 @@ details.hist>summary::-webkit-details-marker{display:none}
 details.hist>summary::after{content:" ▾"}details.hist[open]>summary::after{content:" ▴"}
 details.hist>summary small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 details.hist[open]>summary{margin-bottom:14px}
-.fcnt{color:var(--mut);font-size:13px;margin:6px 0}
+.fcnt{margin:8px 0;font-size:16px;font-weight:800;color:var(--ink)}
+#kbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nav);color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+#kbar .in{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#kbar .kt{flex:1;min-width:0}#kbar .kt b{font-size:16px}#kbar .kt span{display:block;color:#cbd5e1;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#kbar a.kg{background:var(--y);color:var(--nav);font-weight:800;text-decoration:none;border-radius:12px;padding:12px 16px;white-space:nowrap}
+#kbar button{background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer}
+body.hask{padding-bottom:90px}
+@media(max-width:700px){#kbar .in{flex-wrap:wrap;gap:8px}#kbar .kt{flex-basis:100%}#kbar a.kg{flex:1;text-align:center;padding:12px 10px}body.hask{padding-bottom:130px}}
 @media(max-width:700px){table.fm{min-width:0}table.fm thead{display:none}
 table.fm>tbody>tr:not(.det){display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
 table.fm>tbody>tr>td{border:0;padding:2px 4px;white-space:normal}
@@ -125,7 +141,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
 </header>
 <main class="in">
  <section class="card fut" id="fut" aria-labelledby="futh">
-  <h2 id="futh">Nadchodzące mecze</h2>
+  <h2 id="futh">Nadchodzące mecze <span class="live" id="flive">kursy na żywo</span></h2>
   <div class="lgs" id="flg" role="group" aria-label="Ligi"></div>
   <div class="row">
    <label class="fi"><span>Od dnia</span><input type="date" id="fod"></label>
@@ -385,7 +401,7 @@ function render(){
   let r=M.filter(m=>new Date(m.t)>now-105*6e4&&(!LG.size||LG.has(m.l))&&(!d0||ymd(new Date(m.t))>=d0)&&(!d1||ymd(new Date(m.t))<=d1)&&(!q||nrm(m.h+' '+m.a).includes(q)));
   if(k0!=null||k1!=null)r=r.filter(m=>(fo?[fo]:OS).some(o=>{const b=(m.o[o]||[])[0];return b&&(k0==null||b.k>=k0)&&(k1==null||b.k<=k1)}));
   const s=$('fs').value;r.sort(s==='r'?(a,b)=>b.rd-a.rd:s==='m'?(a,b)=>(a.mar??9)-(b.mar??9):(a,b)=>new Date(a.t)-new Date(b.t));
-  $('fcnt').textContent=r.length?('Meczów: '+r.length+(r.length>150?' (pokazuję 150 pierwszych, zawęź filtr)':'')):'Brak nadchodzących meczów dla tego filtra.';
+  $('fcnt').textContent=r.length?('Znalezione mecze: '+r.length+(r.length>150?' (pokazuję 150 pierwszych, zawęź filtr)':'')):'Brak nadchodzących meczów dla tego filtra.';
   const inS=(m,o)=>slip.some(x=>x.id===mid(m)&&x.o===o);
   $('ftb').innerHTML=r.slice(0,150).map((m,i)=>{const id=esc(mid(m));
     const box=(o,tag,lab)=>{const a=m.o[o];if(!a.length)return '<'+tag+' class="o" data-l="'+lab+'">–</'+tag+'>';const b=a[0],lo=a[a.length-1];
@@ -399,8 +415,11 @@ function render(){
   $('ftb').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const id=mid(R[+b.dataset.all]);OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()});
   $('ftb').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hist(R[+b.dataset.h]));
 }
-function kup(){let e=$('kupl');if(!e){e=document.createElement('p');e.id='kupl';e.className='fcnt';$('fcnt').after(e)}
-  e.innerHTML=slip.length?'W kuponie: '+slip.length+' '+(slip.length===1?'zdarzenie':slip.length<5?'zdarzenia':'zdarzeń')+'. <a href="/">Porównaj wypłatę u bukmacherów →</a>':''}
+function kup(){let e=$('kbar');if(!e){e=document.createElement('div');e.id='kbar';document.body.appendChild(e)}
+  const n=slip.length;document.body.classList.toggle('hask',n>0);e.hidden=!n;if(!n)return;
+  const nm=slip.map(x=>{const p=x.id.split('|');return p[1]+' – '+p[2]+': '+(XS[x.o]||x.o)}).join(' · ');
+  e.innerHTML='<div class="in"><div class="kt"><b>Twój kupon: '+n+' '+(n===1?'zdarzenie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'zdarzenia':'zdarzeń')+'</b><span>'+esc(nm)+'</span></div><button type="button" id="kclr">Wyczyść</button><a class="kg" href="/">Porównaj wypłatę u 5 bukmacherów →</a></div>';
+  $('kclr').onclick=()=>{slip=[];localStorage.setItem('cm-slip','[]');render();kup()}}
 /* Historia podobnych: średni kurs rynku ±8% dla 1, X, 2 */
 function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];return a.length?a.reduce((s,x)=>s+x.k,0)/a.length:null};
   const set=(n,v)=>{if(F[n])F[n].value=v==null?'':String(Math.round(v*100)/100).replace('.',',')};
@@ -411,7 +430,7 @@ function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];ret
 const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
 fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
   TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;
-  M=(d.mecze||[]).map(prep);const ls=[...new Set(M.map(m=>m.l))].sort();
+  M=(d.mecze||[]).map(prep);if(d.pobrano)$('flive').textContent='kursy na żywo · '+new Date(d.pobrano).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const ls=[...new Set(M.map(m=>m.l))].sort();
   $('flg').innerHTML='<button type="button" data-l="" aria-pressed="true">Wszystkie ligi</button>'+ls.map(l=>'<button type="button" data-l="'+esc(l)+'" aria-pressed="false">'+esc(l)+'</button>').join('');
   $('flg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(!l)LG.clear();else LG.has(l)?LG.delete(l):LG.add(l);$('flg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l?LG.has(x.dataset.l):!LG.size)));render()});
   render();kup()}).catch(()=>{$('fcnt').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
