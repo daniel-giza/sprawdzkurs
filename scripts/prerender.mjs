@@ -21,7 +21,7 @@ const errs = [];
 page.on('pageerror', e => errs.push(String(e)));
 await page.route('**/*', r => {
   const u = r.request().url();
-  if (u.startsWith('https://sprawdzkurs.local/')) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: tpl });
+  if (u.startsWith('https://sprawdzkurs.local/') && !u.endsWith('.js')) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: tpl });
   if (u.includes('/rest/v1/rpc/sk_dane')) return r.fulfill({ status: 200, contentType: 'application/json', body: data });
   return r.abort();
 });
