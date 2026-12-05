@@ -707,7 +707,7 @@ $('pgo').onclick=()=>{if(!DATA)return;
       else if(ev||near.length)miss.push(L[i]+(near.length?' (nie mamy takiego meczu; najbliższe: '+near.slice(0,2).map(x=>x.h+' – '+x.a).join(', ')+')':''));
       continue}
     let o=typOf(L[i].replace(/^\s*\d+[.)]\s*/,''),null);
-    for(let j=i+1;!o&&j<=i+2&&j<L.length;j++){if(findMatch(L[j])&&toks(L[j]).length>2)break;const t=typOf(L[j],m);if(t){o=t;used.add(j)}}
+    for(let j=i+1;!o&&j<=i+2&&j<L.length;j++){if(findMatch(L[j])&&twoSided(L[j]))break;const t=typOf(L[j],m);if(t){o=t;used.add(j)}}
     if(o==='1'||o==='2'){const c=nrm(L[i]),pos=n=>{let r=-1;for(const t of ttok(n)){const k=c.search(new RegExp('(^|[^a-z0-9])'+t.slice(0,5)));if(k>=0&&(r<0||k<r))r=k}return r},ph=pos(m.h),pa=pos(m.a);if(ph>=0&&pa>=0&&pa<ph)o=o==='1'?'2':'1'}
     if(o==='N1'||o==='N2')o=o.slice(1);
     if(o==='DC'){bad.push(L[i]+': typ spoza 1X2 (porównujemy tylko 1, X, 2)');continue}
