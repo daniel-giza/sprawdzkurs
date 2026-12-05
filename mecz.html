@@ -194,7 +194,7 @@ rpc('sk_dane').catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{
   const g=M.g||d.pobrano;$('ts').textContent='Kursy pobrane '+(g?hm(g):'niedawno')+'. Wszystkie wypłaty po 12% podatku od stawki.';
   renderOdds();
   Promise.all([rpc('ser_druzyna',{p_nazwa:M.h}).catch(()=>null),rpc('ser_druzyna',{p_nazwa:M.a}).catch(()=>null)]).then(r=>{SER=r;if(X)renderRest()});
-  return rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}).then(x=>{X=x||{};renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
+  return rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}).then(x=>{X=x||{};if(X.ruch)for(const k of Object.keys(X.ruch))if(!BKS.includes(k.split('|')[0]))delete X.ruch[k];renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
 }).catch(()=>{$('ld').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
 
 /* 1. Kursy 1X2 po podatku */
@@ -307,7 +307,7 @@ function renderSum(){const e=$('suml');if(!e||!M)return;const L=[];
     const tb=X.tabela||[],ph=tb.findIndex(r=>r.t===X.druzyny[0]),pa=tb.findIndex(r=>r.t===X.druzyny[1]);
     if(ph>=0&&pa>=0)L.push('<b>Tabela:</b> '+esc(M.h)+' '+(ph+1)+'. miejsce ('+tb[ph].pkt+' pkt), '+esc(M.a)+' '+(pa+1)+'. ('+tb[pa].pkt+' pkt).');
     const rh=przerwa('h'),ra=przerwa('a');if(rh&&ra&&rh.n>=0&&ra.n>=0)L.push('<b>Przerwa przed meczem:</b> '+esc(M.h)+' '+dni(rh.n)+', '+esc(M.a)+' '+dni(ra.n)+(Math.abs(rh.n-ra.n)>=3?' (różnica '+dni(Math.abs(rh.n-ra.n))+')':'')+'. Liczymy mecze ligowe.')}
-  const R=(X&&X.ruch)||{};let big=null;for(const k in R){const p=R[k];if(p.length<2)continue;const [b,o]=k.split('|'),a0=+p[0][1],now=kv(o,b)||+p[p.length-1][1],ch=now/a0-1;if(OS.includes(o)&&Math.abs(ch)>.004&&(!big||Math.abs(ch)>Math.abs(big.ch)))big={b,o,a0,now,ch}}
+  const R=(X&&X.ruch)||{};let big=null;for(const k in R){const p=R[k];if(p.length<2)continue;const [b,o]=k.split('|'),a0=+p[0][1],now=kv(o,b)||+p[p.length-1][1],ch=now/a0-1;if(BKS.includes(b)&&OS.includes(o)&&Math.abs(ch)>.004&&(!big||Math.abs(ch)>Math.abs(big.ch)))big={b,o,a0,now,ch}}
   if(big)L.push('<b>Największa zmiana kursu:</b> '+BK[big.b]+', '+esc(nm[big.o])+': '+n2(big.a0)+' → '+n2(big.now)+' ('+(big.ch>0?'+':'')+n1(big.ch*100)+'%).');
   e.innerHTML=L.map(x=>'<li>'+x+'</li>').join('')||'<li class="mut">Za mało danych.</li>'}
 /* Porównanie drużyn obok siebie */
