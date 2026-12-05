@@ -460,10 +460,12 @@ $('tx').innerHTML='<option value="'+PODATEK.stawka+'" selected>'+pc(PODATEK.staw
 $('pit').innerHTML='<option value="'+PODATEK.wygrana+'" selected>'+pc(PODATEK.wygrana)+'</option>';
 document.querySelector('label[for=pit]').textContent='Podatek od wygranej > '+PR+' zł';
 document.querySelectorAll('[data-tx]').forEach(e=>e.textContent=pc(PODATEK.stawka));
-function payout(s,od,b){const tx=b?txb(b):+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>PODATEK.prog?g*(1-pit):g}
+function payout(s,od,b){const tx=b?txb(b):+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return gr(g>PODATEK.prog?g*(1-pit):g)}
+/* Bukmacherzy ucinają wypłatę do pełnego grosza w dół (STS 203,1744→203,17; Fortuna 184,5888→184,58) */
+function gr(v){return Math.floor(v*100+1e-6)/100}
 function calc(){
   const s=+$('st').value||0, oe=$('od'), od=(oe.dataset.raw&&(+oe.dataset.raw).toFixed(2)===oe.value?+oe.dataset.raw:+oe.value)||0, tx=+$('tx').value, pit=+$('pit').value;
-  const base=s*(1-tx), gross=base*od, pitAmt=gross>PODATEK.prog?gross*pit:0, net=gross-pitAmt, eff=s>0?net/s:0;
+  const base=s*(1-tx), gross=base*od, pitAmt=gross>PODATEK.prog?gross*pit:0, net=gr(gross-pitAmt), eff=s>0?net/s:0;
   $('net').textContent=zl(net);
   $('brk').innerHTML='Podatek od stawki <b>'+zl(s*tx)+'</b> · w grze <b>'+zl(base)+'</b><br>'+
     'Wygrana brutto <b>'+zl(gross)+'</b>'+(pitAmt?' · podatek od wygranej <b>'+zl(pitAmt)+'</b>':'')+'<br>'+
@@ -700,7 +702,7 @@ $('pgo').onclick=()=>{if(!DATA)return;
   const L=$('ptxt').value.replace(/\s*[-–—]\s*\r?\n\s*/g,' - ').split(/\r?\n|[;,]\s+(?=[^\d\s])/).map(x=>x.trim()).filter(Boolean);
   let ok=0;const miss=[],bad=[],used=new Set();
   for(let i=0;i<L.length;i++){if(used.has(i))continue;const m=findMatch(L[i]);
-    const ev=/\S\s*(-|–|—|vs\.?|:)\s*\S/i.test(L[i])&&/[a-ząćęłńóśźż]{3}/i.test(L[i]);
+    const ev=/\S\s*(-|–|—|vs\.?)\s*\S/i.test(L[i])&&/[a-ząćęłńóśźż]{3}/i.test(L[i]);
     if(!m){const meta=/^(kurs|stawka|wygrana|podatek|kupon|data|suma)/i.test(nrm(L[i]));if(meta)continue;
       const near=nearMatches(L[i]);
       if(near.length&&!twoSided(L[i]))bad.push(L[i]+': nie wiem, który mecz. Pasuje do: '+near.slice(0,3).map(x=>x.h+' – '+x.a).join(', ')+'. Wpisz obie drużyny, np. „'+near[0].h+' - '+near[0].a+' 1”');
