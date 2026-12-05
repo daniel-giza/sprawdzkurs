@@ -214,7 +214,11 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .aud .aw{margin:0 0 12px}.aud .an{display:block;font-size:42px;line-height:1.05;font-weight:800;color:var(--y);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .aud .at{display:block;font-size:17px;line-height:1.35;margin-top:4px}.aud .at b{color:#fff}
 .aud .ar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}.aud .ar>span{color:#cbd5e1;font-size:15px;display:flex;align-items:center;gap:8px}.aud .ar .bkb{font-size:12px;line-height:18px;padding:0 6px}
-.aud .ar b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.aud .ar.best b{color:#86efac}.aud .ak{margin:6px 0 0;font-size:12.5px;color:#94a3b8}
+.aud .ar b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.aud .ar.best b{color:#86efac}.aud .kt{margin:0 0 2px;font-size:16px}
+.aud .kd{display:block;margin:0 0 4px;padding:10px 12px;border-radius:12px;background:rgba(134,239,172,.16);color:#bbf7d0;font-size:16px;line-height:1.3;font-weight:600}
+.aud .kd b{display:block;font-size:32px;line-height:1.1;font-weight:800;color:#86efac;white-space:nowrap;font-variant-numeric:tabular-nums}
+.aud .kd span{display:block;margin-top:2px;font-size:17px}
+.aud .ak{margin:6px 0 0;font-size:12.5px;color:#94a3b8}
 .aud .ab{display:block;margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(134,239,172,.15);color:#86efac;font-weight:700;font-size:15px}
 #add.mini>*:not(.keep){display:none!important}.addmore{display:none;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:15px;padding:6px 0;cursor:pointer}#add.mini .addmore{display:inline-block!important}
 .add input[type=search]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
@@ -382,7 +386,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205174625"></script>
+<script src="/serie.js?v=20261205175216"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -544,8 +548,11 @@ function renderSlip(){
         '<div class="ar best"><span>'+bkb(where)+' Twój kupon</span><b>'+zl(wm)+'</b></div>'+(lw.b!==where?'<div class="ar"><span>'+bkb(lw.b)+' Ten sam kupon</span><b>'+zl(wl)+'</b></div>':'')+'<p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'}
     return '<div class="aud"><p class="aw"><span class="an">+'+zlf(wt-wm)+'</span><span class="at">tyle <b>więcej wypłacisz '+BKW[top.b]+'</b><br>niż '+BKW[where]+', za ten sam kupon</span></p>'+
       '<div class="ar"><span>'+bkb(where)+' Twój kupon</span><b>'+zl(wm)+'</b></div><div class="ar best"><span>'+bkb(top.b)+' Ten sam kupon</span><b>'+zl(wt)+'</b></div><p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'})();
+  const hero=aud||ok.length<2?'':(()=>{const t=ok[0],w=ok[ok.length-1],d=t.w-w.w;
+    if(d<0.005)return '<div class="aud kwin"><p class="aw"><span class="at kt">Wszyscy porównywani bukmacherzy wypłacą tyle samo</span><span class="an">'+zl(t.w)+'</span></p><p class="ak">Kwota na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p></div>';
+    return '<div class="aud kwin"><p class="aw"><span class="at kt">Najwięcej wypłacisz <b>'+BKW[t.b]+'</b></span><span class="an">'+zl(t.w)+'</span></p><p class="kd"><b>+'+zlf(d)+'</b><span>więcej niż '+BKW[w.b]+' za ten sam kupon</span></p><p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'. Pełne porównanie niżej.</p></div>'})();
   const stale=ok.filter(r=>Date.now()-r.age>OLD);
-  box.innerHTML=aud+(stale.length?'<p class="kinfo stale" style="margin:0 0 8px">Kursy '+stale.map(r=>BK[r.b]).join(', ')+' pobraliśmy ponad 10 min temu. Bukmacher mógł je zmienić: przed postawieniem porównaj kurs całkowity u bukmachera.</p>':'')+'<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek '+pc(PODATEK.stawka)+' płacisz raz od stawki całego kuponu'+(ok.some(r=>txb(r.b)===0)&&+$('tx').value>0?' (Betclic: promocja bez podatku od stawki, warunki niżej w „Jaki haczyk?”)':'')+'</p>'+
+  box.innerHTML=aud+hero+(stale.length?'<p class="kinfo stale" style="margin:0 0 8px">Kursy '+stale.map(r=>BK[r.b]).join(', ')+' pobraliśmy ponad 10 min temu. Bukmacher mógł je zmienić: przed postawieniem porównaj kurs całkowity u bukmachera.</p>':'')+'<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek '+pc(PODATEK.stawka)+' płacisz raz od stawki całego kuponu'+(ok.some(r=>txb(r.b)===0)&&+$('tx').value>0?' (Betclic: promocja bez podatku od stawki, warunki niżej w „Jaki haczyk?”)':'')+'</p>'+
     ok.map((r,i)=>{const w=r.w,d=w-wlo,best=i===0&&whi-wlo>0.004;
       return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+bkn(r.b)+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+'<span class="ag'+(Date.now()-r.age>OLD?' old':'')+'"> · kursy z '+tm(r.age)+'</span>'+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku od stawki':'')+(s*(1-txb(r.b))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-txb(r.b))*r.k-w):'')+(best?' · najwięcej (+'+zlf(d)+')':d>0.004?' · +'+zlf(d)+' więcej niż najsłabszy':ok.length>1&&whi-wlo>0.004?' · najmniej':'')+'</span></div>'}).join('')+
     per.filter(r=>!r.k).map(r=>'<div class="pw"><span class="n">'+bkn(r.b)+'</span><span class="a">–</span><span class="l">brak któregoś typu w ofercie</span></div>').join('')+
@@ -785,7 +792,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205174625',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205175216',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
