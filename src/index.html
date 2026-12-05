@@ -118,6 +118,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .bkb{display:inline-block;border-radius:3px;padding:0 4px;font-size:9px;font-weight:800;line-height:13px;letter-spacing:.2px;vertical-align:middle;margin:0 1px;white-space:nowrap}.odd .bkb{margin:0}
 .bkd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:baseline}
 .bk-sts{background:linear-gradient(90deg,#f7941d 0 50%,#1d4ed8 50% 100%);color:#fff;text-shadow:0 0 1px rgba(0,0,0,.35)}.bk-efortuna{background:#ffd400;color:#000}.bk-superbet{background:#fff;color:#e2001a;box-shadow:inset 0 0 0 1px #f2b8bf}.bk-betclic{background:#e30613;color:#fff}.bk-betfan{background:#0b2545;color:#ffd23f}.bkd.bk-superbet{background:#e2001a;box-shadow:none}
+.odd .pp{font-size:11px;font-weight:600;color:#64748b;line-height:1.1;margin-top:1px;font-variant-numeric:tabular-nums}.odd2 .bx2 em{font-style:normal;font-size:9.5px;font-weight:700;color:#475569}.odd2 .bx2{max-width:100%;flex-wrap:wrap;row-gap:1px}.odd2 .bx2 .bkb{flex-shrink:0}
 .odd .gp{font-size:10px;font-weight:800;color:var(--g);text-align:center;line-height:1.15}
 .odd.sig{color:var(--ink)}
 .odd.sig .k{font-size:19px;font-weight:800}
@@ -396,10 +397,18 @@ const pct=v=>(v*100).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFrac
 const XM=['O','U','T','N'],XL={O:'Powyżej 2,5 gola',U:'Poniżej 2,5 gola',T:'Obie strzelą: tak',N:'Obie strzelą: nie'},XS={O:'Powyżej 2,5',U:'Poniżej 2,5',T:'Obie: tak',N:'Obie: nie'};
 /* Więcej rynków (5.12): podwójna szansa, linie goli, gole drużyn */
 const LN={'05':'0,5','15':'1,5','35':'3,5','45':'4,5'};
-const MG=[['Podwójna szansa',['1X','12','X2']],['Liczba goli w meczu',['O05','U05','O15','U15','O35','U35','O45','U45']],['Gole gospodarza',['HO05','HU05','HO15','HU15']],['Gole gościa',['AO05','AU05','AO15','AU15']]];
+const MG=[['Gole (linia 2,5) i obie strzelą',['O','U','T','N']],['Podwójna szansa',['1X','12','X2']],['Liczba goli w meczu',['O05','U05','O15','U15','O35','U35','O45','U45']],['Gole gospodarza',['HO05','HU05','HO15','HU15']],['Gole gościa',['AO05','AU05','AO15','AU15']]];
 for(const c of ['1X','12','X2']){XS[c]=c;XL[c]='Podwójna szansa '+c}
 for(const l in LN){XS['O'+l]='Pow. '+LN[l];XS['U'+l]='Pon. '+LN[l];XL['O'+l]='Powyżej '+LN[l]+' gola';XL['U'+l]='Poniżej '+LN[l]+' gola'}
 for(const t of ['H','A'])for(const l of ['05','15']){const w=t==='H'?'Gospodarz':'Gość';XS[t+'O'+l]=w+' pow. '+LN[l];XS[t+'U'+l]=w+' pon. '+LN[l];XL[t+'O'+l]=w+': powyżej '+LN[l]+' gola';XL[t+'U'+l]=w+': poniżej '+LN[l]+' gola'}
+/* Szansa wg kursów (5.12, Daniel: procent pod kursem): dla każdego bukmachera 1/kurs znormalizowane w obrębie rynku, potem średnia. Podwójna szansa z 1X2. */
+const PAIR=o=>o==='O'?['O','U']:o==='U'?['O','U']:o==='T'||o==='N'?['T','N']:/^([HA]?)[OU](\d5)$/.test(o)?(()=>{const q=o.match(/^([HA]?)[OU](\d5)$/);return [q[1]+'O'+q[2],q[1]+'U'+q[2]]})():null;
+function chance(m,o){const g=OUT.includes(o)?OUT:PAIR(o);
+  if(!g){const f={'1X':['1','X'],'12':['1','2'],'X2':['X','2']}[o];return f?f.reduce((a,x)=>a+(chance(m,x)||0),0)||null:null}
+  const src=OUT.includes(o)?m.k:(m.r||{});let sum=0,n=0;
+  for(const b of BKS){const ks=g.map(x=>src[x+'|'+b]);if(ks.every(Boolean)){const t=ks.reduce((a,k)=>a+1/k,0);sum+=(1/src[o+'|'+b])/t;n++}}
+  return n?sum/n:null}
+const pcs=v=>v==null?'':'<span class="pp" title="Szansa według kursów: średnia bukmacherów po odjęciu marży. To nie jest typ.">'+Math.round(v*100)+'%</span>';
 const kv=(m,o,b)=>m.k[o+'|'+b]||(m.r||{})[o+'|'+b];
 const lab=o=>XS[o]||o;
 const hit=(o,r)=>{const g=r.h+r.a,mm=o.match(/^([HA]?)([OU])(\d)5$/);if(mm){const n=mm[1]==='H'?r.h:mm[1]==='A'?r.a:g,v=+mm[3]+0.5;return mm[2]==='O'?n>v:n<v}
@@ -562,11 +571,11 @@ function render(){
     const btns=info.map(x=>{
       const on=slip.some(s=>s.id===id&&s.o===x.o),sig=x.o===mgo&&mg>0;
       const who=x.who.length>2?'wszędzie':x.who.join(', '),whoH=x.wb.length>2?'wszędzie':x.wb.map(bkb).join('');
-      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="hd"><span class="ty">'+x.o+'</span><span class="bk">'+(x.hi?whoH:'')+'</span></span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span>'+(x.hi&&x.wb.every(b=>txb(b)===0)&&+$('tx').value>0?'<span class="nt">bez podatku</span>':'')+(sig?'<span class="gp">+'+pct(mg)+' vs najgorsza</span>':'')+'</button>'}).join('');
+      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="hd"><span class="ty">'+x.o+'</span><span class="bk">'+(x.hi?whoH:'')+'</span></span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span>'+(x.hi&&x.wb.every(b=>txb(b)===0)&&+$('tx').value>0?'<span class="nt">bez podatku</span>':'')+(sig?'<span class="gp">+'+pct(mg)+' vs najgorsza</span>':'')+pcs(chance(m,x.o))+'</button>'}).join('');
     const rr=m.r||{},x2=XM.map(o=>{const all=BKS.map(b=>({b,k:rr[o+'|'+b]})).filter(r=>r.k&&books.includes(r.b));if(!all.length)return '';const he=Math.max(...all.map(r=>ef(r.b,r.k))),lo0=Math.min(...all.map(r=>ef(r.b,r.k))),tp=all.filter(r=>ef(r.b,r.k)===he),hi=tp[0].k,lo=hi*lo0/he,wb=tp.map(r=>r.b),on=slip.some(s=>s.id===id&&s.o===o);
-      return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+XS[o]+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length>2?'':wb.map(bkb).join(''))+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span></button>'}).join('');
+      return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+XS[o]+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length===1?bkb(wb[0]):'')+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span>'+pcs(chance(m,o))+'</button>'}).join('');
     const btn2=(o,lbl)=>{const all=BKS.map(b=>({b,k:rr[o+'|'+b]})).filter(r=>r.k&&books.includes(r.b));if(!all.length)return '';const he=Math.max(...all.map(r=>ef(r.b,r.k))),lo0=Math.min(...all.map(r=>ef(r.b,r.k))),tp=all.filter(r=>ef(r.b,r.k)===he),hi=tp[0].k,lo=hi*lo0/he,wb=tp.map(r=>r.b),on=slip.some(s=>s.id===id&&s.o===o);
-      return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+lbl+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length>2?'':wb.map(bkb).join(''))+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span></button>'};
+      return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+lbl+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length===1?bkb(wb[0]):'')+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span>'+pcs(chance(m,o))+'</button>'};
     const mOpen=open2.has(id),nMore=MG.reduce((a,g)=>a+g[1].filter(o=>BKS.some(b=>rr[o+'|'+b])).length,0);
     const more=nMore?'<div class="more"><button type="button" class="mbt" data-more="'+esc(id)+'" aria-expanded="'+mOpen+'">'+(mOpen?'Zwiń rynki':'Więcej rynków ('+nMore+') ›')+'</button>'+(mOpen?MG.map(g=>{const bs=g[1].map(o=>btn2(o,XS[o].replace(/^(Gospodarz|Gość) /,''))).join('');return bs?'<p class="mgl">'+g[0]+'</p><div class="ob ob3">'+bs+'</div>':''}).join(''):'')+'</div>':'';
     const ob2=x2?'<div class="ob ob2"><span class="obl">Gole (linia 2,5) i obie strzelą</span>'+x2+'</div>':'';
@@ -582,7 +591,7 @@ function render(){
         return '<td class="'+(best?'best':'')+(mine?'':' off')+'">'+n2(r.k)+mv+'</td>'}).join('')+'</tr>').join('')+'</table><p>▲▼ ruch kursu w ostatnich godzinach. Zielony = najwyższa wypłata po podatku'+(BKS.some(b=>txb(b)===0)&&+$('tx').value>0?' (Betclic bez podatku od stawki, więc niższy kurs może wypłacić więcej)':'')+'.</p></div>':'';
     const dd=new Date(m.t),wd=dd.toLocaleDateString('pl-PL',{weekday:'long',timeZone:TZ});
     const html='<article class="m"><div class="mi"><div class="lg">'+esc(m.l)+' · '+esc(wd.charAt(0).toUpperCase()+wd.slice(1))+' '+esc(tm(m.t))+(m.g?'<span class="ga'+(Date.now()-new Date(m.g)>3*36e5?' old':'')+'" title="Kursy STS, Fortuny i Superbetu dla lig zagranicznych pobieramy rzadziej: 2 h przed meczem co 30 min, w dniu meczu co godzinę, poza tym co 6 h. Betclic i Betfan co 5–30 min."> · kursy z '+esc(tm(m.g))+'</span>':'')+'</div><div class="vs">'+esc(m.h)+'<i>vs</i>'+esc(m.a)+'</div></div>'+
-      '<div class="ob">'+btns+'</div>'+pr+ob2+more+
+      '<div class="ob">'+btns+'</div>'+more+
       '<div class="meta"><span>Klik = dodaj do kuponu</span><button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':BKS.filter(b=>OUT.some(o=>m.k[o+'|'+b])).length+' bukmacherów · podatek policzony ›')+'</button></div>'+tbl+'</article>';
     return {m,mg,anyIn,html};
   }).filter(r=>r.anyIn&&r.mg>=mingap);
