@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serie drużyn i prawda o nich – SprawdźKurs</title>
+<meta name="description" content="Serie bez wygranej, remisy, over 2,5 i BTTS z rzędu przed najbliższymi meczami, a przy każdej serii sprawdzenie na ponad 200 tys. meczów: jak często seria trwała dalej i co zakładał kurs. 18+.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f2f3f5;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--soft:#f1f5f9;--g:#15803d;--b:#1d4ed8;--nav:#0b1220;--y:#facc15}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.in{max-width:820px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#f8fafc}
+.bar1{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.4px;color:#fff;text-decoration:none;display:flex;gap:3px}
+.logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
+.back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
+.age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
+.hd{padding:26px 0 30px}
+.hd h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.8px}
+.hd p{margin:10px 0 0;color:#cbd5e1;max-width:60ch}
+main{padding:22px 0 10px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px}
+h2{margin:0 0 8px;font-size:20px;letter-spacing:-.3px}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.f{background:var(--soft);border-left:4px solid var(--y);border-radius:0 10px 10px 0;padding:10px 14px;font-weight:700;font-variant-numeric:tabular-nums;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px}
+.mut{color:var(--mut);font-size:14px}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.sel{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.sel label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-weight:600;min-width:150px;flex:1}
+.sel select{font:inherit;font-size:15px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:var(--ink);min-height:40px}
+.tw{overflow-x:auto}
+.m{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.m h3{margin:0;font-size:15px}.m .t{font-size:13px;color:var(--mut)}
+td.v{font-size:13px;color:var(--mut)}
+td .vm{display:none}
+@media(max-width:560px){table{font-size:13px}th,td{padding:6px 4px}section{padding:14px 12px}th.cv,td.v{display:none}td .vm{display:block;font-size:12px;color:var(--mut);white-space:normal}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Mecze i kupon</a><span class="age">18+</span></div>
+  <div class="hd">
+   <h1>Serie i prawda o nich</h1>
+   <p>Seria „5 meczów bez wygranej” brzmi jak sygnał. Sprawdzamy ją na ponad 200 tysiącach meczów: jak często po takiej serii coś się działo i co zakładał kurs.</p>
+  </div>
+ </div>
+</header>
+
+<main class="in">
+ <section>
+  <h2>Najdłuższe serie przed najbliższymi meczami</h2>
+  <p class="mut" id="stn">Wczytuję mecze i serie…</p>
+  <div class="sel"><label>Pokaż serie<select id="ft"><option value="">wszystkie rodzaje</option></select></label><label>Co najmniej (meczów)<select id="fn"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label></div>
+  <div id="lst"></div>
+  <p class="mut">Pełne filtry (liga, kurs, data, seria) są w <a href="/wyszukiwarka.html">wyszukiwarce</a>.</p>
+ </section>
+ <section>
+  <h2>Prawda o seriach: tabela</h2>
+  <p>Dla każdej długości serii: ile razy w historii drużyna miała taką serię przed meczem, jak często potem zdarzało się dane zdarzenie i jaką szansę dawał na nie kurs (po odjęciu marży). „±” to granica przypadku (95%).</p>
+  <div class="sel"><label>Seria<select id="tt"></select></label><label>Liczone mecze<select id="tz"><option value="o">wszystkie mecze drużyny</option><option value="s">tylko u siebie albo tylko na wyjeździe</option></select></label><label>Ligi<select id="tg"><option value="wszystkie">38 lig (od 2005)</option><option value="POL">tylko Ekstraklasa</option></select></label></div>
+  <div class="tw"><table><thead><tr><th>Seria</th><th class="n">Przy&shy;pad&shy;ków</th><th class="n" id="th3">Zdarzało się</th><th class="n" id="th4">Kurs zakładał</th><th class="n">Różnica</th><th class="cv">Co to znaczy</th></tr></thead><tbody id="tb"><tr><td colspan="6">Wczytuję…</td></tr></tbody></table></div>
+ </section>
+ <section>
+  <h2>Co z tego wynika</h2>
+  <p>Kurs zamknięcia już zawiera wiedzę o seriach. Na ponad 200 tysiącach meczów różnica między tym, co się działo po serii, a tym, co zakładał kurs, to zwykle mniej niż 1 punkt procentowy. Żeby zakład opłacał się po polskim podatku 12%, zdarzenie musiałoby wychodzić o ok. 13,6% częściej, niż zakłada kurs bez marży. Żadna seria w naszych danych tego nie robi.</p>
+  <p>Serie warto znać, bo opisują formę drużyny. Nie są jednak powodem, żeby postawić zakład. Jeśli grasz, porównaj, który bukmacher wypłaci najwięcej po podatku: <a href="/">mecze i kupon</a>.</p>
+  <p class="mut">Dane: wyniki i kursy z football-data.co.uk (38 lig, od sezonu 2005/06), kurs zamknięcia Pinnacle tam, gdzie jest, w pozostałych meczach średni kurs rynku. Kurs bez marży = 1/kurs podzielone przez sumę dla 1, X i 2. Dla „obie strzelą” nie mamy historycznych kursów, więc porównujemy ze średnią ligi w tym sezonie. Odświeżanie: codziennie.</p>
+ </section>
+</main>
+
+
+<footer>
+ <div class="in">
+  <p class="note"><b>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b></p>
+  <p class="note"><b>18+. Hazard może uzależniać.</b> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
+  <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
+ </div>
+</footer>
+<script src="/serie.js"></script>
+<script>
+(()=>{const $=id=>document.getElementById(id),E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),p1=v=>v==null?'–':Number(v).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw',B='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/';
+const rpc=f=>fetch(B+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const CEL={wygrana:'wygrana',porazka:'porażka',remis:'remis',over25:'ponad 2,5 gola',btts:'obie strzelą'};
+SER.opcje.forEach(o=>{$('ft').insertAdjacentHTML('beforeend','<option value="'+o[0]+'">'+o[1]+'</option>');$('tt').insertAdjacentHTML('beforeend','<option value="'+o[0]+'">'+o[1]+'</option>')});
+let MECZE=[],TAB=[];
+const dfmt=t=>new Date(t).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+function maxDl(m,t){const D=SER.dane()||{};let best=0;[[m.h,'d'],[m.a,'w']].forEach(([n,s])=>{const k=D[n];if(!k||!k.a||!k.x)return;for(const key in k.x){const [ty,z]=key.split('|');if(t&&ty!==t)continue;if(z==='o'||z===s)best=Math.max(best,k.x[key])}});return best}
+function lista(){const t=$('ft').value,n=+$('fn').value,now=Date.now();
+  const r=MECZE.filter(m=>new Date(m.t)>now).map(m=>[m,maxDl(m,t)]).filter(x=>x[1]>=n).sort((a,b)=>b[1]-a[1]||new Date(a[0].t)-new Date(b[0].t)).slice(0,25);
+  $('lst').innerHTML=r.length?r.map(([m],i)=>'<div class="m"><h3>'+E(m.h)+' – '+E(m.a)+'</h3><span class="t">'+dfmt(m.t)+' · '+E(m.l)+'</span>'+(i<3?SER.serie(m).replace('<details class="ser">','<details class="ser" open>'):SER.serie(m))+'</div>').join(''):'<p class="mut">Brak meczów z taką serią w najbliższych dniach.</p>'}
+function werd(x){if(x.n_kurs<200)return 'za mało przypadków';const d=x.czestosc_kurs-x.p_kurs;if(Math.abs(d)<=x.ci_pp)return x.cel==='btts'?'jak średnia ligi':'kurs już to uwzględnia';
+  if(d<0)return 'rzadziej, niż zakładał kurs';return x.czestosc_kurs/x.p_kurs-1<1/0.88-1?'za mało, by pokonać podatek 12%':'odchylenie, możliwy przypadek'}
+function tabela(){const t=$('tt').value||SER.opcje[0][0],z=$('tz').value,g=$('tg').value;
+  const r=TAB.filter(x=>x.typ===t&&x.zakres===z&&x.grupa===g).sort((a,b)=>a.dl-b.dl);const cel=r[0]?r[0].cel:'';
+  $('th3').textContent='Potem: '+(CEL[cel]||'zdarzenie');$('th4').textContent=cel==='btts'?'Średnia ligi':'Kurs zakładał';
+  $('tb').innerHTML=r.map(x=>'<tr><td>'+(x.dl>=10?'10 i więcej':x.dl)+'</td><td class="n">'+x.n_kurs.toLocaleString('pl-PL')+'</td><td class="n">'+p1(x.czestosc_kurs)+'%</td><td class="n">'+p1(x.p_kurs)+'%</td><td class="n">'+(x.roznica_pp>0?'+':'')+p1(x.roznica_pp)+' ±'+p1(x.ci_pp)+'<span class="vm">'+werd(x)+'</span></td><td class="v">'+werd(x)+'</td></tr>').join('')||'<tr><td colspan="6">Brak danych.</td></tr>'}
+['ft','fn'].forEach(i=>$(i).onchange=lista);['tt','tz','tg'].forEach(i=>$(i).onchange=tabela);
+rpc('ser_tabela').then(d=>{TAB=d||[];tabela()}).catch(()=>{$('tb').innerHTML='<tr><td colspan="6">Nie udało się wczytać tabeli.</td></tr>'});
+Promise.all([rpc('sk_dane'),SER.ready]).then(([d])=>{MECZE=(d&&d.mecze)||[];const D=SER.dane();$('stn').textContent=D?('Nadchodzące mecze: '+MECZE.length+'. Serie liczone do ostatniego rozegranego meczu każdej drużyny. To nie są typy.'):'Nie udało się wczytać serii.';lista()}).catch(()=>{$('stn').textContent='Nie udało się wczytać meczów.'});
+})();
+</script>
+</body>
+</html>
