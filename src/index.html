@@ -200,6 +200,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  .side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:8;transform:translateY(105%);transition:transform .25s;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;background:#fff}
  .side.open{transform:none}
  .calc{border:0;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+ .side .sh{position:sticky;top:0;background:#fff;z-index:2;margin:-18px -16px 10px;padding:14px 16px 8px;border-radius:18px 18px 0 0}
  .x{display:inline-block}
 }
 @media(max-width:700px){
@@ -351,7 +352,9 @@ $('mybk').addEventListener('change',()=>{my=[...$('mybk').querySelectorAll('inpu
 ['sort','mingap','kmin','kmax'].forEach(id=>{$(id).value=st[id];$(id).addEventListener('input',()=>{st[id]=$(id).value;save('cm-flt',st);render()})});
 
 /* arkusz kuponu na telefonie */
-const sheet=on=>{$('side').classList.toggle('open',on);$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':''};
+const sheet=on=>{const sd=$('side');sd.classList.toggle('open',on);$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':'';
+  /* od razu wynik: przy pełnym kuponie przewiń arkusz do stawki i wypłat */
+  if(on&&innerWidth<=980){const t=slip.length&&!$('slip').hidden?$('st').closest('.stk'):null;sd.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-sd.getBoundingClientRect().top+sd.scrollTop-56):0}};
 $('bar').onclick=()=>sheet(true);$('bd').onclick=()=>sheet(false);$('close').onclick=()=>sheet(false);
 document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{if(innerWidth<=980){e.preventDefault();sheet(true)}}));
 $('jaklink').onclick=e=>{e.preventDefault();const d=$('jak');d.open=!d.open};
