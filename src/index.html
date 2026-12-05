@@ -192,10 +192,12 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .xa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:4px}
 .xa a{font-weight:800;color:#1d4ed8}.xn{color:#64748b;font-size:13px}
 .xc{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}.xc input{width:20px;height:20px}
-.aud{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.4}
-.aud .ar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0}.aud .ar span{color:#475569}.aud .ar b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-.aud .ar.best b{color:var(--g)}.aud .ad{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#dcfce7;color:#14532d;font-size:16px;text-align:center}.aud .ad b{font-size:18px}
-.aud.ok .ad{background:#e0f2fe;color:#0c4a6e;font-size:14px;text-align:left}
+.aud{margin:0 0 14px;padding:16px;border-radius:16px;background:var(--nav);color:#e2e8f0;font-size:14px;line-height:1.4}
+.aud .aw{margin:0 0 12px}.aud .an{display:block;font-size:42px;line-height:1.05;font-weight:800;color:var(--y);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.aud .at{display:block;font-size:17px;line-height:1.35;margin-top:4px}.aud .at b{color:#fff}
+.aud .ar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}.aud .ar>span{color:#cbd5e1;font-size:15px;display:flex;align-items:center;gap:8px}.aud .ar .bkb{font-size:12px;line-height:18px;padding:0 6px}
+.aud .ar b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.aud .ar.best b{color:#86efac}.aud .ak{margin:6px 0 0;font-size:12.5px;color:#94a3b8}
+.aud .ab{display:block;margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(134,239,172,.15);color:#86efac;font-weight:700;font-size:15px}
 #add.mini>*:not(.keep){display:none!important}.addmore{display:none;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:15px;padding:6px 0;cursor:pointer}#add.mini .addmore{display:inline-block!important}
 .add input[type=search]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .qres{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
@@ -441,8 +443,11 @@ function renderSlip(){
   const mine=where&&ok.find(r=>r.b===where);
   const aud=!mine||!hi?'':(()=>{const wm=payout(s,mine.k),top=ok[0],wt=payout(s,top.k);
     const nb=extra.length?'<p class="kinfo" style="margin:6px 0 0">Porównanie bez zdarzeń oznaczonych „brak kursów”.</p>':'';
-    if(top.b===where||wt-wm<0.005)return '<div class="aud ok"><div class="ar"><span>Twój kupon '+BKW[where]+'</span><b>'+zl(wm)+'</b></div><p class="ad">Lepiej się nie da: żaden z porównywanych bukmacherów nie wypłaci za ten kupon więcej.</p>'+nb+'</div>';
-    return '<div class="aud"><div class="ar"><span>Twój kupon '+BKW[where]+'</span><b>'+zl(wm)+'</b></div><div class="ar best"><span>Ten sam kupon '+BKW[top.b]+'</span><b>'+zl(wt)+'</b></div><p class="ad">'+BKW[top.b].replace(/^w /,'W ')+' wypłacisz <b>'+zl(wt-wm)+' więcej</b></p><p class="kinfo" style="margin:4px 0 0">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'})();
+    if(top.b===where||wt-wm<0.005){const lw=ok[ok.length-1],wl=payout(s,lw.k);
+      return '<div class="aud ok"><p class="aw">'+(lw.b!==where&&wm-wl>0.004?'<span class="an">+'+zl(wm-wl)+'</span><span class="at">tyle <b>więcej wypłacisz '+BKW[where]+'</b><br>niż '+BKW[lw.b]+', za ten sam kupon</span>':'<span class="an">'+zl(wm)+'</span>')+'<span class="ab">✓ Grasz u najlepszego. Żaden z porównywanych bukmacherów nie wypłaci więcej.</span></p>'+
+        '<div class="ar best"><span>'+bkb(where)+' Twój kupon</span><b>'+zl(wm)+'</b></div>'+(lw.b!==where?'<div class="ar"><span>'+bkb(lw.b)+' Ten sam kupon</span><b>'+zl(wl)+'</b></div>':'')+'<p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'}
+    return '<div class="aud"><p class="aw"><span class="an">+'+zl(wt-wm)+'</span><span class="at">tyle <b>więcej wypłacisz '+BKW[top.b]+'</b><br>niż '+BKW[where]+', za ten sam kupon</span></p>'+
+      '<div class="ar"><span>'+bkb(where)+' Twój kupon</span><b>'+zl(wm)+'</b></div><div class="ar best"><span>'+bkb(top.b)+' Ten sam kupon</span><b>'+zl(wt)+'</b></div><p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'})();
   box.innerHTML=aud+'<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek '+pc(PODATEK.stawka)+' płacisz raz od stawki całego kuponu</p>'+
     ok.map((r,i)=>{const w=payout(s,r.k),d=w-wlo,best=i===0&&hi>lo;
       return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+bkn(r.b)+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(s*(1-(+$('tx').value))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-(+$('tx').value))*r.k-w):'')+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
