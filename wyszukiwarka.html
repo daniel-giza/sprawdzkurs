@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wyszukiwarka zaawansowana — SprawdźKurs</title>
 <meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikona-192.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1220">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -397,7 +399,8 @@ chips('gosp','gch');chips('gosc','ach');renderWF();counts();head(state.wazone.le
 rpc('wz_slowniki').then(s=>{SL=s;renderLigi();$('dl').innerHTML=s.druzyny.map(d=>'<option value="'+esc(d.t)+'">').join('');if(had)run()}).catch(()=>{$('ligi').innerHTML='<p class="warn">Nie udało się wczytać listy lig.</p>'});
 })();
 </script>
-<script src="/serie.js?v=20261205175734"></script>
+<script src="/serie.js?v=20261205180226"></script>
+<script src="/alerty.js?v=20261205180226"></script>
 <script>
 (()=>{
 const BASE='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
@@ -438,7 +441,7 @@ function render(){
       return '<'+tag+' class="o" data-l="'+esc(lab)+'"><b>'+n2(b.k)+'</b>'+bkt(b.b)+'<small>'+n2(gr(100*(1-TX)*b.k))+' zł</small>'+(a.length>1&&lo.k<b.k?'<small>+'+n2(gr(100*(1-TX)*b.k)-gr(100*(1-TX)*lo.k))+' zł vs '+BK[lo.b]+'</small>':'')+
       '<button type="button" class="sb'+(inS(m,o)?' on':'')+'" data-add="'+i+'" data-o="'+o+'" aria-pressed="'+inS(m,o)+'">'+(inS(m,o)?'✓ dodano':'+ kupon')+'</button></'+tag+'>'};const cell=o=>box(o,'td',o);
     const det=OPEN.has(mid(m))?'<tr class="det"><td colspan="7">'+MG.map(g=>{const bs=g[1].filter(o=>m.o[o].length).map(o=>box(o,'div',XS[o])).join('');return bs?'<p class="mgl">'+g[0]+'</p><div class="mgr">'+bs+'</div>':''}).join('')+'<p class="mgl">Kursy 1X2 u każdego bukmachera</p><table><tr><th>Bukmacher</th><th>1</th><th>X</th><th>2</th></tr>'+BKS.filter(b=>OS.some(o=>m.k[o+'|'+b])).map(b=>'<tr><td>'+bkt(b)+'</td>'+OS.map(o=>'<td>'+(m.k[o+'|'+b]?n2(m.k[o+'|'+b])+' <span class="mut">('+n2((1-TX)*m.k[o+'|'+b])+' po podatku)</span>':'–')+'</td>').join('')+'</tr>').join('')+'</table></td></tr>':'';
-    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td class="mm"><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'<div class="ma"><button type="button" class="sb mo" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">'+(OPEN.has(mid(m))?'Zwiń':(m.nm?'Więcej rynków ('+m.nm+') ›':'Kursy u bukmacherów ›'))+'</button> <button type="button" class="sb" data-h="'+i+'">Historia</button>'+(m.f?' <a class="sb ana" href="/mecz.html?f='+encodeURIComponent(m.f)+'">Analiza meczu ›</a>':'')+'</div></td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td></tr>'+det}).join('');
+    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td class="mm"><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'<div class="ma"><button type="button" class="sb mo" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">'+(OPEN.has(mid(m))?'Zwiń':(m.nm?'Więcej rynków ('+m.nm+') ›':'Kursy u bukmacherów ›'))+'</button> <button type="button" class="sb" data-h="'+i+'">Historia</button>'+(window.ALR?' '+window.ALR.przycisk(m):'')+(m.f?' <a class="sb ana" href="/mecz.html?f='+encodeURIComponent(m.f)+'">Analiza meczu ›</a>':'')+'</div></td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td></tr>'+det}).join('');
   const R=r.slice(0,150);
   $('ftb').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const m=R[+b.dataset.add],o=b.dataset.o,id=mid(m),j=slip.findIndex(x=>x.id===id);
     if(j>=0&&slip[j].o===o)slip.splice(j,1);else if(j>=0)slip[j].o=o;else slip.push({id,o});localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup();if($('kcmp'))cmp()});
@@ -485,6 +488,7 @@ function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];ret
 ['fod','fdo','fq','fo','fk0','fk1','fs','fm','fst'].forEach(id=>$(id).addEventListener('input',render));
 const fml=()=>{const md=$('fm').value;$('fsw').hidden=md!=='pay';$('fkl').textContent=md==='nom'?'Kurs u bukmachera: od → do':md==='net'?'Kurs po podatku: od → do':'Wypłata po podatku (zł): od → do';$('fk0').placeholder=md==='pay'?'od 20':'od 1,01';$('fk1').placeholder=md==='pay'?'do 500':'do 50'};$('fm').addEventListener('input',fml);fml();
 const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
+if(window.ALR)window.ALR.podepnij();
 if(window.SER){$('fut').querySelector('.row').insertAdjacentHTML('beforeend',window.SER.filtrHTML());window.SER.podepnij(()=>{if(M)render()})}
 fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
   TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;if(d.podatek){if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
@@ -495,7 +499,7 @@ fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'applicat
 if(location.search)$('hist').open=true;
 })();
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205175734',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205180226',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
