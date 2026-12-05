@@ -120,6 +120,16 @@ details.hist[open]>summary{margin-bottom:14px}
 #kbar a.kg{background:var(--y);color:var(--nav);font-weight:800;text-decoration:none;border-radius:12px;padding:12px 16px;white-space:nowrap}
 #kbar button{background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer}
 body.hask{padding-bottom:90px}
+#kcmp{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:85vh;overflow:auto;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.35);padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto}
+#kcmp h3{margin:0;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#kcmp .x{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+#kcmp .st{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}#kcmp .st input{width:110px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px}
+#kcmp .st button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:700;cursor:pointer}
+#kcmp ul.pk{margin:4px 0 10px;padding-left:18px;color:var(--mut);font-size:13.5px}
+.cr{display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.cr.best{border:2px solid var(--g);background:#f0fdf4}.cr .w{font-size:20px;font-weight:800;text-align:right}.cr.best .w{color:var(--g)}
+.cr .d{grid-column:2/-1;font-size:12.5px;color:var(--mut)}.cr.none{opacity:.55}
+#kcmp .ft{font-size:12.5px;color:var(--mut);margin:8px 0 0}
 @media(max-width:700px){#kbar .in{flex-wrap:wrap;gap:8px}#kbar .kt{flex-basis:100%}#kbar a.kg{flex:1;text-align:center;padding:12px 10px}#kbar .dk{display:none}body.hask{padding-bottom:130px}}
 @media(max-width:700px){table.fm{min-width:0}table.fm thead{display:none}
 table.fm>tbody>tr:not(.det){display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -412,15 +422,34 @@ function render(){
     return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td class="mm"><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'<div class="ma"><button type="button" class="sb mo" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">'+(OPEN.has(mid(m))?'Zwiń rynki':'Więcej rynków ('+m.nm+') ›')+'</button> <button type="button" class="sb" data-h="'+i+'">Historia</button></div></td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td></tr>'+det}).join('');
   const R=r.slice(0,150);
   $('ftb').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const m=R[+b.dataset.add],o=b.dataset.o,id=mid(m),j=slip.findIndex(x=>x.id===id);
-    if(j>=0&&slip[j].o===o)slip.splice(j,1);else if(j>=0)slip[j].o=o;else slip.push({id,o});localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup()});
+    if(j>=0&&slip[j].o===o)slip.splice(j,1);else if(j>=0)slip[j].o=o;else slip.push({id,o});localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup();if($('kcmp'))cmp()});
   $('ftb').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const id=mid(R[+b.dataset.all]);OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()});
   $('ftb').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hist(R[+b.dataset.h]));
 }
 function kup(){let e=$('kbar');if(!e){e=document.createElement('div');e.id='kbar';document.body.appendChild(e)}
   const n=slip.length;document.body.classList.toggle('hask',n>0);e.hidden=!n;if(!n)return;
   const nm=slip.map(x=>{const p=x.id.split('|');return p[1]+' – '+p[2]+': '+(XS[x.o]||x.o)}).join(' · ');
-  e.innerHTML='<div class="in"><div class="kt"><b>Twój kupon: '+n+' '+(n===1?'zdarzenie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'zdarzenia':'zdarzeń')+'</b><span>'+esc(nm)+'</span></div><button type="button" id="kclr">Wyczyść</button><a class="kg" href="/">Porównaj wypłatę<span class="dk"> u 5 bukmacherów</span> →</a></div>';
-  $('kclr').onclick=()=>{slip=[];localStorage.setItem('cm-slip','[]');render();kup()}}
+  e.innerHTML='<div class="in"><div class="kt"><b>Twój kupon: '+n+' '+(n===1?'zdarzenie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'zdarzenia':'zdarzeń')+'</b><span>'+esc(nm)+'</span></div><button type="button" id="kclr">Wyczyść</button><a class="kg" href="/" id="kgo">Porównaj wypłatę<span class="dk"> u 5 bukmacherów</span> →</a></div>';
+  $('kclr').onclick=()=>{slip=[];localStorage.setItem('cm-slip','[]');render();kup();cmpClose()};$('kgo').onclick=ev=>{ev.preventDefault();cmp()}}
+/* Porównanie wypłaty na miejscu (Daniel 5.12): bez przechodzenia na stronę główną */
+let STK=+(localStorage.getItem('cm-wst')||10)||10,PIT={prog:2280,w:.1};
+const zl=v=>n2(v)+' zł';
+function cmpClose(){const e=$('kcmp');if(e)e.remove()}
+function cmp(){if(!slip.length)return cmpClose();let e=$('kcmp');if(!e){e=document.createElement('div');e.id='kcmp';e.setAttribute('role','dialog');e.setAttribute('aria-label','Porównanie wypłaty');document.body.appendChild(e)}
+  const ms=new Map(M.map(m=>[mid(m),m])),pk=slip.map(x=>({x,m:ms.get(x.id)}));
+  const per=BKS.map(b=>{let k=1,miss=0;for(const p of pk){const v=p.m?kv(p.m,p.x.o,b):0;if(v>1)k*=v;else miss++}
+    if(miss)return {b,miss};let g=STK*(1-TX)*k;if(g>PIT.prog)g=g*(1-PIT.w);return {b,k,w:gr(g)}});
+  const ok=per.filter(r=>!r.miss).sort((a,b)=>b.w-a.w),lo=ok.length?ok[ok.length-1].w:0,no=per.filter(r=>r.miss);
+  e.innerHTML='<h3>Ile wypłacisz za ten kupon<button type="button" class="x" id="kx" aria-label="Zamknij">✕</button></h3>'+
+   '<ul class="pk">'+pk.map(p=>'<li>'+esc(p.x.id.split('|')[1]+' – '+p.x.id.split('|')[2])+': <b>'+esc(XS[p.x.o]||p.x.o)+'</b></li>').join('')+'</ul>'+
+   '<div class="st"><label for="kst"><b>Stawka</b></label><input id="kst" inputmode="decimal" value="'+String(STK).replace('.',',')+'"> zł'+[10,20,50,100].map(v=>'<button type="button" data-s="'+v+'">'+v+' zł</button>').join('')+'</div>'+
+   ok.map((r,i)=>'<div class="cr'+(i===0?' best':'')+'">'+bkt(r.b)+'<span>kurs '+n2(r.k)+'</span><span class="w">'+zl(r.w)+'</span><span class="d">'+(i===0?(ok.length>1?'najwięcej, +'+zl(r.w-lo)+' więcej niż najsłabszy':'jedyny z kompletem kursów'):(r.w>lo?'+'+zl(r.w-lo)+' więcej niż najsłabszy':'najmniej'))+'</span></div>').join('')+
+   no.map(r=>'<div class="cr none">'+bkt(r.b)+'<span>brak kursu na '+r.miss+' '+(r.miss===1?'zdarzenie':'zdarzenia')+'</span><span class="w">–</span></div>').join('')+
+   '<p class="ft">Po 12% podatku od stawki'+(ok.some(r=>STK*(1-TX)*r.k>PIT.prog)?' i 10% od wygranej powyżej 2280 zł':'')+'. Kursy zmieniają się: przed postawieniem porównaj kurs całkowity u bukmachera. <a href="/">Pełny kupon na stronie głównej →</a></p>';
+  $('kx').onclick=cmpClose;
+  const set=v=>{v=+String(v).replace(',','.');if(v>0){STK=v;localStorage.setItem('cm-wst',String(v));cmp()}};
+  $('kst').onchange=()=>set($('kst').value);e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(b.dataset.s))}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')cmpClose()});
 /* Historia podobnych: średni kurs rynku ±8% dla 1, X, 2 */
 function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];return a.length?a.reduce((s,x)=>s+x.k,0)/a.length:null};
   const set=(n,v)=>{if(F[n])F[n].value=v==null?'':String(Math.round(v*100)/100).replace('.',',')};
@@ -430,7 +459,7 @@ function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];ret
 ['fod','fdo','fq','fo','fk0','fk1','fs'].forEach(id=>$(id).addEventListener('input',render));
 const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
 fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
-  TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;
+  TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;if(d.podatek){if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
   M=(d.mecze||[]).map(prep);if(d.pobrano)$('flive').textContent='kursy na żywo · '+new Date(d.pobrano).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const ls=[...new Set(M.map(m=>m.l))].sort();
   $('flg').innerHTML='<button type="button" data-l="" aria-pressed="true">Wszystkie ligi</button>'+ls.map(l=>'<button type="button" data-l="'+esc(l)+'" aria-pressed="false">'+esc(l)+'</button>').join('');
   $('flg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(!l)LG.clear();else LG.has(l)?LG.delete(l):LG.add(l);$('flg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l?LG.has(x.dataset.l):!LG.size)));render()});
