@@ -145,6 +145,12 @@ table.fm td.o{text-align:center}table.fm td.o::before{content:attr(data-l);displ
 table.fm td.mr::before{content:"Marża rynku: ";color:var(--mut)}
 tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
 
+.qi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;border-radius:50%;border:1.5px solid #64748b;background:#fff;color:#1e293b;font:800 13px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:0;margin-left:5px;vertical-align:middle}
+.qi[aria-expanded=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.qt{display:block;margin:6px 0;padding:9px 12px;border-radius:10px;background:#eef2ff;color:#0f172a;font-size:14px;font-weight:500;line-height:1.45;text-align:left;white-space:normal;text-transform:none;letter-spacing:0}
+.qt[hidden]{display:none}
+.qlm{display:none;margin:4px 0 6px;font-size:14px;color:var(--mut);align-items:center}
+@media(max-width:700px){.qlm{display:flex}}
 </style>
 </head>
 <body>
@@ -168,7 +174,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
    <label class="fi"><span>Sortuj</span><select id="fs"><option value="t">najbliższe najpierw</option><option value="r">największa różnica między bukmacherami</option><option value="m">najniższa marża rynku</option></select></label>
   </div>
   <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p>
-  <div class="tw"><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża</th></tr></thead><tbody id="ftb"></tbody></table></div>
+  <div class="tw"><p class="qlm">Co to jest „marża rynku” przy meczu?<button type="button" class="qi" data-qi="m" data-to="fqt" aria-expanded="false" aria-label="Co to jest marża?">?</button></p><p class="qt" id="fqt" role="note" hidden></p><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża<button type="button" class="qi" data-qi="m" data-to="fqt" aria-expanded="false" aria-label="Co to jest marża?">?</button></th></tr></thead><tbody id="ftb"></tbody></table></div>
   <p class="mut" style="font-size:13px;margin:8px 0 0">Pod kursem: ile wypłaci 100 zł po 12% podatku u najlepszego bukmachera i różnica do najsłabszego. „Więcej rynków” pokazuje gole, obie strzelą, podwójną szansę i kursy każdego bukmachera. „Historia” wypełnia wyszukiwarkę historyczną kursami tego meczu. Kursy zmieniają się: przed postawieniem sprawdź kurs u bukmachera.</p>
  </section>
  <details class="hist" id="hist"><summary>Historia: jak kończyły się podobne mecze<small>Dla zainteresowanych. Mecze z przeszłości z wynikami i kursami średnimi rynku (football-data.co.uk).</small></summary>
@@ -208,7 +214,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
      <div class="f"><span class="lb">Kurs na gospodarzy (1)</span><div class="ft"><input name="k1od" inputmode="decimal" placeholder="od 1"><input name="k1do" inputmode="decimal" placeholder="do 500"></div></div>
      <div class="f"><span class="lb">Kurs na remis (X)</span><div class="ft"><input name="kxod" inputmode="decimal" placeholder="od 1"><input name="kxdo" inputmode="decimal" placeholder="do 500"></div></div>
      <div class="f"><span class="lb">Kurs na gości (2)</span><div class="ft"><input name="k2od" inputmode="decimal" placeholder="od 1"><input name="k2do" inputmode="decimal" placeholder="do 500"></div></div>
-     <div class="f"><span class="lb">Marża % <button type="button" class="q" data-h="h-m">?</button></span><div class="ft"><input name="mod" inputmode="decimal" placeholder="od −50"><input name="mdo" inputmode="decimal" placeholder="do 50"></div></div>
+     <div class="f"><span class="lb">Marża % <button type="button" class="qi" data-qi="m" aria-expanded="false" aria-label="Co to jest marża?">?</button> <button type="button" class="q" data-h="h-m">wzór</button></span><div class="ft"><input name="mod" inputmode="decimal" placeholder="od −50"><input name="mdo" inputmode="decimal" placeholder="do 50"></div></div>
     </div>
     <p class="help" id="h-m" hidden>Marża = (1/kurs1 + 1/kursX + 1/kurs2 − 1) × 100. Na „najwyższym kursie na rynku” bywa ujemna. Pokazujemy ją jako liczbę, bez nazywania jej okazją.</p>
    </div>
@@ -480,6 +486,12 @@ fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'applicat
 if(location.search)$('hist').open=true;
 })();
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205164544',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205174326',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
+ const tgt=b.dataset.to?document.getElementById(b.dataset.to):null;
+ if(open){b.setAttribute('aria-expanded','false');if(tgt)tgt.hidden=true;else{const n=b.nextElementSibling;if(n&&n.classList.contains('qt'))n.remove()}return}
+ b.setAttribute('aria-expanded','true');if(tgt){tgt.textContent=Q[b.dataset.qi];tgt.hidden=false}else{const t=document.createElement('span');t.className='qt';t.setAttribute('role','note');t.textContent=Q[b.dataset.qi];b.after(t)}},true)})();</script>
 </body>
 </html>

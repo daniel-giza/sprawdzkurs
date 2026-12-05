@@ -110,6 +110,12 @@ ul.ml .s{margin-left:auto;font-weight:800;white-space:nowrap}
 .toast a{color:var(--y);font-weight:700}
 footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
 .note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.qi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;border-radius:50%;border:1.5px solid #64748b;background:#fff;color:#1e293b;font:800 13px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:0;margin-left:5px;vertical-align:middle}
+.qi[aria-expanded=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.qt{display:block;margin:6px 0;padding:9px 12px;border-radius:10px;background:#eef2ff;color:#0f172a;font-size:14px;font-weight:500;line-height:1.45;text-align:left;white-space:normal;text-transform:none;letter-spacing:0}
+.qt[hidden]{display:none}
+.qlm{display:none;margin:4px 0 6px;font-size:14px;color:var(--mut);align-items:center}
+@media(max-width:600px){.qlm{display:flex}}
 </style>
 </head>
 <body>
@@ -181,7 +187,7 @@ function renderOdds(){
   const L=$('ld');if(L)L.remove();
   const bs=BKS.filter(b=>OS.some(o=>kv(o,b)));const B={};OS.forEach(o=>B[o]=best(o));
   const lab={'1':M.h+' (1)','X':'Remis (X)','2':M.a+' (2)'};
-  let h='<section class="card" id="kursy" aria-labelledby="kh"><h2 id="kh">Kursy 1X2 po podatku</h2><p class="sub">Duża liczba to kurs u bukmachera, pod nią kurs po 12% podatku. Zielone pole to najwyższa wypłata. Strzałka pokazuje, jak kurs zmienił się od pierwszego zapisu u nas.</p><div class="tw"><table class="od"><thead><tr><th>Bukmacher</th>'+OS.map(o=>'<th class="c"><span class="dl">'+esc(lab[o])+'</span><span class="ml1">'+o+'</span></th>').join('')+'<th class="mr dl" style="text-align:right">Marża</th></tr></thead><tbody>';
+  let h='<section class="card" id="kursy" aria-labelledby="kh"><h2 id="kh">Kursy 1X2 po podatku</h2><p class="sub">Duża liczba to kurs u bukmachera, pod nią kurs po 12% podatku. Zielone pole to najwyższa wypłata. Strzałka pokazuje, jak kurs zmienił się od pierwszego zapisu u nas.</p><p class="qlm">Co to jest „marża” przy bukmacherze?<button type="button" class="qi" data-qi="m" data-to="mqt" aria-expanded="false" aria-label="Co to jest marża?">?</button></p><p class="qt" id="mqt" role="note" hidden></p><div class="tw"><table class="od"><thead><tr><th>Bukmacher</th>'+OS.map(o=>'<th class="c"><span class="dl">'+esc(lab[o])+'</span><span class="ml1">'+o+'</span></th>').join('')+'<th class="mr dl" style="text-align:right">Marża<button type="button" class="qi" data-qi="m" data-to="mqt" aria-expanded="false" aria-label="Co to jest marża?">?</button></th></tr></thead><tbody>';
   for(const b of bs){const ks=OS.map(o=>kv(o,b)),full=ks.every(Boolean),mar=full?ks.reduce((s,v)=>s+1/v,0)-1:null;
     h+='<tr><td>'+bkt(b)+(mar!=null?'<span class="ml1 ke">marża '+n1(mar*100)+'%</span>':'')+(M.u&&M.u[b]?'<br><a class="mut bl2" href="'+esc(M.u[b])+'" target="_blank" rel="noopener nofollow">u bukmachera ›</a>':'')+'</td>'+OS.map((o,i)=>{const v=ks[i];if(!v)return '<td class="c mut">–</td>';const isB=B[o]&&B[o].k===b;
       return '<td class="c'+(isB?' best':'')+'">'+(isB?'<span class="bl">najwyższy</span>':'')+'<span class="k">'+n2(v)+'</span><br><span class="ke">po podatku '+n2(v*(1-TX))+'</span><br>'+mvTxt(o,b)+'</td>'}).join('')+'<td class="mr dl">'+(mar!=null?n1(mar*100)+'%':'–')+'</td></tr>'}
@@ -205,7 +211,7 @@ function renderProb(){
   if(!per.length){$('prob').innerHTML='<p class="mut">Za mało kursów, żeby policzyć szanse.</p>';return}
   const fair=OS.map((o,i)=>per.reduce((s,a)=>s+(1/a[i])/a.reduce((t,v)=>t+1/v,0),0)/per.length);
   $('prob').innerHTML='<p class="sub">Szansa według kursów to średnia z '+per.length+' bukmacherów po usunięciu marży. Próg to szansa, przy której zakład po najwyższym kursie i po podatku tylko się zwraca. Gdy próg jest wyższy niż szansa, gracz w długim okresie traci.</p><div class="prob">'+OS.map((o,i)=>{const b=best(o),th=b?1/(b.v*(1-TX)):null;
-    return '<div class="pb"><span class="l">'+(o==='X'?'Remis':esc(o==='1'?M.h:M.a))+'</span><b>'+pc(fair[i])+'</b><span class="n">szansa według kursów</span>'+(th?'<div class="n">próg po podatku: <b style="color:var(--ink)">'+pc(th)+'</b><br>'+(th>fair[i]?'<span class="gap">brakuje '+n1((th-fair[i])*100)+' p.p.</span>':'zapas '+n1((fair[i]-th)*100)+' p.p.')+'</div>':'')+'</div>'}).join('')+'</div>';
+    return '<div class="pb"><span class="l">'+(o==='X'?'Remis':esc(o==='1'?M.h:M.a))+'</span><b>'+pc(fair[i])+'</b><span class="n">szansa według kursów<button type="button" class="qi" data-qi="s" aria-expanded="false" aria-label="Co to jest szansa według kursów?">?</button></span>'+(th?'<div class="n">próg po podatku: <b style="color:var(--ink)">'+pc(th)+'</b><br>'+(th>fair[i]?'<span class="gap">brakuje '+n1((th-fair[i])*100)+' p.p.</span>':'zapas '+n1((fair[i]-th)*100)+' p.p.')+'</div>':'')+'</div>'}).join('')+'</div>';
 }
 /* 3. Wykres ruchu kursów: linie schodkowe, jedna na bukmachera */
 function renderChart(){
@@ -280,6 +286,12 @@ function renderRest(err){
 }
 })();
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205164544',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205174326',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
+ const tgt=b.dataset.to?document.getElementById(b.dataset.to):null;
+ if(open){b.setAttribute('aria-expanded','false');if(tgt)tgt.hidden=true;else{const n=b.nextElementSibling;if(n&&n.classList.contains('qt'))n.remove()}return}
+ b.setAttribute('aria-expanded','true');if(tgt){tgt.textContent=Q[b.dataset.qi];tgt.hidden=false}else{const t=document.createElement('span');t.className='qt';t.setAttribute('role','note');t.textContent=Q[b.dataset.qi];b.after(t)}},true)})();</script>
 </body>
 </html>

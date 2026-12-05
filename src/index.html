@@ -273,6 +273,12 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 @media(min-width:981px){body{padding-bottom:0}.sbar,.bd{display:none!important}}
 .cta a.b2{background:#16a34a!important;color:#fff!important;border:0!important;font-size:17px!important;font-weight:800!important;min-height:56px!important;box-shadow:0 4px 14px rgba(22,163,74,.45)}.cta a.b2:hover{background:#15803d!important}
 @media(max-width:700px){.cta a{flex:1 1 100%!important;font-size:17px!important;min-height:56px!important}}
+.qi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;border-radius:50%;border:1.5px solid #64748b;background:#fff;color:#1e293b;font:800 13px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:0;margin-left:5px;vertical-align:middle}
+.qi[aria-expanded=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.qt{display:block;margin:6px 0;padding:9px 12px;border-radius:10px;background:#eef2ff;color:#0f172a;font-size:14px;font-weight:500;line-height:1.45;text-align:left;white-space:normal;text-transform:none;letter-spacing:0}
+.qt[hidden]{display:none}
+.qleg{margin:4px 0 10px;font-size:14px;color:var(--mut);display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.qleg .qt{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -318,6 +324,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <p class="upd" id="upd" aria-live="polite">Ładuję kursy…</p>
   <div id="promo"></div>
   <div class="fl"><span id="count"></span><button type="button" id="reset" hidden>Wyczyść filtry</button></div>
+  <p class="qleg">Procent pod kursem to szansa według kursów<button type="button" class="qi" data-qi="s" aria-expanded="false" aria-label="Co to jest szansa według kursów?">?</button></p>
   <div id="list"><p class="note">Ładuję kursy…</p></div>
  </main>
 
@@ -778,6 +785,12 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205164544',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205174326',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
+ const tgt=b.dataset.to?document.getElementById(b.dataset.to):null;
+ if(open){b.setAttribute('aria-expanded','false');if(tgt)tgt.hidden=true;else{const n=b.nextElementSibling;if(n&&n.classList.contains('qt'))n.remove()}return}
+ b.setAttribute('aria-expanded','true');if(tgt){tgt.textContent=Q[b.dataset.qi];tgt.hidden=false}else{const t=document.createElement('span');t.className='qt';t.setAttribute('role','note');t.textContent=Q[b.dataset.qi];b.after(t)}},true)})();</script>
 </body>
 </html>
