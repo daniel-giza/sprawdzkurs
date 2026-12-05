@@ -217,7 +217,8 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .xa a{font-weight:800;color:#1d4ed8}.xn{color:#64748b;font-size:13px}
 .xc{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}.xc input{width:20px;height:20px}
 .aud{margin:0 0 14px;padding:16px;border-radius:16px;background:var(--nav);color:#e2e8f0;font-size:14px;line-height:1.4}
-.aud .aw{margin:0 0 12px}.aud .an{display:block;font-size:42px;line-height:1.05;font-weight:800;color:var(--y);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.aud .aw{margin:0 0 12px}.aud .zy{display:block;margin:2px 0 8px;font-size:16px;font-weight:600;color:#cbd5e1}.pw .zy2{color:#15803d;font-weight:700}.hp .zy3{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:#86efac;margin:1px 0 2px}
+.aud .an{display:block;font-size:42px;line-height:1.05;font-weight:800;color:var(--y);letter-spacing:-.5px;font-variant-numeric:tabular-nums}
 .aud .at{display:block;font-size:17px;line-height:1.35;margin-top:4px}.aud .at b{color:#fff}
 .aud .ar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}.aud .ar>span{color:#cbd5e1;font-size:15px;display:flex;align-items:center;gap:8px}.aud .ar .bkb{font-size:12px;line-height:18px;padding:0 6px}
 .aud .ar b{font-size:22px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.aud .ar.best b{color:#86efac}.aud .kt{margin:0 0 2px;font-size:16px}
@@ -394,8 +395,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205183636"></script>
-<script src="/alerty.js?v=20261205183636"></script>
+<script src="/serie.js?v=20261205184050"></script>
+<script src="/alerty.js?v=20261205184050"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -506,7 +507,7 @@ function showHex(anim){const c=HEX[hexI];if(!c)return;const picks=c.pk.slice().s
   const put=()=>{$('hkick').textContent=(hexI===0?'Największa różnica w aktualnych kursach':'Przykład z aktualnych kursów '+(hexI+1)+'/'+HEX.length)+' · '+HN+' mecze · stawka '+HS+' zł';
   $('hnum').textContent=zlf(hi.w-lo.w);
   $('hsub').innerHTML='<b>tyle zostawiasz</b>, grając ten sam kupon za '+HS+' zł u bukmachera z najniższą wypłatą. U najlepszego dostajesz o '+fl1((hi.w/lo.w-1)*100)+'% więcej.';
-  $('hex').innerHTML='<ol>'+picks.map(x=>'<li><span>'+esc(x.m.h)+' – '+esc(x.m.a)+'</span><b>typ '+x.o+'</b></li>').join('')+'</ol><div class="hp">'+per.map(r=>'<div>'+bkb(r.b)+'<strong>'+zl(r.w)+'</strong>kurs '+r.k.toFixed(2).replace('.',',')+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku':'')+'</div>').join('')+'</div>';
+  $('hex').innerHTML='<ol>'+picks.map(x=>'<li><span>'+esc(x.m.h)+' – '+esc(x.m.a)+'</span><b>typ '+x.o+'</b></li>').join('')+'</ol><div class="hp">'+per.map(r=>'<div>'+bkb(r.b)+'<strong>'+zl(r.w)+'</strong>'+(r.w>HS?'<em class="zy3">zysk '+zl(r.w-HS)+'</em>':'')+'kurs '+r.k.toFixed(2).replace('.',',')+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku':'')+'</div>').join('')+'</div>';
   $('hex').hidden=false;box.style.opacity=1};
   if(anim){box.style.opacity=0;setTimeout(put,250)}else put()}
 function hook(){
@@ -558,12 +559,12 @@ function renderSlip(){
     return '<div class="aud"><p class="aw"><span class="an">+'+zlf(wt-wm)+'</span><span class="at">tyle <b>więcej wypłacisz '+BKW[top.b]+'</b><br>niż '+BKW[where]+', za ten sam kupon</span></p>'+
       '<div class="ar"><span>'+bkb(where)+' Twój kupon</span><b>'+zl(wm)+'</b></div><div class="ar best"><span>'+bkb(top.b)+' Ten sam kupon</span><b>'+zl(wt)+'</b></div><p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'})();
   const hero=aud||ok.length<2?'':(()=>{const t=ok[0],w=ok[ok.length-1],d=t.w-w.w;
-    if(d<0.005)return '<div class="aud kwin"><p class="aw"><span class="at kt">Wszyscy porównywani bukmacherzy wypłacą tyle samo</span><span class="an">'+zl(t.w)+'</span></p><p class="ak">Kwota na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p></div>';
-    return '<div class="aud kwin"><p class="aw"><span class="at kt">Najwięcej wypłacisz <b>'+BKW[t.b]+'</b></span><span class="an">'+zl(t.w)+'</span></p><p class="kd"><b>+'+zlf(d)+'</b><span>więcej niż '+BKW[w.b]+' za ten sam kupon</span></p><p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'. Pełne porównanie niżej.</p></div>'})();
+    if(d<0.005)return '<div class="aud kwin"><p class="aw"><span class="at kt">Wszyscy porównywani bukmacherzy wypłacą tyle samo</span><span class="an">'+zl(t.w)+'</span>'+(t.w>s?'<span class="zy">w tym zysk '+zl(t.w-s)+'</span>':'')+'</p><p class="ak">Kwota na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p></div>';
+    return '<div class="aud kwin"><p class="aw"><span class="at kt">Najwięcej wypłacisz <b>'+BKW[t.b]+'</b></span><span class="an">'+zl(t.w)+'</span>'+(t.w>s?'<span class="zy">w tym zysk '+zl(t.w-s)+'</span>':'')+'</p><p class="kd"><b>+'+zlf(d)+'</b><span>więcej niż '+BKW[w.b]+' za ten sam kupon</span></p><p class="ak">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'. Pełne porównanie niżej.</p></div>'})();
   const stale=ok.filter(r=>Date.now()-r.age>OLD);
   box.innerHTML=aud+hero+(stale.length?'<p class="kinfo stale" style="margin:0 0 8px">Kursy '+stale.map(r=>BK[r.b]).join(', ')+' pobraliśmy ponad 10 min temu. Bukmacher mógł je zmienić: przed postawieniem porównaj kurs całkowity u bukmachera.</p>':'')+'<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek '+pc(PODATEK.stawka)+' płacisz raz od stawki całego kuponu'+(ok.some(r=>txb(r.b)===0)&&+$('tx').value>0?' (Betclic: promocja bez podatku od stawki, warunki niżej w „Jaki haczyk?”)':'')+'</p>'+
     ok.map((r,i)=>{const w=r.w,d=w-wlo,best=i===0&&whi-wlo>0.004;
-      return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+bkn(r.b)+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+'<span class="ag'+(Date.now()-r.age>OLD?' old':'')+'"> · kursy z '+tm(r.age)+'</span>'+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku od stawki':'')+(s*(1-txb(r.b))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-txb(r.b))*r.k-w):'')+(best?' · najwięcej (+'+zlf(d)+')':d>0.004?' · +'+zlf(d)+' więcej niż najsłabszy':ok.length>1&&whi-wlo>0.004?' · najmniej':'')+'</span></div>'}).join('')+
+      return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+bkn(r.b)+'</span><span class="a">'+zl(w)+'</span><span class="l">'+(w>s?'<b class="zy2">w tym zysk '+zl(w-s)+'</b> · ':'')+'kurs '+n2(r.k)+'<span class="ag'+(Date.now()-r.age>OLD?' old':'')+'"> · kursy z '+tm(r.age)+'</span>'+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku od stawki':'')+(s*(1-txb(r.b))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-txb(r.b))*r.k-w):'')+(best?' · najwięcej (+'+zlf(d)+')':d>0.004?' · +'+zlf(d)+' więcej niż najsłabszy':ok.length>1&&whi-wlo>0.004?' · najmniej':'')+'</span></div>'}).join('')+
     per.filter(r=>!r.k).map(r=>'<div class="pw"><span class="n">'+bkn(r.b)+'</span><span class="a">–</span><span class="l">brak któregoś typu w ofercie</span></div>').join('')+
     ok.filter(r=>PRB.has(r.b)&&+$('tx').value>0).map(r=>{const on=r.b in BTX,g=s*r.k,wp=g>PODATEK.prog?g*(1-(+$('pit').value)):g;return '<label class="ptg"><input type="checkbox" data-btx="'+r.b+'"'+(on?' checked':'')+'><span>'+(on?'Liczę '+BK[r.b]+' z promocją „bez podatku” (warunki w „Jaki haczyk?”). Odznacz, by porównać wszystkich na tych samych zasadach.':'Wariant z promocją '+BK[r.b]+' „bez podatku”: <b>'+zl(wp)+'</b>, jeśli spełniasz warunki promocji (w „Jaki haczyk?”). Zaznacz, by liczyć tak w porównaniu.')+'</span></label>'}).join('')+
     (DATA&&Date.now()-new Date(DATA.pobrano)>36e5?'<p class="kinfo stale" style="margin:4px 0 0">Kwoty z kursów sprzed ponad godziny. Sprawdź aktualny kurs u bukmachera przed postawieniem.</p>':'')+'<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł (jeśli dotyczy)</p>'+
@@ -802,7 +803,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205183636',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205184050',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
