@@ -42,6 +42,10 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visi
 .hero .num{margin:0;font-size:clamp(52px,9vw,84px);font-weight:800;line-height:.95;letter-spacing:-3px;color:var(--y);font-variant-numeric:tabular-nums}
 .hero .sub{margin:10px 0 0;font-size:19px;line-height:1.4;color:#e2e8f0;max-width:40ch}
 .hero .sub b{color:#fff}
+.hex{margin:16px 0 0;max-width:560px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px}
+.hex ol{margin:0;padding:0;list-style:none;font-size:14px;color:#cbd5e1}.hex li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.hex li b{color:#fff;white-space:nowrap}
+.hex .hp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.hex .hp div{text-align:center;font-size:12px;color:#94a3b8}.hex .hp strong{display:block;margin-top:4px;font-size:18px;color:#fff;font-variant-numeric:tabular-nums}.hex .bkb{font-size:12px;line-height:18px;padding:0 6px}
 .how{margin-top:14px;font-size:13px;color:#cbd5e1}
 .how summary{cursor:pointer;font-weight:600;color:#e2e8f0;display:inline-flex;align-items:center;gap:6px;min-height:36px;list-style:none}
 .how summary::-webkit-details-marker{display:none}
@@ -254,12 +258,13 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
    <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open="">Kalkulator</a><a href="/metoda.html">O metodzie</a></nav>
    <span class="age" title="Tylko dla pełnoletnich">18+</span></div>
   <section class="hero" aria-live="polite">
-    <p class="kick"><span class="live" aria-hidden="true"></span>Ten sam kupon 100 zł · 5 zdarzeń</p>
-    <p class="num" id="hnum">do 297,92 zł</p>
-    <p class="sub" id="hsub">tyle może się różnić <b>wypłata za ten sam kupon</b> u STS, Fortuny i Superbetu. Sprawdź, gdzie Twój wypłaci najwięcej.</p>
+    <p class="kick"><span class="live" aria-hidden="true"></span><span id="hkick">Przykład z aktualnych kursów · 3 mecze · stawka 50 zł</span></p>
+    <p class="num" id="hnum">168,96 zł</p>
+    <p class="sub" id="hsub">tyle różni się <b>wypłata za ten sam kupon</b> u bukmacherów. Sprawdź, ile różni się Twój.</p>
+    <div class="hex" id="hex"><ol><li><span>Unia Skierniewice – ŁKS Łódź</span><b>typ 1</b></li><li><span>Pogoń Grodzisk Maz. – Odra Opole</span><b>typ 2</b></li><li><span>Radomiak Radom – Raków Częstochowa</span><b>typ 1</b></li></ol><div class="hp"><div><span class="bkb bk-sts">STS</span><strong>1214,40 zł</strong>kurs 27,60</div><div><span class="bkb bk-superbet">Superbet</span><strong>1180,18 zł</strong>kurs 26,82</div><div><span class="bkb bk-efortuna">Fortuna</span><strong>1045,44 zł</strong>kurs 23,76</div></div></div>
     <p class="note2">różnica po <span data-tx="">12%</span> podatku · kursy przed meczem co 5 min, w innym czasie co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
     <div class="cta"><a class="b1" href="#calc" data-open="">Sprawdź swój kupon</a><a class="b2" href="#mecze">Zobacz mecze</a></div>
-    <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth">Kupon AKO z 5 zdarzeń, stawka 100 zł: faworyci 5 najbliższych meczów (Cracovia – Widzew Łódź: <b>1</b>; Lechia Gdańsk – Chrobry Głogów: <b>1</b>; Unia Skierniewice – ŁKS Łódź: <b>2</b>; Pogoń Grodzisk Maz. – Odra Opole: <b>2</b>; Motor Lublin – Lech Poznań: <b>2</b>). Wypłata = 100 zł × 0,88 × kurs łączny, po podatku 12% od stawki i 10% od wygranej powyżej 2280 zł: Superbet 4051,07 zł, Fortuna 3803,11 zł, STS 3753,16 zł. Przy wyższej stawce albo dłuższym kuponie różnica rośnie. Liczba odświeża się co 5 minut. To nie jest typ.</p></details>
+    <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth">Przykład liczony na bieżąco z kursów STS, Fortuny i Superbetu: spośród 12 najbliższych meczów wybieramy 3, w których kursy na ten sam typ (do 4,00) różnią się najbardziej. Kupon AKO, stawka 50 zł. Wypłata = 50 zł × 0,88 × kurs łączny, po podatku 12% od stawki i 10% od wygranej powyżej 2280 zł. Przy wyższej stawce różnica rośnie. Przykład odświeża się co 5 minut. To nie jest typ ani rekomendacja zakładu.</p></details>
   </section>
  </div>
 </header>
@@ -409,18 +414,24 @@ function calc(){
   renderSlip();
 }
 
-/* Haczyk (decyzja Daniela 5.12, wcześniej 3.12: 30 zł × 3): AKO 5 zdarzeń × 100 zł, faworyci 5 najbliższych meczów z kursami u wszystkich 3 bukmacherów, po podatku 12% od stawki i od wygranej > 2280 zł */
-const HN=5,HS=100;
+/* Haczyk (decyzja Daniela 5.12): prawdziwy przykład z bieżących kursów. Z 12 najbliższych meczów z kursami u wszystkich 3 bukmacherów
+   bierzemy w każdym typ (kurs do 4,00) z największą różnicą kursów między bukmacherami, potem 3 mecze z największą różnicą.
+   AKO 3 zdarzenia × 50 zł, po podatku 12% od stawki i od wygranej > 2280 zł. Pokazujemy zawsze wszystkich 3 bukmacherów. */
+const HN=3,HS=50,HPOOL=12,HCAP=4;
 function hook(){
   const now=Date.now();
-  const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&OUT.every(o=>BKS.every(b=>m.k[o+'|'+b]))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,HN);
-  if(ms.length<HN){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';return}
-  const picks=ms.map(m=>{const o=['1','2'].reduce((a,c)=>BKS.reduce((s,b)=>s+m.k[c+'|'+b],0)<BKS.reduce((s,b)=>s+m.k[a+'|'+b],0)?c:a);return {m,o}});
+  const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&OUT.every(o=>BKS.every(b=>m.k[o+'|'+b]))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,HPOOL);
+  const cand=[];ms.forEach(m=>{let best=null;OUT.forEach(o=>{const ks=BKS.map(b=>m.k[o+'|'+b]),mx=Math.max(...ks);if(mx>HCAP)return;const r=mx/Math.min(...ks);if(!best||r>best.r)best={m,o,r}});if(best)cand.push(best)});
+  if(cand.length<HN){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';$('hex').hidden=true;return}
+  const picks=cand.sort((a,b)=>b.r-a.r).slice(0,HN).sort((a,b)=>a.m.t<b.m.t?-1:1);
   const per=BKS.map(b=>{const k=picks.reduce((p,x)=>p*x.m.k[x.o+'|'+b],1);return {b,k,w:payout(HS,k)}}).sort((a,b)=>b.w-a.w);
   const hi=per[0],lo=per[per.length-1];
-  $('hnum').textContent='do '+zl(hi.w-lo.w);
-  $('hsub').innerHTML='tyle może się różnić <b>wypłata za ten sam kupon</b> u STS, Fortuny i Superbetu. Sprawdź, gdzie Twój wypłaci najwięcej.';
-  $('hmeth').innerHTML='Kupon AKO z '+HN+' zdarzeń, stawka '+HS+' zł: faworyci '+HN+' najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = '+HS+' zł × '+MN+' × kurs łączny, po podatku '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł: '+per.map(r=>esc(BK[r.b])+' '+zl(r.w)).join(', ')+'. Przy wyższej stawce albo dłuższym kuponie różnica rośnie. Liczba odświeża się co 5 minut. To nie jest typ.';
+  $('hkick').textContent='Przykład z aktualnych kursów · '+HN+' mecze · stawka '+HS+' zł';
+  $('hnum').textContent=zl(hi.w-lo.w);
+  $('hsub').innerHTML='tyle różni się <b>wypłata za ten sam kupon</b> u bukmacherów. Sprawdź, ile różni się Twój.';
+  $('hex').innerHTML='<ol>'+picks.map(x=>'<li><span>'+esc(x.m.h)+' – '+esc(x.m.a)+'</span><b>typ '+x.o+'</b></li>').join('')+'</ol><div class="hp">'+per.map(r=>'<div>'+bkb(r.b)+'<strong>'+zl(r.w)+'</strong>kurs '+r.k.toFixed(2).replace('.',',')+'</div>').join('')+'</div>';
+  $('hex').hidden=false;
+  $('hmeth').innerHTML='Przykład liczony na bieżąco z kursów STS, Fortuny i Superbetu: spośród '+HPOOL+' najbliższych meczów wybieramy '+HN+', w których kursy na ten sam typ (do '+HCAP+',00) różnią się najbardziej. Kupon AKO, stawka '+HS+' zł. Wypłata = '+HS+' zł × '+MN+' × kurs łączny, po podatku '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł. Przy wyższej stawce różnica rośnie. Przykład odświeża się co 5 minut. To nie jest typ ani rekomendacja zakładu.';
 }
 
 const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'zdarzenia':'zdarzeń');
