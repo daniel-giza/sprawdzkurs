@@ -119,7 +119,7 @@ details.hist[open]>summary{margin-bottom:14px}
 #kbar a.kg{background:var(--y);color:var(--nav);font-weight:800;text-decoration:none;border-radius:12px;padding:12px 16px;white-space:nowrap}
 #kbar button{background:transparent;color:#cbd5e1;border:1px solid #475569;border-radius:12px;min-height:44px;padding:0 12px;font-weight:700;cursor:pointer}
 body.hask{padding-bottom:90px}
-@media(max-width:700px){#kbar .in{flex-wrap:wrap;gap:8px}#kbar .kt{flex-basis:100%}#kbar a.kg{flex:1;text-align:center;padding:12px 10px}body.hask{padding-bottom:130px}}
+@media(max-width:700px){#kbar .in{flex-wrap:wrap;gap:8px}#kbar .kt{flex-basis:100%}#kbar a.kg{flex:1;text-align:center;padding:12px 10px}#kbar .dk{display:none}body.hask{padding-bottom:130px}}
 @media(max-width:700px){table.fm{min-width:0}table.fm thead{display:none}
 table.fm>tbody>tr:not(.det){display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
 table.fm>tbody>tr>td{border:0;padding:2px 4px;white-space:normal}
@@ -418,7 +418,7 @@ function render(){
 function kup(){let e=$('kbar');if(!e){e=document.createElement('div');e.id='kbar';document.body.appendChild(e)}
   const n=slip.length;document.body.classList.toggle('hask',n>0);e.hidden=!n;if(!n)return;
   const nm=slip.map(x=>{const p=x.id.split('|');return p[1]+' – '+p[2]+': '+(XS[x.o]||x.o)}).join(' · ');
-  e.innerHTML='<div class="in"><div class="kt"><b>Twój kupon: '+n+' '+(n===1?'zdarzenie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'zdarzenia':'zdarzeń')+'</b><span>'+esc(nm)+'</span></div><button type="button" id="kclr">Wyczyść</button><a class="kg" href="/">Porównaj wypłatę u 5 bukmacherów →</a></div>';
+  e.innerHTML='<div class="in"><div class="kt"><b>Twój kupon: '+n+' '+(n===1?'zdarzenie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'zdarzenia':'zdarzeń')+'</b><span>'+esc(nm)+'</span></div><button type="button" id="kclr">Wyczyść</button><a class="kg" href="/">Porównaj wypłatę<span class="dk"> u 5 bukmacherów</span> →</a></div>';
   $('kclr').onclick=()=>{slip=[];localStorage.setItem('cm-slip','[]');render();kup()}}
 /* Historia podobnych: średni kurs rynku ±8% dla 1, X, 2 */
 function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];return a.length?a.reduce((s,x)=>s+x.k,0)/a.length:null};
