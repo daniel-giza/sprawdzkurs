@@ -301,11 +301,6 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .dzt:hover{border-color:#94a3b8}.dzt .ic{font-size:22px;line-height:1}.dzt b{font-size:16.5px}.dzt span:not(.ic){color:var(--mut)}
 .dzt.big{grid-column:span 3;font-size:14px;font-weight:400;line-height:1.4;margin:0;letter-spacing:normal;font-variant-numeric:normal;background:#0b1220;border-color:#0b1220;color:#fff}.dzt.big span:not(.ic){color:#cbd5e1}.dzt.big b{font-size:19px}.dzt em{margin-top:auto;padding-top:6px;font-style:normal;font-weight:800;color:var(--y)}
 @media(max-width:700px){.dzg{grid-template-columns:1fr}.dzt,.dzt.big{grid-column:auto}.dzt{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start}.dzt .ic{grid-row:span 2;margin-top:2px}.dzt.big em{grid-column:2}}
-.hex .hst{margin:0 0 6px;font-size:15px;color:#e2e8f0}.hex .hst b{color:#fff;font-size:17px}
-.hex .hdf{margin:10px 0 8px;padding:10px 12px;border-radius:12px;background:rgba(250,204,21,.1)}.hex .hdf b{display:block;font-size:34px;line-height:1.05;font-weight:800;color:var(--y);font-variant-numeric:tabular-nums}.hex .hdf span{display:block;margin-top:2px;font-size:15px;color:#e2e8f0}
-.hex .hl{display:flex;flex-direction:column;gap:2px}.hex .hr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;font-size:13px;color:#94a3b8}.hex .hr b{font-size:17px;color:#fff;font-variant-numeric:tabular-nums}.hex .hr.best{background:rgba(134,239,172,.14)}.hex .hr.best b,.hex .hr em{color:#86efac;font-style:normal;font-weight:700}.hex .hr.worst b{color:#cbd5e1}
-.hex .hzy{margin:8px 0 0;font-size:13.5px;color:#cbd5e1}
-.hxh{margin:20px 0 0;font-size:20px;line-height:1.25;font-weight:800;color:#fff}.hxh+.hex{margin-top:8px}
 </style>
 </head>
 <body>
@@ -319,9 +314,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
     <p class="kick"><span class="live" aria-hidden="true"></span><span id="hkick">Przykład z aktualnych kursów</span></p>
     <div id="hero1" style="transition:opacity .25s"><p class="num" id="hnum">…</p>
     <p class="sub" id="hsub">Ładuję kursy bukmacherów.</p>
-    <p class="hxh">Zanim postawisz: ten sam kupon, różne wypłaty</p>
     <div class="hex" id="hex" hidden></div></div>
-    <p class="note2">wypłaty po <span data-tx>12%</span> podatku · <a href="#jak" id="jaklink">jak liczymy?</a></p>
+    <p class="note2">różnica po <span data-tx>12%</span> podatku · kursy 45 min przed meczem co 3 min, 2 godz. przed co 5 min, w dniu meczu co 30 min, poza tym co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
     <div class="cta"><a class="b2" href="#mecze">Porównaj kursy na mecze ↓</a><a class="b1" href="#calc" data-open>Sprawdź swój kupon</a></div>
     <p class="h18"><b>18+</b> Tylko legalni bukmacherzy. Hazard może uzależniać: <a href="https://www.kcpu.gov.pl" rel="noopener">kcpu.gov.pl</a></p>
     <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth"></p></details>
@@ -376,7 +370,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <div class="add" id="add">
    <button type="button" class="addmore keep" id="addmore">+ Dodaj mecz lub wklej kupon</button>
    <div class="ptop"><label class="pbig" for="shot" role="button" tabindex="0">📷 Wczytaj zrzut ekranu kuponu</label><button type="button" class="pbig" id="pastego">📋 Wklej cały kupon</button><input type="file" id="shot" accept="image/*" hidden></div>
-   <label class="lb" for="q">Ułożyłeś kupon w aplikacji? Wpisz mecz</label>
+   <label class="lb" for="q">Masz już swój kupon? Wpisz mecz</label>
    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="np. Legia albo Lech Cracovia" enterkeyhint="search">
    <div id="qres" class="qres" hidden></div>
    <label class="lb keep" for="where" style="margin-top:10px">Gdzie masz ten kupon?</label>
@@ -423,8 +417,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205210009"></script>
-<script src="/alerty.js?v=20261205210009"></script>
+<script src="/serie.js?v=20261205210725"></script>
+<script src="/alerty.js?v=20261205210725"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -535,10 +529,7 @@ function showHex(anim){const c=HEX[hexI];if(!c)return;const picks=c.pk.slice().s
   const put=()=>{$('hkick').textContent=(hexI===0?'Największa różnica w aktualnych kursach':'Przykład z aktualnych kursów '+(hexI+1)+'/'+HEX.length)+' · '+HN+' mecze · stawka '+HS+' zł';
   $('hnum').textContent=zlf(hi.w-lo.w);
   $('hsub').innerHTML='<b>tyle zostawiasz</b>, grając ten sam kupon za '+HS+' zł u bukmachera z najniższą wypłatą. U najlepszego dostajesz o '+fl1((hi.w/lo.w-1)*100)+'% więcej.';
-  $('hex').innerHTML='<p class="hst">Kupon za <b>'+HS+' zł</b> · '+picks.length+' mecze</p><ol>'+picks.map(x=>'<li><span>'+esc(x.m.h)+' – '+esc(x.m.a)+'</span><b>typ '+x.o+'</b></li>').join('')+'</ol>'+
-   '<div class="hdf"><b>+'+zlf(hi.w-lo.w)+'</b><span>więcej '+BKW[hi.b]+' niż '+BKW[lo.b]+' za ten sam kupon</span></div>'+
-   '<div class="hl">'+per.map((r,i)=>'<div class="hr'+(i===0?' best':i===per.length-1?' worst':'')+'">'+bkb(r.b)+'<span>kurs '+n2(r.k)+(i===0?' · <em>najwięcej</em>':i===per.length-1?' · najmniej':'')+'</span><b>'+zl(r.w)+'</b></div>').join('')+'</div>'+
-   (hi.w>HS?'<p class="hzy">Jeśli kupon wejdzie: '+BKW[hi.b]+' wypłata '+zl(hi.w)+', w tym zysk '+zl(hi.w-HS)+'.</p>':'');
+  $('hex').innerHTML='<ol>'+picks.map(x=>'<li><span>'+esc(x.m.h)+' – '+esc(x.m.a)+'</span><b>typ '+x.o+'</b></li>').join('')+'</ol><div class="hp">'+per.map(r=>'<div>'+bkb(r.b)+'<strong>'+zl(r.w)+'</strong>'+(r.w>HS?'<em class="zy3">jeśli wejdzie: zysk '+zl(r.w-HS)+'</em>':'')+'kurs '+r.k.toFixed(2).replace('.',',')+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku':'')+'</div>').join('')+'</div>';
   $('hex').hidden=false;box.style.opacity=1};
   if(anim){box.style.opacity=0;setTimeout(put,250)}else put()}
 function hook(){
@@ -838,7 +829,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205210009',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205210725',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
