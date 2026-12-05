@@ -22,7 +22,8 @@
     '.ser summary::-webkit-details-marker{display:none}.ser summary .sgo{margin-left:auto;color:var(--b,#1d4ed8);font-weight:600;white-space:nowrap}'+
     '.ser .sfm{display:inline-flex;gap:2px;align-items:center;font-weight:500;color:var(--mut,#475569);min-width:0;max-width:100%;overflow:hidden}'+
     '.ser .sfm b{font-weight:600;color:var(--ink,#0f172a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px;margin-right:3px}@media(min-width:700px){.ser .sfm b{max-width:200px}}'+
-    '.ser i{font-style:normal;display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:4px;font-size:12px;font-weight:700;color:#fff}'+
+    '#ser-tip{position:absolute;z-index:9999;background:#0f172a;color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.25)}'+
+    '.ser i{cursor:pointer;font-style:normal;display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:4px;font-size:12px;font-weight:700;color:#fff}'+
     '.ser i.W{background:#15803d}.ser i.R{background:#64748b}.ser i.P{background:#b91c1c}'+
     '.ser .stm{margin:8px 0 2px;font-weight:600}.ser ul{margin:2px 0 0;padding:0 0 0 16px}.ser li{margin:4px 0}'+
     '.ser .spr{display:block;color:var(--mut,#475569)}.ser .sno{color:var(--mut,#475569);margin:8px 0 0;font-size:12px}'+
@@ -53,10 +54,34 @@
     var s=(k.s||[]).filter(function(x){return x[1]==='o'||x[2]===dom}).slice(0,3);
     return {k:k,s:s};
   }
-  function forma(nazwa,k){
-    var f=(k&&k.a&&k.f)?k.f.split('').reverse():[];
-    return '<span class="sfm"><b>'+esc(nazwa)+'</b>'+(f.length?f.map(function(c){return '<i class="'+c+'" title="'+(c==='W'?'wygrana':c==='R'?'remis':'porażka')+'">'+c+'</i>'}).join(''):'brak danych')+'</span>';
+  var DN=['nd','pn','wt','śr','cz','pt','sob'];
+  function opisMeczu(c,x){ /* x=[data,rywal,dom,gf,ga,przerwa] -> „P · sob 22.11 · u siebie · Lech Poznań 0:1 · 14 dni przerwy” */
+    var d=new Date(x[0]+'T12:00:00'),dd=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2);
+    var t=c+' · '+DN[d.getDay()]+' '+dd+' · '+(x[2]?'u siebie':'na wyjeździe')+' · '+x[1]+' '+x[3]+':'+x[4];
+    if(x[5]!=null)t+=' · '+x[5]+' '+(x[5]===1?'dzień':'dni')+' przerwy';
+    return t;
   }
+  function forma(nazwa,k){
+    var f=(k&&k.a&&k.f)?k.f.split(''):[],fd=(k&&k.fd)||[];
+    var it=f.map(function(c,i){var x=fd[i];var t=x?opisMeczu(c,x):(c==='W'?'wygrana':c==='R'?'remis':'porażka');
+      return '<i class="'+c+'" tabindex="0" role="button" data-st="'+esc(t)+'" title="'+esc(t)+'" aria-label="'+esc(t)+'">'+c+'</i>'}).reverse();
+    return '<span class="sfm"><b>'+esc(nazwa)+'</b>'+(it.length?it.join(''):'brak danych')+'</span>';
+  }
+  /* dymek po dotknięciu / kliknięciu / najechaniu na kwadracik formy */
+  var tip=null;
+  function pokaz(e){
+    if(!tip){tip=document.createElement('div');tip.id='ser-tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip)}
+    tip.textContent=e.getAttribute('data-st')+'. Przerwa liczona od poprzedniego meczu ligowego, bez pucharów.';
+    tip.hidden=false;var r=e.getBoundingClientRect(),w=Math.min(300,innerWidth-16);tip.style.width=w+'px';
+    var l=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8));tip.style.left=(l+scrollX)+'px';tip.style.top=(r.bottom+6+scrollY)+'px';
+  }
+  function ukryj(){if(tip)tip.hidden=true}
+  document.addEventListener('click',function(ev){var e=ev.target.closest&&ev.target.closest('.ser i[data-st]');
+    if(e){ev.preventDefault();ev.stopPropagation();pokaz(e)}else ukryj()},true);
+  document.addEventListener('mouseover',function(ev){var e=ev.target.closest&&ev.target.closest('.ser i[data-st]');if(e)pokaz(e)});
+  document.addEventListener('mouseout',function(ev){if(ev.target.closest&&ev.target.closest('.ser i[data-st]'))ukryj()});
+  document.addEventListener('keydown',function(ev){var e=ev.target.closest&&ev.target.closest('.ser i[data-st]');if(e&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();pokaz(e)}if(ev.key==='Escape')ukryj()});
+  addEventListener('scroll',ukryj,{passive:true});
   function serie(m){
     if(!D||!m)return '';
     var H=druzyna(m.h,true),A=druzyna(m.a,false);
