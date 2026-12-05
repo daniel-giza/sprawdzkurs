@@ -112,7 +112,7 @@ function tabela(){const t=$('tt').value||SER.opcje[0][0],z=$('tz').value,g=$('tg
   $('tb').innerHTML=r.map(x=>'<tr><td>'+(x.dl>=10?'10 i więcej':x.dl)+'</td><td class="n">'+x.n_kurs.toLocaleString('pl-PL')+'</td><td class="n">'+p1(x.czestosc_kurs)+'%</td><td class="n">'+p1(x.p_kurs)+'%</td><td class="n">'+(x.roznica_pp>0?'+':'')+p1(x.roznica_pp)+' ±'+p1(x.ci_pp)+'<span class="vm">'+werd(x)+'</span></td><td class="v">'+werd(x)+'</td></tr>').join('')||'<tr><td colspan="6">Brak danych.</td></tr>'}
 ['ft','fn'].forEach(i=>$(i).onchange=lista);['tt','tz','tg'].forEach(i=>$(i).onchange=tabela);
 rpc('ser_tabela').then(d=>{TAB=d||[];tabela()}).catch(()=>{$('tb').innerHTML='<tr><td colspan="6">Nie udało się wczytać tabeli.</td></tr>'});
-Promise.all([rpc('sk_dane'),SER.ready]).then(([d])=>{MECZE=(d&&d.mecze)||[];const D=SER.dane();$('stn').textContent=D?('Nadchodzące mecze: '+MECZE.length+'. Serie liczone do ostatniego rozegranego meczu każdej drużyny. To nie są typy.'):'Nie udało się wczytać serii.';lista()}).catch(()=>{$('stn').textContent='Nie udało się wczytać meczów.'});
+Promise.all([rpc('sk_dane'),SER.ready]).then(([d])=>{MECZE=(d&&d.mecze)||[];const D=SER.dane();$('stn').textContent=D?('Nadchodzące mecze: '+MECZE.length+'. Serie liczone z meczów ligowych (bez pucharów), do ostatniego rozegranego meczu drużyny. To nie są typy.'):'Nie udało się wczytać serii.';lista()}).catch(()=>{$('stn').textContent='Nie udało się wczytać meczów.'});
 })();
 </script>
 </body>

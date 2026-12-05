@@ -69,7 +69,7 @@
     };
     return '<details class="ser"><summary>'+forma(m.h,H&&H.k)+forma(m.a,A&&A.k)+'<span class="sgo">Serie i prawda o nich ›</span></summary>'+
       blok(m.h,H)+blok(m.a,A)+
-      '<p class="sno">Prawda z '+(META?META.n.toLocaleString('pl-PL'):'ponad 200 tys.')+' meczów z 38 lig od '+(META&&META.od?META.od.slice(0,4):'2005')+' r. Kurs = kurs zamknięcia Pinnacle albo średni kurs rynku, bez marży. Stan danych: '+(META&&META.stan?new Date(META.stan).toLocaleDateString('pl-PL'):'–')+'. To nie są typy. 18+</p></details>';
+      '<p class="sno">Serie liczymy z meczów ligowych (bez pucharów). Prawda z '+(META?META.n.toLocaleString('pl-PL'):'ponad 200 tys.')+' meczów z 38 lig od '+(META&&META.od?META.od.slice(0,4):'2005')+' r. Kurs = kurs zamknięcia Pinnacle albo średni kurs rynku, bez marży. Stan danych: '+(META&&META.stan?new Date(META.stan).toLocaleDateString('pl-PL'):'–')+'. To nie są typy. 18+</p></details>';
   }
   var SER=window.SER={serie:serie,dane:function(){return D},ready:null};
 
