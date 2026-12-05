@@ -221,7 +221,8 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .paste textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:15px;resize:vertical}
 #slipx .sl li em{font-style:normal;font-size:12px;font-weight:600;color:#92400e;background:#fef3c7;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .empty .exb{display:block;margin-top:10px;border:0;background:var(--y);color:var(--nav);font-weight:800;font-size:15px;border-radius:10px;padding:10px 14px;cursor:pointer;width:100%}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0b1220;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}#toast b{color:var(--y)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#0b1220;color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:12px;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:92vw;opacity:0;transition:opacity .2s;pointer-events:none}#toast.on{opacity:1}#toast.top{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}
+.sbar.away{transform:translateY(160%);transition:transform .2s}.sbar{transition:transform .2s}#toast b{color:var(--y)}
 @media(min-width:981px){#toast{bottom:24px}}
 .empty{font-size:13.5px;color:var(--mut);margin:0 0 14px;padding:12px;border:1px dashed #cbd5e1;border-radius:12px}
 .sbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--nav);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:0;font-size:15px;z-index:6;box-shadow:0 8px 24px rgba(15,23,42,.3);cursor:pointer;text-align:left}
@@ -272,7 +273,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
     <div id="hero1" style="transition:opacity .25s"><p class="num" id="hnum">…</p>
     <p class="sub" id="hsub">Ładuję kursy STS, Fortuny i Superbetu.</p>
     <div class="hex" id="hex" hidden></div></div>
-    <p class="note2">różnica po <span data-tx>12%</span> podatku · kursy przed meczem co 5 min, w innym czasie co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
+    <p class="note2">różnica po <span data-tx>12%</span> podatku · kursy przed meczem co 5 min, w dniu meczu co 30 min, w innym czasie co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
     <div class="cta"><a class="b1" href="#calc" data-open>Sprawdź swój kupon</a><a class="b2" href="#mecze">Zobacz mecze</a></div>
     <p class="h18"><b>18+</b> Tylko legalni bukmacherzy. Hazard może uzależniać: <a href="https://www.kcpu.gov.pl" rel="noopener">kcpu.gov.pl</a></p>
     <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth"></p></details>
@@ -465,7 +466,7 @@ function renderSlip(){
   document.querySelectorAll('.qs [data-q]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===s)));
   if(!DATA||!slip.length){box.hidden=true;ul.hidden=true;$('slipempty').hidden=!!extra.length;$('calch').textContent='Ile naprawdę dostaniesz';adv.setAttribute('data-solo','');adv.open=false;$('exbtn').hidden=!HEX.length;prevOrder='';bar.innerHTML='<span>Kliknij kurs — zobacz, gdzie wypłacisz najwięcej</span><b>Kupon ›</b>';return}
   if(adv.hasAttribute('data-solo')){adv.removeAttribute('data-solo');adv.open=false}
-  $('slipempty').hidden=true;$('clrslip').hidden=false;$('calch').textContent='Twój kupon AKO ('+slip.length+')';
+  $('slipempty').hidden=true;$('bar').classList.remove('away');$('clrslip').hidden=false;$('calch').textContent='Twój kupon AKO ('+slip.length+')';
   const books=my.length?my:BKS;
   const per=books.map(b=>{let k=1;for(const x of slip){const v=ms.get(x.id).k[x.o+'|'+b];if(!v)return {b,k:null};k*=v}return {b,k}});
   const ok=per.filter(r=>r.k).sort((a,b)=>b.k-a.k),hi=ok.length?ok[0].k:0,lo=ok.length?ok[ok.length-1].k:0;
@@ -616,7 +617,9 @@ function fetchWyniki(){const ids=[...new Set(typy.flatMap(t=>t.z).filter(z=>z.f&
   fetch(API.replace('sk_dane','sk_wyniki'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({ids})}).then(r=>r.ok?r.json():{}).then(w=>{Object.assign(wyn,w||{});save('cm-wyn',wyn);renderTypy()}).catch(()=>{})}
 /* Moduł „własny kupon” za flagą do bramki 13.12: włącza ?kupon=1 (zapamiętane w przeglądarce), wyłącza ?kupon=0 */
 {const q=location.search.match(/[?&]kupon=([01])/);if(q)save('cm-kupon',q[1]==='1');$('add').hidden=!load('cm-kupon',false)}
-let toastT=0;function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=h;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+/* pasek „Kupon” na telefonie: chowa się, gdy widać baner z przyciskami, żeby nie zasłaniał pierwszego ekranu */
+if('IntersectionObserver' in window){const hb=document.querySelector('.hero .cta');if(hb)new IntersectionObserver(es=>{$('bar').classList.toggle('away',es[0].isIntersecting&&!slip.length)}).observe(hb)}
+let toastT=0;function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=h;t.classList.toggle('top',innerWidth<=980&&$('side').classList.contains('open'));t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
 $('exbtn').onclick=()=>{const c=HEX[hexI];if(!c)return;c.pk.forEach(x=>addPick(x.m,x.o));$('st').value=HS;render();calc&&calc();toast('Dodano przykład z banera: <b>'+zd(c.pk.length)+'</b>')};
 $('addmore').onclick=()=>{addOpen=true;$('add').classList.remove('mini');$('q').focus()};
 setTimeout(()=>{renderTypy();fetchWyniki()},0);
@@ -665,7 +668,7 @@ function refresh(){get().then(d=>{
 function promo(){const p=(DATA&&DATA.promo)||[];$('promo').innerHTML=p.map(x=>'<details class="pr0"><summary><span class="t">Bez podatku</span><span><b class="bkb '+bkc(x.b)+'" style="font-size:13px;line-height:20px;padding:0 7px">'+esc(BK[x.b]||({'betclic.pl':'Betclic'})[x.b]||x.b.replace(/\.pl$/,''))+'</b>: '+esc(x.k)+'</span><span class="w">Haczyk ›</span></summary><p>'+esc(x.h)+'</p><p>Informacja, nie zachęta do gry. Warunki sprawdzone '+esc(new Date(x.s).toLocaleDateString('pl-PL'))+' w źródłach: '+x.z.map((u,i)=>'<a href="'+esc(u)+'" rel="nofollow noopener" target="_blank">'+(i+1)+'</a>').join(', ')+'. Zawsze czytaj aktualny regulamin bukmachera. Promocji nie wliczamy do porównania kursów.</p></details>').join('')}
 function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Math.round((Date.now()-t)/60000));
   const e=$('upd');e.classList.toggle('old',min>60);const lv=min>60?' l-old':min>10?' l-mid':'';
-  e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · przed meczem co 5 min, w innym czasie co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>';
+  e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · przed meczem co 5 min, w dniu meczu co 30 min, w innym czasie co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>';
   document.querySelectorAll('.live').forEach(x=>x.className='live'+lv);e.title=min>10?'Kursy sprzed '+min+' min. Zielona kropka = kursy sprzed najwyżej 10 min.':'Kursy sprzed najwyżej 10 min.'}
 {const sn=document.getElementById('snap');if(sn){try{DATA=JSON.parse(sn.textContent);$('stamp').textContent='Kursy z '+new Date(DATA.pobrano).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' · '+DATA.mecze.length+' meczów · STS, Fortuna, Superbet';upd();promo();render()}catch(e){}}}
 refresh();setInterval(refresh,5*60*1000);setInterval(upd,60*1000);
