@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analiza meczu — SprawdźKurs</title>
+<meta name="description" content="Analiza przedmeczowa: kursy 5 legalnych bukmacherów po podatku 12%, marża, ruch kursów, tabela, forma i H2H. 18+.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Analiza przedmeczowa (dział 4, 5.12.2026). Styl jak wyszukiwarka.html */
+:root{color-scheme:light;--bg:#f2f3f5;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--soft:#f1f5f9;--g:#15803d;--gbg:#dcfce7;--r:#b91c1c;--rbg:#fee2e2;--b:#1d4ed8;--nav:#0b1220;--y:#facc15;--dr:#94a3b8;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.in{max-width:1100px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#f8fafc}
+.bar1{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.4px;color:#fff;text-decoration:none;display:flex;gap:3px}
+.logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
+.back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
+.age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
+.hd{padding-top:14px;padding-bottom:20px}
+.lg{color:#cbd5e1;font-size:14px;font-weight:600}
+.hd h1{margin:4px 0 0;font-size:clamp(22px,4.2vw,34px);line-height:1.15;letter-spacing:-.6px;overflow-wrap:anywhere}
+.hd p{margin:8px 0 0;color:#cbd5e1;font-size:14px}
+.flag{display:inline-block;background:var(--y);color:var(--nav);font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+main{padding:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 14px;min-width:0}
+.card h2{margin:0 0 4px;font-size:18px;letter-spacing:-.2px}
+.sub{margin:0 0 10px;color:var(--mut);font-size:13px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g2>.card{margin:0}
+.g2+.card,.g2+.g2{margin-top:14px}
+@media (max-width:820px){.g2{grid-template-columns:1fr}}
+.mut{color:var(--mut);font-size:13px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:12px;color:var(--mut);font-weight:700;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+.bkt{display:inline-block;border-radius:5px;padding:0 6px;font-size:12px;font-weight:800;white-space:nowrap}
+.bk-betclic{background:#e30613;color:#fff}.bk-betfan{background:#0b2545;color:#ffd23f}.bk-efortuna{background:#ffd400;color:#000}.bk-sts{background:linear-gradient(90deg,#f7941d 0 50%,#1d4ed8 50% 100%);color:#fff}.bk-superbet{background:#e2001a;color:#fff}
+/* kursy */
+table.od th.c,table.od td.c{text-align:center}
+table.od td.c{min-width:84px}
+.k{font-size:17px;font-weight:800}
+.ke{font-size:12px;color:var(--mut)}
+.mv{font-size:12px;font-weight:600;white-space:nowrap}
+.up{color:var(--g)}.dn{color:var(--r)}
+td.best{background:var(--gbg);border-radius:8px}
+.bl{display:block;font-size:12px;font-weight:700;color:var(--g)}
+td.mr{text-align:right;white-space:nowrap}
+tr.pay td{background:var(--soft);font-size:13px}
+.add{display:block;margin:6px auto 0;min-height:40px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:700;font-size:13px;padding:0 10px;cursor:pointer;width:100%;max-width:150px}
+.add[aria-pressed=true]{background:var(--nav);color:var(--y)}
+.kl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;border-radius:12px;padding:0 16px;font-weight:700;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--y);border-color:var(--y);color:var(--nav)}
+/* co mówią kursy */
+.prob{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pb{background:var(--soft);border-radius:12px;padding:10px}
+.pb b{display:block;font-size:22px;letter-spacing:-.4px}
+.pb .l{font-size:12px;font-weight:700;color:var(--mut)}
+.pb .n{font-size:12px;color:var(--mut);margin-top:4px}
+.gap{color:var(--r);font-weight:700}
+/* wykres */
+.tabs{display:inline-flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:0 0 8px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:6px 14px;min-height:40px;font-weight:700;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ch{position:relative}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch .gl{stroke:var(--line);stroke-width:1}
+.ch .ax{font-size:12px;fill:var(--mut)}
+.ch .ln{fill:none;stroke-width:2;stroke-linejoin:round}
+.ch .xh{stroke:var(--dr);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--nav);color:#fff;font-size:12px;border-radius:8px;padding:6px 8px;white-space:nowrap;z-index:2}
+.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0 0}
+.leg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.mvs{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+.mvs li{padding:3px 0}
+/* tabela i forma */
+table.tb td,table.tb th{padding:5px 6px;font-size:13px}
+table.tb td.n,table.tb th.n{text-align:right}
+table.tb tr.me td{background:#fef9c3;font-weight:700}
+.fr{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
+.fw{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;font-weight:800;font-size:13px}
+.fW{background:var(--g);color:#fff}.fR{background:#cbd5e1;color:var(--ink)}.fP{background:var(--r);color:#fff}
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 8px}
+.st{background:var(--soft);border-radius:10px;padding:6px 8px}
+.st b{display:block;font-size:17px}.st span{font-size:12px;color:var(--mut)}
+@media (max-width:420px){.sts{grid-template-columns:repeat(2,1fr)}}
+.seg{display:inline-flex;gap:4px;background:var(--soft);border-radius:10px;padding:3px;margin:0 0 6px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:4px 10px;min-height:36px;font-weight:600;font-size:13px;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+ul.ml{list-style:none;margin:0;padding:0;font-size:13px}
+ul.ml li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line)}
+ul.ml .d{color:var(--mut);min-width:44px}
+ul.ml .s{margin-left:auto;font-weight:800;white-space:nowrap}
+.ml1{display:none}
+@media (max-width:600px){.mv{white-space:normal;display:inline-block;line-height:1.3}.dl{display:none}.ml1{display:block}span.ml1{display:block}table.od td.c{min-width:0}table.od td,table.od th{padding:6px 3px}.k{font-size:16px}.add{font-size:12px;padding:0 4px}.bl2{font-size:12px}.prob{grid-template-columns:1fr}.pb{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.pb .l{grid-column:1/-1}}
+.warn{background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;color:#713f12;font-size:13px}
+.ld{color:var(--mut);padding:20px 0}
+.toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--nav);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100% - 24px)}
+.toast a{color:var(--y);font-weight:700}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Kursy po podatku</a><span class="age">18+</span></div>
+ <div class="in hd">
+  <div class="lg" id="lg">Analiza przedmeczowa</div>
+  <h1 id="tt">Analiza meczu <span class="flag">wersja testowa</span></h1>
+  <p id="ts">Wczytuję kursy…</p>
+ </div>
+</header>
+<main class="in" id="main">
+ <p class="ld" id="ld">Wczytuję dane meczu…</p>
+</main>
+<footer>
+ <div class="in">
+  <p class="note"><b>Nie przyjmujemy zakładów. Pokazujemy, gdzie wypłata jest najwyższa.</b> To nie są typy. Forma, tabela i H2H opisują przeszłość i nie mówią, jak skończy się ten mecz. Dane historyczne: football-data.co.uk. Kursy: STS, Fortuna, Superbet, Betclic, Betfan.</p>
+  <p class="note"><b>18+. Hazard może uzależniać.</b> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
+  <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
+ </div>
+</footer>
+<script>
+(()=>{
+const BASE='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
+const $=id=>document.getElementById(id);
+const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'},BKS=Object.keys(BK);
+const COL={'sts.pl':'var(--s1)','efortuna.pl':'var(--s2)','superbet.pl':'var(--s3)','betclic.pl':'var(--s4)','betfan.pl':'var(--s5)'};
+const OS=['1','X','2'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n2=v=>Number(v).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const n1=v=>Number(v).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pc=v=>n1(v*100)+'%';
+const gr=v=>Math.floor(v*100+1e-6)/100;
+const bkt=b=>'<span class="bkt bk-'+b.split('.')[0]+'">'+BK[b]+'</span>';
+const dfmt=t=>new Date(t).toLocaleString('pl-PL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+const hm=t=>new Date(t).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const dd=s=>{const d=new Date(s);return d.toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'2-digit'})};
+const rpc=(fn,body)=>fetch(BASE+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const P=new URLSearchParams(location.search),F=P.get('f')||'';
+let TX=.12,PIT={prog:2280,w:.1},M=null,X=null,OUT='1';
+const pay=(s,k)=>{let g=s*(1-TX)*k;if(g>PIT.prog)g*=1-PIT.w;return gr(g)};
+const kv=(o,b)=>{const v=M&&M.k?M.k[o+'|'+b]:null;return v>1?+v:null};
+const mid=m=>m.t+'|'+m.h+'|'+m.a;
+const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]')||[]}catch(e){return []}};
+let slip=load('cm-slip');
+
+function toast(h){let e=document.querySelector('.toast');if(e)e.remove();e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.innerHTML=h;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}
+
+rpc('sk_dane').catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{
+  if(d.podatek){if(d.podatek.stawka!=null)TX=+d.podatek.stawka;if(TX>1)TX/=100;if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
+  const ms=d.mecze||[];M=ms.find(m=>m.f===F)||(F.length>6?ms.find(m=>String(m.f).endsWith(F.slice(-8))):null);
+  if(!M){$('ld').remove();$('tt').textContent='Nie ma tego meczu w ofercie';$('ts').textContent='Mecz już się rozpoczął albo bukmacherzy zdjęli go z oferty.';
+    $('main').innerHTML='<section class="card"><p>Analizę pokazujemy dla meczów, które jeszcze się nie zaczęły. <a class="btn p" href="/">Zobacz nadchodzące mecze</a></p></section>';return}
+  document.title=M.h+' – '+M.a+': kursy po podatku i analiza — SprawdźKurs';
+  $('lg').textContent=M.l+' · '+dfmt(M.t);
+  $('tt').innerHTML=esc(M.h)+' – '+esc(M.a)+' <span class="flag">wersja testowa</span>';
+  const g=M.g||d.pobrano;$('ts').textContent='Kursy pobrane '+(g?hm(g):'niedawno')+'. Wszystkie wypłaty po 12% podatku od stawki.';
+  renderOdds();
+  return rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}).then(x=>{X=x||{};renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
+}).catch(()=>{$('ld').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
+
+/* 1. Kursy 1X2 po podatku */
+function best(o){let b=null;for(const k of BKS){const v=kv(o,k);if(v&&(!b||v>b.v))b={k,v}}return b}
+function first(o,b){const r=X&&X.ruch&&X.ruch[b+'|'+o];return r&&r.length?r[0]:null}
+function mvTxt(o,b){const r=X&&X.ruch&&X.ruch[b+'|'+o],now=kv(o,b);if(!r||!now)return '';const f=r[0],k0=+f[1];if(Math.abs(k0-now)<.005)return r.length>1?'<span class="mv">bez zmian</span>':'';
+  const up=now>k0;return '<span class="mv '+(up?'up':'dn')+'" title="Pierwszy zapisany kurs: '+hm(f[0]*1e3)+'">'+(up?'▲ ':'▼ ')+n2(k0)+' → '+n2(now)+'</span>'}
+function renderOdds(){
+  const L=$('ld');if(L)L.remove();
+  const bs=BKS.filter(b=>OS.some(o=>kv(o,b)));const B={};OS.forEach(o=>B[o]=best(o));
+  const lab={'1':M.h+' (1)','X':'Remis (X)','2':M.a+' (2)'};
+  let h='<section class="card" id="kursy" aria-labelledby="kh"><h2 id="kh">Kursy 1X2 po podatku</h2><p class="sub">Duża liczba to kurs u bukmachera, pod nią kurs po 12% podatku. Zielone pole to najwyższa wypłata. Strzałka pokazuje, jak kurs zmienił się od pierwszego zapisu u nas.</p><div class="tw"><table class="od"><thead><tr><th>Bukmacher</th>'+OS.map(o=>'<th class="c"><span class="dl">'+esc(lab[o])+'</span><span class="ml1">'+o+'</span></th>').join('')+'<th class="mr dl" style="text-align:right">Marża</th></tr></thead><tbody>';
+  for(const b of bs){const ks=OS.map(o=>kv(o,b)),full=ks.every(Boolean),mar=full?ks.reduce((s,v)=>s+1/v,0)-1:null;
+    h+='<tr><td>'+bkt(b)+(mar!=null?'<span class="ml1 ke">marża '+n1(mar*100)+'%</span>':'')+(M.u&&M.u[b]?'<br><a class="mut bl2" href="'+esc(M.u[b])+'" target="_blank" rel="noopener nofollow">u bukmachera ›</a>':'')+'</td>'+OS.map((o,i)=>{const v=ks[i];if(!v)return '<td class="c mut">–</td>';const isB=B[o]&&B[o].k===b;
+      return '<td class="c'+(isB?' best':'')+'">'+(isB?'<span class="bl">najwyższy</span>':'')+'<span class="k">'+n2(v)+'</span><br><span class="ke">po podatku '+n2(v*(1-TX))+'</span><br>'+mvTxt(o,b)+'</td>'}).join('')+'<td class="mr dl">'+(mar!=null?n1(mar*100)+'%':'–')+'</td></tr>'}
+  h+='<tr class="pay"><td><b>100 zł</b> <span class="dl">na najwyższy kurs</span><span class="ml1">po podatku</span></td>'+OS.map(o=>{const x=B[o];if(!x)return '<td class="c">–</td>';const inS=slip.some(s=>s.id===mid(M)&&s.o===o);
+    return '<td class="c">wypłata <b>'+n2(pay(100,x.v))+' zł</b><br><span class="ke">u '+BK[x.k]+'</span><button type="button" class="add" data-o="'+o+'" aria-pressed="'+inS+'">'+(inS?'✓ w kuponie':'+ Dodaj do kuponu')+'</button></td>'}).join('')+'<td class="dl"></td></tr></tbody></table></div><p class="ml1 ke" style="margin:6px 0 0">1 = '+esc(M.h)+', X = remis, 2 = '+esc(M.a)+'</p>';
+  const inv=OS.every(o=>B[o])?OS.reduce((s,o)=>s+1/B[o].v,0):null;
+  h+='<div class="kl">'+(inv?'<span class="mut">Marża przy najwyższych kursach z 5 bukmacherów (międzybukmacherska): <b style="color:var(--ink)">'+n1((inv-1)*100)+'%</b>. To koszt zagrania na wszystkie trzy wyniki u najlepszych bukmacherów jeszcze przed podatkiem. Podatek 12% od stawki dochodzi do tego.</span>':'')+'</div></section>';
+  h+='<section class="card" id="szanse" aria-labelledby="sh"><h2 id="sh">Co mówią kursy</h2><div id="prob"></div></section>';
+  h+='<section class="card" id="ruch" aria-labelledby="rh"><h2 id="rh">Jak zmieniały się kursy</h2><p class="sub" id="rs">Wczytuję historię kursów…</p><div id="rch"></div></section>';
+  h+='<div id="rest"><p class="ld">Wczytuję tabelę, formę i H2H…</p></div>';
+  $('main').innerHTML=h;
+  $('main').querySelectorAll('.add').forEach(b=>b.onclick=()=>{const o=b.dataset.o,id=mid(M),j=slip.findIndex(x=>x.id===id);slip=load('cm-slip');const k=slip.findIndex(x=>x.id===id);
+    if(k>=0&&slip[k].o===o)slip.splice(k,1);else if(k>=0)slip[k].o=o;else slip.push({id,o});
+    try{localStorage.setItem('cm-slip',JSON.stringify(slip));localStorage.setItem('cm-slipt',String(Date.now()))}catch(e){}
+    const on=slip.some(x=>x.id===id&&x.o===o);toast((on?'Dodano do kuponu':'Usunięto z kuponu')+' · w kuponie: <b>'+slip.length+'</b> · <a href="/#calc">Porównaj wypłatę kuponu ›</a>');renderOdds();if(X)renderRest()});
+  renderProb();
+}
+/* 2. Szansa wg kursów vs próg po podatku */
+function renderProb(){
+  const per=BKS.map(b=>OS.map(o=>kv(o,b))).filter(a=>a.every(Boolean));
+  if(!per.length){$('prob').innerHTML='<p class="mut">Za mało kursów, żeby policzyć szanse.</p>';return}
+  const fair=OS.map((o,i)=>per.reduce((s,a)=>s+(1/a[i])/a.reduce((t,v)=>t+1/v,0),0)/per.length);
+  $('prob').innerHTML='<p class="sub">Szansa według kursów to średnia z '+per.length+' bukmacherów po usunięciu marży. Próg to szansa, przy której zakład po najwyższym kursie i po podatku tylko się zwraca. Gdy próg jest wyższy niż szansa, gracz w długim okresie traci.</p><div class="prob">'+OS.map((o,i)=>{const b=best(o),th=b?1/(b.v*(1-TX)):null;
+    return '<div class="pb"><span class="l">'+(o==='X'?'Remis':esc(o==='1'?M.h:M.a))+'</span><b>'+pc(fair[i])+'</b><span class="n">szansa według kursów</span>'+(th?'<div class="n">próg po podatku: <b style="color:var(--ink)">'+pc(th)+'</b><br>'+(th>fair[i]?'<span class="gap">brakuje '+n1((th-fair[i])*100)+' p.p.</span>':'zapas '+n1((fair[i]-th)*100)+' p.p.')+'</div>':'')+'</div>'}).join('')+'</div>';
+}
+/* 3. Wykres ruchu kursów: linie schodkowe, jedna na bukmachera */
+function renderChart(){
+  const R=(X&&X.ruch)||{};const ser=BKS.map(b=>({b,p:(R[b+'|'+OUT]||[]).map(x=>[x[0]*1e3,+x[1]])})).filter(s=>s.p.length);
+  const now=Date.now();ser.forEach(s=>{const v=kv(OUT,s.b);if(v)s.p.push([now,v])});
+  const n=Object.keys(R).length;
+  if(!ser.length||!n){$('rs').textContent='Historię kursów tego meczu zaczęliśmy zapisywać niedawno. Zmiany pojawią się tu przy kolejnych pobraniach (co 10 minut).';$('rch').innerHTML='';return}
+  const t0=Math.min(...ser.map(s=>s.p[0][0]));
+  $('rs').innerHTML='Zapisujemy kursy co 10 minut, a dla lig polskich także każdą zmianę u STS, Fortuny i Superbetu. Początek zapisu: '+hm(t0)+'. Linie są schodkowe: kurs trwa do następnej zmiany.';
+  const cw=Math.max(300,Math.round(($('rch').clientWidth||$('ruch').clientWidth-32))),W=cw,H=cw<500?220:260,pl=40,pr=96,pt=10,pb=26;let lo=Infinity,hi=-Infinity;ser.forEach(s=>s.p.forEach(p=>{lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])}));
+  if(hi-lo<.1){lo-=.05;hi+=.05}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const x=t=>pl+(t-t0)/Math.max(1,now-t0)*(W-pl-pr),y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g='';for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+='<line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text class="ax" x="'+(pl-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+n2(v)+'</text>'}
+  g+='<text class="ax" x="'+pl+'" y="'+(H-6)+'">'+esc(hm(t0))+'</text><text class="ax" x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">teraz</text>';
+  const ends=[];
+  ser.forEach(s=>{let d='';s.p.forEach((p,i)=>{d+=(i?'H'+x(p[0]).toFixed(1)+'V':'M'+x(p[0]).toFixed(1)+',')+y(p[1]).toFixed(1)});g+='<path class="ln" stroke="'+COL[s.b]+'" d="'+d+'"/>';ends.push({b:s.b,v:s.p[s.p.length-1][1],y:y(s.p[s.p.length-1][1])})});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<13)ends[i].y=ends[i-1].y+13;
+  ends.forEach(e=>g+='<text class="ax" x="'+(W-pr+6)+'" y="'+(e.y+4)+'" style="fill:var(--ink)">'+BK[e.b]+' '+n2(e.v)+'</text>');
+  g+='<line class="xh" id="xh" visibility="hidden" y1="'+pt+'" y2="'+(H-pb)+'" x1="0" x2="0"/><rect id="hit" x="'+pl+'" y="0" width="'+(W-pl-pr)+'" height="'+H+'" fill="transparent"/>';
+  const lst=ser.map(s=>{const a=s.p[0][1],b=s.p[s.p.length-1][1];let ch=0;for(let i=1;i<s.p.length;i++)if(Math.abs(s.p[i][1]-s.p[i-1][1])>.004)ch++;return '<li>'+bkt(s.b)+' '+(Math.abs(a-b)<.005?'bez zmian netto: '+n2(b):n2(a)+' → <b>'+n2(b)+'</b> <span class="'+(b>a?'up':'dn')+'">('+(b>a?'+':'')+n1((b/a-1)*100)+'%)</span>')+' <span class="mut">· zmian: '+ch+'</span></li>'}).join('');
+  $('rch').innerHTML='<div class="tabs" role="tablist">'+OS.map(o=>'<button type="button" role="tab" aria-selected="'+(o===OUT)+'" data-o="'+o+'">'+(o==='X'?'Remis':o==='1'?'1 · '+esc(M.h):'2 · '+esc(M.a))+'</button>').join('')+'</div><div class="ch"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Wykres zmian kursu">'+g+'</svg></div><div class="leg">'+ser.map(s=>'<span><i style="background:'+COL[s.b]+'"></i>'+BK[s.b]+'</span>').join('')+'</div><ul class="mvs">'+lst+'</ul>';
+  $('rch').querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{OUT=b.dataset.o;renderChart()});
+  const sv=$('rch').querySelector('svg'),hit=$('hit'),xh=$('xh'),box=$('rch').querySelector('.ch');let tip=null;
+  const mv=e=>{const r=sv.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*W;if(cx<pl||cx>W-pr)return out();const t=t0+(cx-pl)/(W-pl-pr)*(now-t0);
+    xh.setAttribute('x1',cx);xh.setAttribute('x2',cx);xh.setAttribute('visibility','visible');const rows=ser.map(s=>{let v=null;for(const p of s.p){if(p[0]<=t)v=p[1];else break}return v?'<div><i style="background:'+COL[s.b]+'"></i>'+BK[s.b]+' <b>'+n2(v)+'</b></div>':''}).join('');
+    if(!tip){tip=document.createElement('div');tip.className='tip';box.appendChild(tip)}tip.innerHTML='<div>'+esc(hm(t))+'</div>'+rows;const px=(cx/W)*r.width;tip.style.left=Math.min(Math.max(0,px+10),r.width-tip.offsetWidth)+'px';tip.style.top='4px'};
+  const out=()=>{xh.setAttribute('visibility','hidden');if(tip){tip.remove();tip=null}};
+  hit.addEventListener('pointermove',mv);hit.addEventListener('pointerdown',mv);hit.addEventListener('pointerleave',out);
+}
+/* 4. Tabela, forma, H2H */
+const res=(g,s)=>g>s?'W':g<s?'P':'R';
+function fstats(a){if(!a||!a.length)return null;const n=a.length;return{n,gz:a.reduce((s,x)=>s+x.g,0)/n,gs:a.reduce((s,x)=>s+x.s,0)/n,o25:a.filter(x=>x.g+x.s>2.5).length/n,btts:a.filter(x=>x.g>0&&x.s>0).length/n,w:a.filter(x=>x.g>x.s).length,r:a.filter(x=>x.g===x.s).length,p:a.filter(x=>x.g<x.s).length}}
+let FM={h:'all',a:'all'};
+function formCard(side){const nm=side==='h'?M.h:M.a,fo=X.forma||{},all=fo[side]||[],dom=side==='h'?(fo.hd||[]):(fo.aw||[]),mode=FM[side];
+  const arr=mode==='all'?all:dom,st=fstats(arr),last5=arr.slice(0,5);
+  const segL=side==='h'?'u siebie':'na wyjeździe';
+  return '<section class="card" aria-label="Forma '+esc(nm)+'"><h2>'+esc(nm)+'</h2><div class="seg" role="group"><button type="button" data-fs="'+side+'" data-m="all" aria-pressed="'+(mode==='all')+'">Wszystkie</button><button type="button" data-fs="'+side+'" data-m="dom" aria-pressed="'+(mode==='dom')+'">Tylko '+segL+'</button></div>'+
+   (st?'<div class="fr" aria-label="Ostatnie mecze, od najnowszego">'+last5.map(x=>{const r=res(x.g,x.s);return '<span class="fw f'+r+'" title="'+esc(x.rywal)+' '+x.g+':'+x.s+'">'+r+'</span>'}).join('')+'</div>'+
+   '<div class="sts"><div class="st"><b>'+n1(st.gz)+'</b><span>gole strzelone / mecz</span></div><div class="st"><b>'+n1(st.gs)+'</b><span>gole stracone / mecz</span></div><div class="st"><b>'+Math.round(st.o25*100)+'%</b><span>powyżej 2,5 gola</span></div><div class="st"><b>'+Math.round(st.btts*100)+'%</b><span>obie strzeliły</span></div></div>'+
+   '<p class="mut" style="margin:0 0 6px">Ostatnie '+st.n+' meczów ligowych: '+st.w+' W · '+st.r+' R · '+st.p+' P</p><ul class="ml">'+arr.map(x=>{const r=res(x.g,x.s);return '<li><span class="d">'+esc(dd(x.d))+'</span><span>'+(x.dom===undefined?(mode==='dom'&&side==='h'?'dom':'wyjazd'):(x.dom?'dom':'wyjazd'))+' · '+esc(x.rywal)+'</span><span class="s">'+x.g+':'+x.s+'</span><span class="fw f'+r+'">'+r+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak meczów w naszej bazie.</p>')+'</section>'}
+function renderRest(err){
+  renderChart();
+  const R=$('rest');if(!R)return;
+  if(err){R.innerHTML='<section class="card"><p class="warn">Nie udało się wczytać tabeli i formy. Odśwież stronę za chwilę.</p></section>';return}
+  if(X.brak_historii||X.brak_nazw||!X.druzyny){R.innerHTML='<section class="card"><h2>Tabela, forma i H2H</h2><p class="mut">Dla tej ligi ('+esc(M.l)+') nie mamy jeszcze historii wyników. Dokładamy ją w dziale statystyk.</p></section>';return}
+  const [wh,wa]=X.druzyny;let h='';
+  h+='<div class="g2">'+formCard('h')+formCard('a')+'</div>';
+  const hh=X.h2h||[];
+  if(hh.length){let w=0,r=0,p=0,go=0,o25=0,bt=0;hh.forEach(x=>{const hg=x.home===wh?x.hg:x.ag,ag=x.home===wh?x.ag:x.hg;hg>ag?w++:hg<ag?p++:r++;go+=x.hg+x.ag;if(x.hg+x.ag>2.5)o25++;if(x.hg>0&&x.ag>0)bt++});
+    h+='<section class="card" aria-labelledby="hh"><h2 id="hh">Bezpośrednie mecze (H2H)</h2><p class="sub">Ostatnie '+hh.length+' meczów ligowych tych drużyn w naszej bazie. Z perspektywy '+esc(M.h)+': '+w+' W · '+r+' R · '+p+' P · średnio '+n1(go/hh.length)+' gola · powyżej 2,5: '+o25+' z '+hh.length+' · obie strzeliły: '+bt+' z '+hh.length+'.</p><ul class="ml">'+hh.map(x=>'<li><span class="d">'+esc(dd(x.d))+'</span><span>'+esc(x.home)+' – '+esc(x.away)+'</span><span class="s">'+x.hg+':'+x.ag+'</span></li>').join('')+'</ul></section>'}
+  else h+='<section class="card"><h2>Bezpośrednie mecze (H2H)</h2><p class="mut">Te drużyny nie grały ze sobą w lidze w okresie, który obejmuje nasza baza.</p></section>';
+  const tb=X.tabela||[];
+  if(tb.length)h+='<section class="card" aria-labelledby="tbh"><h2 id="tbh">Tabela: '+esc(M.l)+'</h2><p class="sub">Liczona z wyników w naszej bazie, stan na '+esc(dd(X.stan_na))+'. Może się różnić od oficjalnej, np. przy walkowerach lub odjętych punktach.</p><div class="tw"><table class="tb"><thead><tr><th class="n">#</th><th>Drużyna</th><th class="n">M</th><th class="n">W</th><th class="n">R</th><th class="n">P</th><th class="n">Bramki</th><th class="n">Pkt</th></tr></thead><tbody>'+tb.map((r,i)=>'<tr'+(r.t===wh||r.t===wa?' class="me"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.t)+'</td><td class="n">'+r.m+'</td><td class="n">'+r.w+'</td><td class="n">'+r.r+'</td><td class="n">'+r.p+'</td><td class="n">'+r.gz+':'+r.gs+'</td><td class="n"><b>'+r.pkt+'</b></td></tr>').join('')+'</tbody></table></div></section>';
+  h+='<section class="card"><h2>Składy i widownia</h2><p class="mut">Sprawdzamy legalne, licencjonowane źródło składów. Nie pokazujemy danych, których nie możemy zweryfikować.</p></section>';
+  R.innerHTML=h;
+  R.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{FM[b.dataset.fs]=b.dataset.m;renderRest()});
+}
+})();
+</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205160705',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+</body>
+</html>
