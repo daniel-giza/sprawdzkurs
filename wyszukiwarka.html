@@ -74,6 +74,43 @@ table.m td b{color:var(--g)}
 .empty{padding:20px;color:var(--mut)}
 footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
 .note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.fut h2{margin:0 0 10px;font-size:20px;letter-spacing:-.3px}
+.fut .row{margin-bottom:10px}
+.lgs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.lgs button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 12px;font-weight:600;cursor:pointer}
+.lgs button[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}
+.lgs button[aria-pressed=true]::before{content:"✓ "}
+.fi{display:flex;flex-direction:column;gap:4px}.fi span{font-size:13px;font-weight:600;color:var(--mut)}
+.fi input,.fi select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:#fff;width:100%}
+.ft2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+table.fm{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px;min-width:760px}
+table.fm th,table.fm td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:left;white-space:nowrap;vertical-align:top}
+table.fm th{font-size:12px;color:var(--mut)}
+table.fm td.o{text-align:right}
+table.fm td.o b{display:block;font-size:15px}
+table.fm td.o small{display:block;color:var(--mut);font-size:11.5px}
+.bkt{display:inline-block;border-radius:5px;padding:0 5px;font-size:11px;font-weight:800;margin-top:2px}
+.bk-sts{background:linear-gradient(90deg,#f7941d 0 50%,#1d4ed8 50% 100%);color:#fff}.bk-efortuna{background:#ffd400;color:#000}.bk-superbet{background:#e2001a;color:#fff}.bk-betclic{background:#e30613;color:#fff}.bk-betfan{background:#0b2545;color:#ffd23f}
+.sb{min-height:36px;border-radius:10px;padding:0 10px;font-weight:700;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
+.sb.on{background:var(--g);border-color:var(--g);color:#fff}
+tr.det td{background:var(--soft);white-space:normal}
+.det table{border-collapse:collapse;font-size:13px}.det th,.det td{padding:3px 10px 3px 0;text-align:left}
+details.hist{margin-top:18px}
+details.hist>summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;list-style:none}
+details.hist>summary::-webkit-details-marker{display:none}
+details.hist>summary::after{content:" ▾"}details.hist[open]>summary::after{content:" ▴"}
+details.hist>summary small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+details.hist[open]>summary{margin-bottom:14px}
+.fcnt{color:var(--mut);font-size:13px;margin:6px 0}
+@media(max-width:700px){table.fm{min-width:0}table.fm thead{display:none}
+table.fm>tbody>tr:not(.det){display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+table.fm>tbody>tr>td{border:0;padding:2px 4px;white-space:normal}
+table.fm>tbody>tr>td:nth-child(-n+3),table.fm>tbody>tr>td:nth-child(n+7){grid-column:1/-1}
+table.fm>tbody>tr>td:nth-child(1),table.fm>tbody>tr>td:nth-child(2){display:inline;font-size:12.5px;color:var(--mut)}
+table.fm td.o{text-align:center}table.fm td.o::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700}
+table.fm td.mr::before{content:"Marża rynku: ";color:var(--mut)}
+tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
+
 </style>
 </head>
 <body>
@@ -81,10 +118,26 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  <div class="in bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Kursy po podatku</a><span class="age">18+</span></div>
  <div class="in hd">
   <h1>Wyszukiwarka zaawansowana <span class="flag">wersja testowa</span></h1>
-  <p>Sprawdź swój pomysł na historii: ustaw filtr i zobacz, jak takie mecze się kończyły i co dałaby gra na nie w przeszłości, po 12% podatku. To nie są typy i nie ma tu nic o przyszłości.</p>
+  <p>Nadchodzące mecze z kursami 5 legalnych bukmacherów, po 12% podatku: filtruj po dacie, lidze, drużynie i kursie. Niżej, dla zainteresowanych, historia: jak kończyły się mecze z podobnymi kursami. To nie są typy.</p>
  </div>
 </header>
 <main class="in">
+ <section class="card fut" id="fut" aria-labelledby="futh">
+  <h2 id="futh">Nadchodzące mecze</h2>
+  <div class="lgs" id="flg" role="group" aria-label="Ligi"></div>
+  <div class="row">
+   <label class="fi"><span>Od dnia</span><input type="date" id="fod"></label>
+   <label class="fi"><span>Do dnia</span><input type="date" id="fdo"></label>
+   <label class="fi"><span>Drużyna</span><input id="fq" placeholder="np. Legia, Arsenal" autocomplete="off"></label>
+   <label class="fi"><span>Typ do filtra kursu</span><select id="fo"><option value="">dowolny (1, X lub 2)</option><option value="1">1 – gospodarze</option><option value="X">X – remis</option><option value="2">2 – goście</option></select></label>
+   <div class="fi"><span>Najlepszy kurs: od → do</span><div class="ft2"><input id="fk0" inputmode="decimal" placeholder="od 1,01"><input id="fk1" inputmode="decimal" placeholder="do 50"></div></div>
+   <label class="fi"><span>Sortuj</span><select id="fs"><option value="t">najbliższe najpierw</option><option value="r">największa różnica między bukmacherami</option><option value="m">najniższa marża rynku</option></select></label>
+  </div>
+  <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p>
+  <div class="tw"><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża</th><th></th></tr></thead><tbody id="ftb"></tbody></table></div>
+  <p class="mut" style="font-size:13px;margin:8px 0 0">Pod kursem: ile wypłaci 100 zł po 12% podatku u najlepszego bukmachera i różnica do najsłabszego. „Wszyscy” pokazuje kursy każdego bukmachera. „Historia” wypełnia wyszukiwarkę historyczną kursami tego meczu. Kursy zmieniają się: przed postawieniem sprawdź kurs u bukmachera.</p>
+ </section>
+ <details class="hist" id="hist"><summary>Historia: jak kończyły się podobne mecze<small>Dla zainteresowanych. Mecze z przeszłości z wynikami i kursami średnimi rynku (football-data.co.uk).</small></summary>
  <div class="grid">
   <form class="card" id="form" autocomplete="off">
    <div class="tabs" role="tablist">
@@ -176,6 +229,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  <div class="tw"><table class="m"><thead><tr id="thr"></tr></thead><tbody id="tb"><tr><td class="empty" colspan="12">Ustaw filtr i kliknij „Pokaż wyniki”.</td></tr></tbody></table>
   <div class="pg"><span class="mut" id="pinfo"></span><button type="button" class="btn" id="prev" disabled>Poprzednia strona</button><button type="button" class="btn" id="next" disabled>Następna strona</button></div>
  </div>
+ </details>
 </main>
 <footer>
  <div class="in">
@@ -294,6 +348,65 @@ const had=fromURL();
 if(!F.od.value){const d=new Date();d.setFullYear(d.getFullYear()-3);F.od.value=d.toISOString().slice(0,10)}
 chips('gosp','gch');chips('gosc','ach');renderWF();counts();head(state.wazone.length);
 rpc('wz_slowniki').then(s=>{SL=s;renderLigi();$('dl').innerHTML=s.druzyny.map(d=>'<option value="'+esc(d.t)+'">').join('');if(had)run()}).catch(()=>{$('ligi').innerHTML='<p class="warn">Nie udało się wczytać listy lig.</p>'});
+})();
+</script>
+<script>
+(()=>{
+const BASE='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
+const $=id=>document.getElementById(id);
+const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'},BKS=Object.keys(BK);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n2=v=>Number(v).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const gr=v=>Math.floor(v*100+1e-6)/100;
+const bkt=b=>'<span class="bkt bk-'+b.split('.')[0]+'">'+BK[b]+'</span>';
+const ymd=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const dfmt=t=>new Date(t).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const nrm=x=>String(x).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const num=v=>{v=String(v).trim().replace(',','.');return v===''||isNaN(+v)?null:+v};
+const OS=['1','X','2'];
+let M=[],TX=.12,LG=new Set(),OPEN=new Set();
+let slip=[];try{slip=JSON.parse(localStorage.getItem('cm-slip')||'[]')||[]}catch(e){}
+const mid=m=>m.t+'|'+m.h+'|'+m.a;
+function odds(m,o){const r=BKS.filter(b=>m.k[o+'|'+b]>1).map(b=>({b,k:+m.k[o+'|'+b]})).sort((x,y)=>y.k-x.k);return r}
+function prep(m){m.o={};for(const o of OS)m.o[o]=odds(m,o);
+  const ok=OS.every(o=>m.o[o].length);m.mar=ok?(1/m.o['1'][0].k+1/m.o.X[0].k+1/m.o['2'][0].k-1):null;
+  m.rd=Math.max(0,...OS.filter(o=>m.o[o].length>1).map(o=>m.o[o][0].k/m.o[o][m.o[o].length-1].k-1));return m}
+function render(){
+  const d0=$('fod').value,d1=$('fdo').value,q=nrm($('fq').value.trim()),fo=$('fo').value,k0=num($('fk0').value),k1=num($('fk1').value),now=Date.now();
+  let r=M.filter(m=>new Date(m.t)>now-105*6e4&&(!LG.size||LG.has(m.l))&&(!d0||ymd(new Date(m.t))>=d0)&&(!d1||ymd(new Date(m.t))<=d1)&&(!q||nrm(m.h+' '+m.a).includes(q)));
+  if(k0!=null||k1!=null)r=r.filter(m=>(fo?[fo]:OS).some(o=>{const b=m.o[o][0];return b&&(k0==null||b.k>=k0)&&(k1==null||b.k<=k1)}));
+  const s=$('fs').value;r.sort(s==='r'?(a,b)=>b.rd-a.rd:s==='m'?(a,b)=>(a.mar??9)-(b.mar??9):(a,b)=>new Date(a.t)-new Date(b.t));
+  $('fcnt').textContent=r.length?('Meczów: '+r.length+(r.length>150?' (pokazuję 150 pierwszych, zawęź filtr)':'')):'Brak nadchodzących meczów dla tego filtra.';
+  const inS=(m,o)=>slip.some(x=>x.id===mid(m)&&x.o===o);
+  $('ftb').innerHTML=r.slice(0,150).map((m,i)=>{const id=esc(mid(m));
+    const cell=o=>{const a=m.o[o];if(!a.length)return '<td class="o" data-l="'+o+'">–</td>';const b=a[0],lo=a[a.length-1];
+      return '<td class="o" data-l="'+o+'"><b>'+n2(b.k)+'</b>'+bkt(b.b)+'<small>'+n2(gr(100*(1-TX)*b.k))+' zł</small>'+(a.length>1&&lo.k<b.k?'<small>+'+n2(gr(100*(1-TX)*b.k)-gr(100*(1-TX)*lo.k))+' zł vs '+BK[lo.b]+'</small>':'')+
+      '<button type="button" class="sb'+(inS(m,o)?' on':'')+'" data-add="'+i+'" data-o="'+o+'" aria-pressed="'+inS(m,o)+'">'+(inS(m,o)?'✓ dodano':'+ kupon')+'</button></td>'};
+    const det=OPEN.has(mid(m))?'<tr class="det"><td colspan="8"><table><tr><th>Bukmacher</th><th>1</th><th>X</th><th>2</th></tr>'+BKS.filter(b=>OS.some(o=>m.k[o+'|'+b])).map(b=>'<tr><td>'+bkt(b)+'</td>'+OS.map(o=>'<td>'+(m.k[o+'|'+b]?n2(m.k[o+'|'+b])+' <span class="mut">('+n2((1-TX)*m.k[o+'|'+b])+' po podatku)</span>':'–')+'</td>').join('')+'</tr>').join('')+'</table></td></tr>':'';
+    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'</td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td><td><button type="button" class="sb" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">Wszyscy</button> <button type="button" class="sb" data-h="'+i+'">Historia</button></td></tr>'+det}).join('');
+  const R=r.slice(0,150);
+  $('ftb').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const m=R[+b.dataset.add],o=b.dataset.o,id=mid(m),j=slip.findIndex(x=>x.id===id);
+    if(j>=0&&slip[j].o===o)slip.splice(j,1);else if(j>=0)slip[j].o=o;else slip.push({id,o});localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup()});
+  $('ftb').querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const id=mid(R[+b.dataset.all]);OPEN.has(id)?OPEN.delete(id):OPEN.add(id);render()});
+  $('ftb').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>hist(R[+b.dataset.h]));
+}
+function kup(){let e=$('kupl');if(!e){e=document.createElement('p');e.id='kupl';e.className='fcnt';$('fcnt').after(e)}
+  e.innerHTML=slip.length?'W kuponie: '+slip.length+' '+(slip.length===1?'zdarzenie':slip.length<5?'zdarzenia':'zdarzeń')+'. <a href="/">Porównaj wypłatę u bukmacherów →</a>':''}
+/* Historia podobnych: średni kurs rynku ±8% dla 1, X, 2 */
+function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];return a.length?a.reduce((s,x)=>s+x.k,0)/a.length:null};
+  const set=(n,v)=>{if(F[n])F[n].value=v==null?'':String(Math.round(v*100)/100).replace('.',',')};
+  for(const[o,p]of[['1','k1'],['X','kx'],['2','k2']]){const v=avg(o);set(p+'od',v&&v*.92);set(p+'do',v&&v*1.08)}
+  if(F.od){const d=new Date();d.setFullYear(d.getFullYear()-10);F.od.value=ymd(d)}if(F.do)F.do.value='';
+  F.dispatchEvent(new Event('input'));$('hist').open=true;F.requestSubmit();$('hist').scrollIntoView({behavior:'smooth',block:'start'})}
+['fod','fdo','fq','fo','fk0','fk1','fs'].forEach(id=>$(id).addEventListener('input',render));
+const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
+fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
+  TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;
+  M=(d.mecze||[]).map(prep);const ls=[...new Set(M.map(m=>m.l))].sort();
+  $('flg').innerHTML='<button type="button" data-l="" aria-pressed="true">Wszystkie ligi</button>'+ls.map(l=>'<button type="button" data-l="'+esc(l)+'" aria-pressed="false">'+esc(l)+'</button>').join('');
+  $('flg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(!l)LG.clear();else LG.has(l)?LG.delete(l):LG.add(l);$('flg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l?LG.has(x.dataset.l):!LG.size)));render()});
+  render();kup()}).catch(()=>{$('fcnt').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
+if(location.search)$('hist').open=true;
 })();
 </script>
 </body>
