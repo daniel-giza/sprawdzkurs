@@ -183,7 +183,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .xb{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1 1 90px;min-height:52px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:6px;cursor:pointer;font-weight:800;font-size:14px;color:var(--ink)}
 .xb[aria-pressed=true]{border-color:var(--nav);box-shadow:0 0 0 2px var(--nav) inset}
 .xb .bkb{font-size:11px;line-height:16px;padding:0 6px}
-.xp{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--g)}
+.xr{border:0;background:none;color:#1d4ed8;font-weight:700;font-size:13px;margin-left:8px;cursor:pointer;text-decoration:underline}.xp{margin:10px 0 6px;font-size:13px;font-weight:700;color:var(--g)}
 .xl{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:8px}
 .xfer{scroll-margin-top:64px}.xl{list-style:none;padding:0}.xl li{display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;text-align:left;font-size:14px;line-height:1.35;padding:0 0 6px;border-bottom:1px solid var(--line)}.xl li:last-child{border-bottom:0}.xl li.nx .xm{color:var(--ink)}.xl li>span{flex:1;min-width:0}.xl .xc{flex:none;padding-top:2px}
 .xgo{display:block;margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:var(--y);color:var(--nav);text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.08)}.xgo>b{display:block;font-size:17px}.xgo>span{display:block;font-size:14px;margin-top:3px}.xl li.ok .xm{text-decoration:line-through;color:#64748b}
@@ -423,6 +423,7 @@ let prevOrder='',flashT=0;
 function renderSlip(){
   const box=$('slip'),bar=$('bar'),ul=$('slipl'),adv=$('adv');
   $('add').classList.toggle('mini',slip.length>0&&!addOpen);
+  {const live=new Set(slip.map(x=>x.id+'|'+x.o));let ch=false;for(const k of Object.keys(dod)){const r=k.slice(k.indexOf('|')+1);if(!live.has(r)){delete dod[k];ch=true}}if(ch)save('cm-dod',dod)}
   const ms=DATA?new Map(DATA.mecze.map(m=>[mid(m),m])):new Map();
   if(DATA)slip=slip.filter(x=>ms.has(x.id));
   const sx=$('slipx');sx.hidden=!extra.length;
@@ -462,14 +463,15 @@ function renderSlip(){
       const go=nxi<0?'':(()=>{const x=slip[nxi],m=ms.get(x.id),k=m.k[x.o+'|'+xb],u=m.u&&m.u[xb];
         return '<a class="xgo" '+(u?'href="'+esc(u)+'" target="_blank" rel="nofollow noopener"':'href="#" role="button"')+' data-go="'+esc(keyOf(x))+'"><b>Otwórz mecz '+(nxi+1)+' z '+slip.length+' '+BKW[xb]+' ›</b><span>'+esc(m.h)+' – '+esc(m.a)+': kliknij tam <b>'+x.o+'</b> (kurs '+(k?n2(k):'–')+')'+(u?'':'. Brak linku, znajdź ten mecz u bukmachera')+'</span></a>'})();
       return '<div class="xfer" id="xfer"><p class="xh">Przenieś kupon do bukmachera</p><div class="xbs">'+ok.map(r=>'<button type="button" class="xb'+(xb===r.b?' on':'')+'" data-xb="'+r.b+'" aria-pressed="'+(xb===r.b)+'">'+bkb(r.b)+'<span>'+zl(payout(s,r.k))+'</span></button>').join('')+'</div>'+
-        (xb?go+(nd===slip.length?'<div class="xsv"><p><b>Wszystkie mecze są w kuponie '+BKW[xb]+'.</b> Wpisz tam stawkę i sprawdź kurs łączny. Postawiłeś? Zapisz kupon, a po meczach pokażemy wynik i wypłatę po podatku.</p><button type="button" class="bp" id="savetyp">Zapisz w Twoich typach</button></div>':'')+'<p class="xp">W kuponie '+BKW[xb]+': '+nd+' z '+slip.length+'</p><ol class="xl">'+rows.join('')+'</ol><p class="kinfo" style="margin:6px 0 0">Jeden klik na mecz: otwierasz mecz u bukmachera, klikasz tam typ i wracasz tutaj. Następny mecz czeka już w żółtym przycisku. Przed postawieniem sprawdź, czy kurs się nie zmienił. Tylko 18+.</p>':'<p class="kinfo" style="margin:6px 0 0">Wybierz bukmachera. Poprowadzimy Cię po kolei przez mecze z kuponu.</p>')+'</div>'})():'')+
+        (xb?go+(nd===slip.length?'<div class="xsv"><p><b>Wszystkie mecze są w kuponie '+BKW[xb]+'.</b> Wpisz tam stawkę i sprawdź kurs łączny. Postawiłeś? Zapisz kupon, a po meczach pokażemy wynik i wypłatę po podatku.</p><button type="button" class="bp" id="savetyp">Zapisz w Twoich typach</button></div>':'')+'<p class="xp">W kuponie '+BKW[xb]+': '+nd+' z '+slip.length+(nd?' <button type="button" class="xr" id="xreset">Zacznij od nowa</button>':'')+'</p><ol class="xl">'+rows.join('')+'</ol><p class="kinfo" style="margin:6px 0 0">Jeden klik na mecz: otwierasz mecz u bukmachera, klikasz tam typ i wracasz tutaj. Następny mecz czeka już w żółtym przycisku. Przed postawieniem sprawdź, czy kurs się nie zmienił. Tylko 18+.</p>':'<p class="kinfo" style="margin:6px 0 0">Wybierz bukmachera. Poprowadzimy Cię po kolei przez mecze z kuponu.</p>')+'</div>'})():'')+
     '<div class="pacts"><button type="button" class="bp" id="gocalc">Sprawdź swój kupon</button><button type="button" class="howk" id="howk" aria-expanded="false">Jak liczymy? ▾</button></div>'+
     '<p class="howp" id="howp" hidden>Wypłata = stawka × '+MN+' × kurs łączny u danego bukmachera (kurs łączny to iloczyn kursów wszystkich typów). Podatek '+pc(PODATEK.stawka)+' od stawki płacisz raz za cały kupon. Od wygranej powyżej '+PR+' zł dochodzi podatek '+pc(PODATEK.wygrana)+' od całej kwoty. Więcej: <a href="/metoda.html">O metodzie</a>.</p>';
   ul.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{slip.splice(+b.dataset.rm,1);save('cm-slip',slip);render()});
   $('gocalc').onclick=()=>{adv.open=true;adv.scrollIntoView({behavior:'smooth',block:'start'})};
-  box.querySelectorAll('[data-xb]').forEach(e=>e.onclick=()=>{xb=xb===e.dataset.xb?null:e.dataset.xb;calc();if(xb)$('xfer').scrollIntoView({block:'start',behavior:'smooth'})});
+  box.querySelectorAll('[data-xb]').forEach(e=>e.onclick=()=>{xb=xb===e.dataset.xb?null:e.dataset.xb;if(xb&&slip.every(x=>dod[xb+'|'+x.id+'|'+x.o])){slip.forEach(x=>delete dod[xb+'|'+x.id+'|'+x.o]);save('cm-dod',dod)}calc();if(xb)$('xfer').scrollIntoView({block:'start',behavior:'smooth'})});
   if($('savetyp'))$('savetyp').onclick=()=>{const typ={id:Date.now(),b:xb,s,z:slip.map(x=>{const m=ms.get(x.id);return {f:m.f||'',h:m.h,a:m.a,t:m.t,o:x.o,k:m.k[x.o+'|'+xb]||null}}),ko:Object.fromEntries(ok.map(r=>[r.b,r.k]))};
     typy.unshift(typ);typy=typy.slice(0,30);save('cm-typy',typy);slip.forEach(x=>delete dod[xb+'|'+x.id+'|'+x.o]);save('cm-dod',dod);xb=null;slip=[];extra=[];save('cm-slip',slip);save('cm-extra',extra);renderTypy(true);render();const sd=$('side');if(innerWidth<=980)sd.scrollTop=0;else $('typy').scrollIntoView({block:'nearest'})};
+  if($('xreset'))$('xreset').onclick=()=>{slip.forEach(x=>delete dod[xb+'|'+x.id+'|'+x.o]);save('cm-dod',dod);calc()};
   box.querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{if(e.getAttribute('href')==='#')ev.preventDefault();dod[e.dataset.go]=1;save('cm-dod',dod);setTimeout(calc,400)});
   box.querySelectorAll('[data-dod]').forEach(e=>e.onchange=()=>{if(e.checked)dod[e.dataset.dod]=1;else delete dod[e.dataset.dod];save('cm-dod',dod);calc()});
   $('howk').onclick=()=>{const p=$('howp');p.hidden=!p.hidden;$('howk').setAttribute('aria-expanded',String(!p.hidden))};
@@ -533,7 +535,7 @@ $('reset').addEventListener('click',()=>{st.sort='t';st.mingap='0';st.kmin='';st
 document.querySelectorAll('.seg [data-l]').forEach(c=>c.addEventListener('click',()=>{
   league=c.dataset.l;document.querySelectorAll('.seg [data-l]').forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));if(DATA)render();
 }));
-$('clrslip').onclick=()=>{slip=[];extra=[];save('cm-slip',slip);save('cm-extra',extra);render()};
+$('clrslip').onclick=()=>{slip=[];extra=[];dod={};save('cm-dod',dod);xb=null;save('cm-slip',slip);save('cm-extra',extra);render()};
 /* Własny kupon: wyszukiwarka meczu i wklejanie tekstu kuponu */
 const nrm=x=>String(x).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'');
 const toks=x=>nrm(x).split(/[^a-z0-9]+/).filter(Boolean);
