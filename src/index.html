@@ -759,7 +759,7 @@ calc();
 const API='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/sk_dane',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
 function get(){return fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('data.json').then(r=>r.json()))}
 function refresh(){get().then(d=>{
-  if(window.SER&&!DATA)window.SER.ready.then(()=>{if(DATA)render()});DATA=d;fixIds();
+  DATA=d;fixIds();
   $('stamp').textContent='Kursy z '+new Date(d.pobrano).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:TZ})+' · '+d.mecze.length+' meczów · STS, Fortuna, Superbet, Betclic, Betfan';
   upd();promo();
   render();
@@ -773,10 +773,11 @@ function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Mat
   const e=$('upd');e.classList.toggle('old',min>60);const lv=min>60?' l-old':min>10?' l-mid':'';
   e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · 45 min przed meczem co 3 min, 2 godz. przed co 5 min, w dniu meczu co 30 min, poza tym co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>';
   document.querySelectorAll('.live').forEach(x=>x.className='live'+lv);e.title=min>10?'Kursy sprzed '+min+' min. Zielona kropka = kursy sprzed najwyżej 10 min.':'Kursy sprzed najwyżej 10 min.'}
+if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 {const sn=document.getElementById('snap');if(sn){try{DATA=JSON.parse(sn.textContent);$('stamp').textContent='Kursy z '+new Date(DATA.pobrano).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:TZ})+' · '+DATA.mecze.length+' meczów · STS, Fortuna, Superbet, Betclic, Betfan';upd();promo();render()}catch(e){}}}
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205163926',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205164544',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
