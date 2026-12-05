@@ -270,6 +270,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  .seg button{padding:4px 11px}
 }
 @media(min-width:981px){body{padding-bottom:0}.sbar,.bd{display:none!important}}
+.cta a.b2{background:#16a34a!important;color:#fff!important;border:0!important;font-size:17px!important;font-weight:800!important;min-height:56px!important;box-shadow:0 4px 14px rgba(22,163,74,.45)}.cta a.b2:hover{background:#15803d!important}
+@media(max-width:700px){.cta a{flex:1 1 100%!important;font-size:17px!important;min-height:56px!important}}
 </style>
 </head>
 <body>
@@ -283,8 +285,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
     <div id="hero1" style="transition:opacity .25s"><p class="num" id="hnum">…</p>
     <p class="sub" id="hsub">Ładuję kursy bukmacherów.</p>
     <div class="hex" id="hex" hidden></div></div>
-    <p class="note2">różnica po <span data-tx>12%</span> podatku · kursy przed meczem co 5 min, w dniu meczu co 30 min, w innym czasie co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
-    <div class="cta"><a class="b1" href="#calc" data-open>Sprawdź swój kupon</a><a class="b2" href="#mecze">Zobacz mecze</a></div>
+    <p class="note2">różnica po <span data-tx>12%</span> podatku · kursy 45 min przed meczem co 3 min, 2 godz. przed co 5 min, w dniu meczu co 30 min, poza tym co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
+    <div class="cta"><a class="b1" href="#calc" data-open>Sprawdź swój kupon</a><a class="b2" href="#mecze">Porównaj kursy na mecze ↓</a></div>
     <p class="h18"><b>18+</b> Tylko legalni bukmacherzy. Hazard może uzależniać: <a href="https://www.kcpu.gov.pl" rel="noopener">kcpu.gov.pl</a></p>
     <details class="how" id="jak"><summary>Jak liczymy?</summary><p id="hmeth"></p></details>
   </section>
@@ -767,12 +769,12 @@ function fixIds(){if(!DATA)return;const ids=new Set(DATA.mecze.map(mid));let ch=
 function promo(){const p=(DATA&&DATA.promo)||[];for(const k in BTX)delete BTX[k];PRB.clear();p.forEach(x=>{if(x.typ==='stala'&&/bez podatku/i.test(x.n)){PRB.add(x.b);if(load('cm-btx',false))BTX[x.b]=0}});$('promo').innerHTML=p.map(x=>'<details class="pr0"><summary><span class="t">Bez podatku</span><span><b class="bkb '+bkc(x.b)+'" style="font-size:13px;line-height:20px;padding:0 7px">'+esc(BK[x.b]||({'betclic.pl':'Betclic'})[x.b]||x.b.replace(/\.pl$/,''))+'</b>: '+esc(x.k)+'</span><span class="w">Jaki haczyk? ›</span></summary><p>'+esc(x.h)+'</p><p>Informacja, nie zachęta do gry. Warunki sprawdzone '+esc(new Date(x.s).toLocaleDateString('pl-PL',{timeZone:TZ}))+' w źródłach: '+x.z.map((u,i)=>'<a href="'+esc(u)+'" rel="nofollow noopener" target="_blank">'+(i+1)+'</a>').join(', ')+'. Zawsze czytaj aktualny regulamin bukmachera. Promocji nie wliczamy do porównania kursów.</p></details>').join('')}
 function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Math.round((Date.now()-t)/60000));
   const e=$('upd');e.classList.toggle('old',min>60);const lv=min>60?' l-old':min>10?' l-mid':'';
-  e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · przed meczem co 5 min, w dniu meczu co 30 min, w innym czasie co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>';
+  e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · 45 min przed meczem co 3 min, 2 godz. przed co 5 min, w dniu meczu co 30 min, poza tym co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>';
   document.querySelectorAll('.live').forEach(x=>x.className='live'+lv);e.title=min>10?'Kursy sprzed '+min+' min. Zielona kropka = kursy sprzed najwyżej 10 min.':'Kursy sprzed najwyżej 10 min.'}
 {const sn=document.getElementById('snap');if(sn){try{DATA=JSON.parse(sn.textContent);$('stamp').textContent='Kursy z '+new Date(DATA.pobrano).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:TZ})+' · '+DATA.mecze.length+' meczów · STS, Fortuna, Superbet, Betclic, Betfan';upd();promo();render()}catch(e){}}}
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205153357',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205153543',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
