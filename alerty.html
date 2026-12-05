@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obserwowane kursy – SprawdźKurs</title>
+<meta name="description" content="Powiadomienia o zmianie kursu na obserwowanych meczach u STS, Fortuny, Superbetu, Betclic i Betfanu, z porównaniem wypłaty po podatku 12%. Bez konta i e-maila. 18+.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikona-192.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f2f3f5;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--soft:#f1f5f9;--g:#15803d;--b:#1d4ed8;--nav:#0b1220;--y:#facc15}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.in{max-width:820px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#f8fafc}
+.bar1{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.4px;color:#fff;text-decoration:none;display:flex;gap:3px}
+.logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
+.back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
+.age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
+.hd{padding:26px 0 30px}
+.hd h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.8px}
+.hd p{margin:10px 0 0;color:#cbd5e1;max-width:60ch}
+main{padding:22px 0 10px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px}
+h2{margin:0 0 8px;font-size:20px;letter-spacing:-.3px}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.f{background:var(--soft);border-left:4px solid var(--y);border-radius:0 10px 10px 0;padding:10px 14px;font-weight:700;font-variant-numeric:tabular-nums;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px}
+.mut{color:var(--mut);font-size:14px}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.it .tx{flex:1;min-width:200px}.it h3{margin:0;font-size:15px}.it .t{font-size:13px;color:var(--mut)}
+.it .k{font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
+.bt{font:600 14px/1 inherit;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);cursor:pointer}
+.bt:hover{border-color:var(--b)}.bt.dk{background:var(--nav);color:#fff;border-color:var(--nav)}
+.st{padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Mecze i kupon</a><span class="age">18+</span></div>
+  <div class="hd">
+   <h1>Obserwowane kursy</h1>
+   <p>Dostajesz powiadomienie, gdy kurs na obserwowanym meczu zmieni się u któregoś z 5 bukmacherów. Zawsze z porównaniem wszystkich po podatku 12%.</p>
+  </div>
+ </div>
+</header>
+<main class="in">
+<section>
+ <h2>Twoja lista</h2>
+ <div id="lst"><p class="st">Wczytuję…</p></div>
+ <p id="wsz" hidden><button class="bt" id="off">Wyłącz wszystkie powiadomienia</button></p>
+</section>
+<section>
+ <h2>Jak to działa</h2>
+ <ul>
+  <li>Na stronie głównej przy meczu kliknij <b>Obserwuj kurs</b> i zgódź się na powiadomienia.</li>
+  <li>Co 5 minut porównujemy kursy STS, Fortuny, Superbetu, Betclic i Betfanu z kursem z chwili ostatniego powiadomienia. Gdy któryś zmieni się o wybrany próg (2, 3, 5 lub 10%), wysyłamy powiadomienie.</li>
+  <li>W powiadomieniu widzisz, co się zmieniło, i gdzie wypłata po podatku jest teraz najwyższa. Najwyżej jedno powiadomienie na mecz co 20 minut. Obserwowanie kończy się samo, gdy mecz się zaczyna.</li>
+  <li>Zmiana kursu nie mówi, jak skończy się mecz. Nasz pomiar na tysiącach meczów pokazał, że ruch kursu przed meczem nie daje przewagi. Powiadomienie to informacja o cenie, nie typ.</li>
+ </ul>
+ <p class="note">iPhone: powiadomienia działają tylko, gdy dodasz SprawdźKurs do ekranu początkowego (Udostępnij → Do ekranu początkowego, iOS 16.4 lub nowszy) i otworzysz go z ikony.</p>
+ <p class="note">Nie potrzebujesz konta ani e-maila. Zapisujemy tylko adres powiadomień Twojej przeglądarki i listę obserwowanych meczów. <a href="/prywatnosc.html#powiadomienia">Szczegóły w polityce prywatności</a>.</p>
+</section>
+</main>
+<footer>
+ <div class="in">
+  <p class="note"><b>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b></p>
+  <p class="note"><b>18+. Hazard może uzależniać.</b> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
+  <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
+ </div>
+</footer>
+<script src="/alerty.js"></script>
+<script>
+(function(){
+ 'use strict';
+ var $=function(i){return document.getElementById(i)};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
+ var n2=function(x){return Number(x).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})};
+ var TZ='Europe/Warsaw',ep=null;
+ function kursy(k,typ,h,a){
+  var w={};Object.keys(k||{}).forEach(function(key){var p=key.split('|');(w[p[0]]=w[p[0]]||[]).push([p[1],+k[key]])});
+  var nz={'1':h,'X':'remis','2':a};
+  return Object.keys(w).sort(function(x,y){return '1X2'.indexOf(x)-'1X2'.indexOf(y)}).map(function(r){
+   var b=w[r].sort(function(x,y){return y[1]-x[1]})[0];
+   return (typ==='1X2'?esc(nz[r]||r)+': ':'')+'najwyższy kurs '+n2(b[1])+' ('+esc(BK[b[0]]||b[0])+'), ze 100 zł po podatku '+Math.round(100*0.88*b[1])+' zł';
+  }).join('<br>');
+ }
+ function pusto(t){$('lst').innerHTML='<p class="st">'+t+'</p>';$('wsz').hidden=true}
+ function wczytaj(){
+  if(!ALR.wspiera()){pusto('Ta przeglądarka nie obsługuje powiadomień. Na iPhonie dodaj SprawdźKurs do ekranu początkowego i otwórz go z ikony.');return}
+  ALR._subskrypcja(false).then(function(s){
+   if(!s){ALR._lista().forEach(function(x){var p=x.split('|');ALR._ustaw(p[0],p[1],false)});pusto('Nie obserwujesz żadnego meczu. Na <a href="/">stronie głównej</a> kliknij <b>Obserwuj kurs</b> przy meczu.');return}
+   ep=s.endpoint;
+   return ALR._rpc('alr_lista',{p_endpoint:ep}).then(function(l){
+    var keep={};(l||[]).forEach(function(o){keep[o.f+'|'+o.typ]=1});
+    ALR._lista().forEach(function(x){if(!keep[x]){var p=x.split('|');ALR._ustaw(p[0],p[1],false)}});
+    (l||[]).forEach(function(o){ALR._ustaw(o.f,o.typ,true)});
+    if(!l||!l.length){pusto('Nie obserwujesz żadnego meczu. Na <a href="/">stronie głównej</a> kliknij <b>Obserwuj kurs</b> przy meczu.');$('wsz').hidden=false;return}
+    $('lst').innerHTML=l.map(function(o){
+     var d=new Date(o.t).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ});
+     return '<div class="it"><div class="tx"><h3><a href="/mecz.html?f='+encodeURIComponent(o.f)+'">'+esc(o.h)+' – '+esc(o.a)+'</a></h3>'+
+      '<div class="t">'+esc(o.l)+' · '+esc(d)+' · '+(o.typ==='1X2'?'cały mecz (1X2)':esc(o.etyk))+' · próg '+Math.round(o.prog*100)+'% · wysłanych powiadomień: '+(o.ile||0)+'</div>'+
+      '<div class="k">'+kursy(o.kursy,o.typ,o.h,o.a)+'</div></div>'+
+      '<button class="bt" data-f="'+esc(o.f)+'" data-typ="'+esc(o.typ)+'">Przestań obserwować</button></div>';
+    }).join('');
+    $('wsz').hidden=false;
+   });
+  }).catch(function(){pusto('Nie udało się wczytać listy. Spróbuj za chwilę.')});
+ }
+ $('lst').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-f]');if(!b||!ep)return;b.disabled=true;
+  ALR._rpc('alr_usun',{p_endpoint:ep,p_f:b.getAttribute('data-f'),p_typ:b.getAttribute('data-typ')}).then(function(){ALR._ustaw(b.getAttribute('data-f'),b.getAttribute('data-typ'),false);wczytaj()},function(){b.disabled=false});
+ });
+ $('off').addEventListener('click',function(){
+  var b=this;b.disabled=true;
+  ALR._subskrypcja(false).then(function(s){if(!s)return;return ALR._rpc('alr_usun',{p_endpoint:s.endpoint}).then(function(){return s.unsubscribe()})})
+   .then(function(){try{localStorage.removeItem('cm-alr')}catch(e){};ALR._toast('Powiadomienia wyłączone, dane powiadomień usunięte.',5000);pusto('Powiadomienia wyłączone. Nie obserwujesz żadnego meczu.')},function(){b.disabled=false;ALR._toast('Nie udało się. Spróbuj za chwilę.',4000)});
+ });
+ wczytaj();
+})();
+</script>
+</body>
+</html>
