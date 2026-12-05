@@ -158,7 +158,7 @@ const hm=t=>new Date(t).toLocaleString('pl-PL',{day:'2-digit',month:'2-digit',ho
 const dd=s=>{const d=new Date(s);return d.toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'2-digit'})};
 const rpc=(fn,body)=>fetch(BASE+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 const P=new URLSearchParams(location.search),F=P.get('f')||'';
-let SER=null,TX=.12,PIT={prog:2280,w:.1},M=null,X=null,OUT='1';
+let ALL=[],SER=null,TX=.12,PIT={prog:2280,w:.1},M=null,X=null,OUT='1';
 const pay=(s,k)=>{let g=s*(1-TX)*k;if(g>PIT.prog)g*=1-PIT.w;return gr(g)};
 const kv=(o,b)=>{const v=M&&M.k?M.k[o+'|'+b]:null;return v>1?+v:null};
 const mid=m=>m.t+'|'+m.h+'|'+m.a;
@@ -169,7 +169,7 @@ function toast(h){let e=document.querySelector('.toast');if(e)e.remove();e=docum
 
 rpc('sk_dane').catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{
   if(d.podatek){if(d.podatek.stawka!=null)TX=+d.podatek.stawka;if(TX>1)TX/=100;if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
-  const ms=d.mecze||[];M=ms.find(m=>m.f===F)||(F.length>6?ms.find(m=>String(m.f).endsWith(F.slice(-8))):null);
+  const ms=d.mecze||[];ALL=ms;M=ms.find(m=>m.f===F)||(F.length>6?ms.find(m=>String(m.f).endsWith(F.slice(-8))):null);
   if(!M){$('ld').remove();$('tt').textContent='Nie ma tego meczu w ofercie';$('ts').textContent='Mecz już się rozpoczął albo bukmacherzy zdjęli go z oferty.';
     $('main').innerHTML='<section class="card"><p>Analizę pokazujemy dla meczów, które jeszcze się nie zaczęły. <a class="btn p" href="/">Zobacz nadchodzące mecze</a></p></section>';return}
   document.title=M.h+' – '+M.a+': kursy po podatku i analiza — SprawdźKurs';
@@ -272,10 +272,15 @@ function formCard(side){const nm=side==='h'?M.h:M.a,fo=X.forma||{},all11=fo[side
   const dom=all11.filter(x=>x.dom===isDom).slice(0,5);
   const arr=mode==='all'?all:dom,st=fstats(arr),last5=arr.slice(0,5);
   const segL=isDom?'u siebie':'na wyjeździe';
-  const last=all11[0],teraz=last?dn(M.t,last.d):null;
+  /* poprzedni mecz: ostatni wynik w bazie albo mecz z oferty, który odbędzie się wcześniej niż ten */
+  const tm=isDom?M.h:M.a,up=ALL.filter(m=>m!==M&&(m.h===tm||m.a===tm)&&m.t<M.t).sort((a,b)=>a.t<b.t?1:-1)[0];
+  let last=all11[0]?{d:all11[0].d,ry:all11[0].rywal,fut:false}:null;
+  if(up&&(!last||String(up.t).slice(0,10)>last.d))last={d:up.t,ry:up.h===tm?up.a:up.h,fut:true};
+  const teraz=last?dn(M.t,last.d):null;
+  const lag=X.stan_na&&dn(new Date().toISOString(),X.stan_na)>2&&!(last&&last.fut);
   const tip=x=>res(x.g,x.s)+' · '+dwk(x.d)+' · '+(x.dom?'u siebie':'na wyjeździe')+' · '+x.rywal+' '+x.g+':'+x.s+(x.prz!=null?' · '+dni(x.prz)+' przerwy':'');
   return '<section class="card" aria-label="Forma '+esc(nm)+'"><h2>'+esc(nm)+'</h2>'+
-   (teraz!=null&&teraz>=0?'<p class="prz">Przerwa przed tym meczem: <b>'+dni(teraz)+'</b> <span class="mut">(od meczu z '+esc(last.rywal)+', '+esc(dwk(last.d))+'; liczone od poprzedniego meczu ligowego, bez pucharów)</span></p>':'')+
+   (teraz!=null&&teraz>=0?'<p class="prz">Przerwa przed tym meczem: <b>'+dni(teraz)+'</b> <span class="mut">(poprzedni mecz: '+esc(last.ry)+', '+esc(dwk(last.d))+(last.fut?', według terminarza':'')+'. Liczymy mecze ligowe, bez pucharów'+(lag?'; wyniki w bazie do '+esc(dd(X.stan_na))+', więc przerwa może być krótsza':'')+'.)</span></p>':'')+
    '<div class="seg" role="group"><button type="button" data-fs="'+side+'" data-m="all" aria-pressed="'+(mode==='all')+'">Wszystkie</button><button type="button" data-fs="'+side+'" data-m="dom" aria-pressed="'+(mode==='dom')+'">Tylko '+segL+'</button></div>'+
    (st?'<div class="fr" aria-label="Ostatnie mecze, od najnowszego. Dotknij literki, żeby zobaczyć szczegóły.">'+last5.map(x=>{const r=res(x.g,x.s);return '<button type="button" class="fw f'+r+'" data-tip="'+esc(tip(x))+'" aria-label="'+esc(tip(x))+'">'+r+'</button>'}).join('')+'<span class="mut frh">najedź lub dotknij literki</span></div>'+
    '<div class="sts"><div class="st"><b>'+n1(st.gz)+'</b><span>gole strzelone / mecz</span></div><div class="st"><b>'+n1(st.gs)+'</b><span>gole stracone / mecz</span></div><div class="st"><b>'+Math.round(st.o25*100)+'%</b><span>powyżej 2,5 gola</span></div><div class="st"><b>'+Math.round(st.btts*100)+'%</b><span>obie strzeliły</span></div></div>'+
