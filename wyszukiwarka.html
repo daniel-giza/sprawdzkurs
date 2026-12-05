@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wyszukiwarka zaawansowana — SprawdźKurs</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f2f3f5;--card:#fff;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--soft:#f1f5f9;--g:#15803d;--b:#1d4ed8;--nav:#0b1220;--y:#facc15;--warn:#92400e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.in{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#f8fafc}
+.bar1{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.4px;color:#fff;text-decoration:none;display:flex;gap:3px}
+.logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
+.back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
+.age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
+.hd{padding:18px 0 22px}
+.hd h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.6px}
+.hd p{margin:8px 0 0;color:#cbd5e1;max-width:70ch}
+.flag{display:inline-block;background:var(--y);color:var(--nav);font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+main{padding:16px 0}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:12px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:8px 12px;min-height:40px;font-weight:600;color:var(--mut);cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs .cnt{display:inline-block;min-width:18px;background:var(--nav);color:var(--y);border-radius:9px;font-size:11px;padding:0 5px;margin-left:4px}
+.pane[hidden]{display:none}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px}
+.f label,.f .lb{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
+.f input,.f select{width:100%;min-height:42px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:15px}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q{border:0;background:var(--y);color:var(--nav);width:20px;height:20px;border-radius:50%;font-weight:800;font-size:12px;cursor:pointer;flex:none;line-height:20px;padding:0}
+.help{font-size:13px;background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin:4px 0 8px;color:#713f12}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 10px;font-size:13px}
+.chip button{border:0;background:#e2e8f0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.multi{max-height:190px;overflow:auto;border:1px solid #cbd5e1;border-radius:10px;padding:6px 8px;background:#fff}
+.multi label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);font-size:14px;margin:2px 0;min-height:30px}
+.multi .grp{font-size:12px;font-weight:700;color:var(--mut);margin:6px 0 2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:44px;border-radius:12px;padding:0 16px;font-weight:700;border:1px solid var(--line);background:#fff;cursor:pointer}
+.btn.p{background:var(--y);border-color:var(--y);color:var(--nav)}
+.btn:disabled{opacity:.45;cursor:default}
+.wf{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;background:var(--soft)}
+.wf h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.sum h3{margin:0 0 6px;font-size:16px}
+.big{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.mut{color:var(--mut);font-size:13px}
+.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13.5px;margin:6px 0 10px}
+.st th,.st td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right}
+.st th:first-child,.st td:first-child{text-align:left}
+.st th{font-size:12px;color:var(--mut);font-weight:600}
+.gray{color:#94a3b8}
+.warn{color:var(--warn);font-weight:600;font-size:13px}
+.tw{overflow:auto;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:16px}
+table.m{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13.5px;min-width:860px}
+table.m th,table.m td{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:left;white-space:nowrap}
+table.m th{position:sticky;top:0;background:#fff;font-size:12px;color:var(--mut);cursor:pointer;user-select:none}
+table.m th[data-s=""]{cursor:default}
+table.m td.n{text-align:right}
+table.m td b{color:var(--g)}
+.pg{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px}
+.empty{padding:20px;color:var(--mut)}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Kursy po podatku</a><span class="age">18+</span></div>
+ <div class="in hd">
+  <h1>Wyszukiwarka zaawansowana <span class="flag">wersja testowa</span></h1>
+  <p>Sprawdź swój pomysł na historii: ustaw filtr i zobacz, jak takie mecze się kończyły i co dałaby gra na nie w przeszłości, po 12% podatku. To nie są typy i nie ma tu nic o przyszłości.</p>
+ </div>
+</header>
+<main class="in">
+ <div class="grid">
+  <form class="card" id="form" autocomplete="off">
+   <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-t="glowny" aria-selected="true">Filtr główny<span class="cnt" hidden></span></button>
+    <button type="button" role="tab" data-t="kursy" aria-selected="false">Kursy<span class="cnt" hidden></span></button>
+    <button type="button" role="tab" data-t="serie" aria-selected="false">Serie<span class="cnt" hidden></span></button>
+    <button type="button" role="tab" data-t="ligowe" aria-selected="false">Statystyki ligowe<span class="cnt" hidden></span></button>
+    <button type="button" role="tab" data-t="wazone" aria-selected="false">Średnie ważone<span class="cnt" hidden></span></button>
+   </div>
+
+   <div class="pane" data-p="glowny">
+    <div class="row">
+     <div class="f"><label for="od">Data minimalna <button type="button" class="q" data-h="h-od">?</button></label><input type="date" id="od" name="od"></div>
+     <div class="f"><label for="do">Data maksymalna</label><input type="date" id="do" name="do"></div>
+     <div class="f"><label for="kurs">Kurs <button type="button" class="q" data-h="h-kurs">?</button></label><select id="kurs" name="kurs"><option value="avg">średni kurs rynku</option><option value="max">najwyższy kurs na rynku</option></select></div>
+    </div>
+    <p class="help" id="h-od" hidden>Wyszukiwarka działa zawsze na przedziale czasu. Mecze spoza przedziału nie wchodzą do wyników, statystyk ani wyliczenia gry. Domyślnie ostatnie 3 lata.</p>
+    <p class="help" id="h-kurs" hidden>Kursy historyczne pochodzą z football-data.co.uk: średni kurs kilkudziesięciu bukmacherów albo najwyższy z nich. Polskich bukmacherów (STS, Fortuna, Superbet) w historii nie ma, a na „najwyższym” marża bywa ujemna, bo to najlepsze kursy z różnych miejsc.</p>
+    <div class="row" style="margin-top:10px">
+     <div class="f"><span class="lb">Kraj</span><div class="multi" id="kraje"></div></div>
+     <div class="f"><span class="lb">Liga <button type="button" class="q" data-h="h-liga">?</button></span><div class="multi" id="ligi"><p class="mut">Ładuję…</p></div></div>
+    </div>
+    <p class="help" id="h-liga" hidden>Bez zaznaczenia: wszystkie ligi wybranych krajów. Można zaznaczyć kilka. Przy każdej lidze jest zakres lat w naszych danych.</p>
+    <div class="row" style="margin-top:10px">
+     <div class="f"><label for="gq">Gospodarze <button type="button" class="q" data-h="h-dr">?</button></label><input id="gq" list="dl" placeholder="wpisz drużynę i Enter"><div class="chips" id="gch"></div></div>
+     <div class="f"><label for="aq">Goście</label><input id="aq" list="dl" placeholder="wpisz drużynę i Enter"><div class="chips" id="ach"></div></div>
+    </div>
+    <p class="help" id="h-dr" hidden>Można wybrać kilka drużyn naraz. Ta sama drużyna w obu polach pokaże mecze tych drużyn ze sobą.</p>
+    <datalist id="dl"></datalist>
+   </div>
+
+   <div class="pane" data-p="kursy" hidden>
+    <div class="row">
+     <div class="f"><span class="lb">Kurs na gospodarzy (1)</span><div class="ft"><input name="k1od" inputmode="decimal" placeholder="od 1"><input name="k1do" inputmode="decimal" placeholder="do 500"></div></div>
+     <div class="f"><span class="lb">Kurs na remis (X)</span><div class="ft"><input name="kxod" inputmode="decimal" placeholder="od 1"><input name="kxdo" inputmode="decimal" placeholder="do 500"></div></div>
+     <div class="f"><span class="lb">Kurs na gości (2)</span><div class="ft"><input name="k2od" inputmode="decimal" placeholder="od 1"><input name="k2do" inputmode="decimal" placeholder="do 500"></div></div>
+     <div class="f"><span class="lb">Marża % <button type="button" class="q" data-h="h-m">?</button></span><div class="ft"><input name="mod" inputmode="decimal" placeholder="od −50"><input name="mdo" inputmode="decimal" placeholder="do 50"></div></div>
+    </div>
+    <p class="help" id="h-m" hidden>Marża = (1/kurs1 + 1/kursX + 1/kurs2 − 1) × 100. Na „najwyższym kursie na rynku” bywa ujemna. Pokazujemy ją jako liczbę, bez nazywania jej okazją.</p>
+   </div>
+
+   <div class="pane" data-p="serie" hidden>
+    <p class="help" style="display:block">Wzorzec z liter: <b>W</b> wygrana, <b>R</b> remis, <b>P</b> porażka, <b>*</b> dowolny ciąg meczów. Znak <b>^</b> na początku przypina wzorzec do ostatnich meczów: <b>^WWW</b> to trzy ostatnie wygrane. Bez ^ wzorzec pasuje gdziekolwiek w historii drużyny i prawie nie zawęża wyników.</p>
+    <div class="row">
+     <div class="f"><label for="s_h">Seria gospodarzy</label><input id="s_h" name="s_h" placeholder="*"></div>
+     <div class="f"><label for="s_hh">Gospodarze u siebie</label><input id="s_hh" name="s_hh" placeholder="*"></div>
+     <div class="f"><label for="s_ha">Gospodarze na wyjeździe</label><input id="s_ha" name="s_ha" placeholder="*"></div>
+     <div class="f"><label for="s_a">Seria gości</label><input id="s_a" name="s_a" placeholder="*"></div>
+     <div class="f"><label for="s_ah">Goście u siebie</label><input id="s_ah" name="s_ah" placeholder="*"></div>
+     <div class="f"><label for="s_aa">Goście na wyjeździe</label><input id="s_aa" name="s_aa" placeholder="*"></div>
+    </div>
+   </div>
+
+   <div class="pane" data-p="ligowe" hidden>
+    <p class="help" style="display:block">Wszystko liczone z tabeli na dzień meczu, tylko z meczów ligowych przed nim. <b>Pozycja</b> przeskalowana do 0–1 (przy 20 drużynach lider 0,025, ostatni 0,975; równe punkty = ta sama wartość). <b>Faza sezonu</b>: ile % meczów sezonu już rozegrano. <b>Siła</b>: punkty na mecz ÷ 3 (0–1). <b>Forma</b>: punkty z 5 ostatnich meczów, w skali 0–10.</p>
+    <div class="row">
+     <div class="f"><span class="lb">Faza sezonu (%)</span><div class="ft"><input name="fazaod" inputmode="decimal" placeholder="od 0"><input name="fazado" inputmode="decimal" placeholder="do 100"></div></div>
+     <div class="f"><span class="lb">Pozycja gospodarzy</span><div class="ft"><input name="pozhod" inputmode="decimal" placeholder="od 0"><input name="pozhdo" inputmode="decimal" placeholder="do 1"></div></div>
+     <div class="f"><span class="lb">Pozycja gości</span><div class="ft"><input name="pozaod" inputmode="decimal" placeholder="od 0"><input name="pozado" inputmode="decimal" placeholder="do 1"></div></div>
+     <div class="f"><span class="lb">Różnica pozycji (gosp. − goście)</span><div class="ft"><input name="pozrod" inputmode="decimal" placeholder="od −1"><input name="pozrdo" inputmode="decimal" placeholder="do 1"></div></div>
+     <div class="f"><span class="lb">Siła gospodarzy</span><div class="ft"><input name="silhod" inputmode="decimal" placeholder="od 0"><input name="silhdo" inputmode="decimal" placeholder="do 1"></div></div>
+     <div class="f"><span class="lb">Siła gości</span><div class="ft"><input name="silaod" inputmode="decimal" placeholder="od 0"><input name="silado" inputmode="decimal" placeholder="do 1"></div></div>
+     <div class="f"><span class="lb">Różnica sił</span><div class="ft"><input name="silrod" inputmode="decimal" placeholder="od −1"><input name="silrdo" inputmode="decimal" placeholder="do 1"></div></div>
+     <div class="f"><span class="lb">Forma gospodarzy</span><div class="ft"><input name="forhod" inputmode="decimal" placeholder="od 0"><input name="forhdo" inputmode="decimal" placeholder="do 10"></div></div>
+     <div class="f"><span class="lb">Forma gości</span><div class="ft"><input name="foraod" inputmode="decimal" placeholder="od 0"><input name="forado" inputmode="decimal" placeholder="do 10"></div></div>
+     <div class="f"><span class="lb">Różnica formy</span><div class="ft"><input name="forrod" inputmode="decimal" placeholder="od −10"><input name="forrdo" inputmode="decimal" placeholder="do 10"></div></div>
+    </div>
+   </div>
+
+   <div class="pane" data-p="wazone" hidden>
+    <p class="help" style="display:block">Średnia z ostatnich meczów każdej drużyny przed danym meczem. Wagi rosną liniowo od wagi początkowej (najstarszy mecz) do końcowej (najnowszy). <b>Role zgodne</b>: dla gospodarza tylko jego mecze u siebie, dla gościa tylko wyjazdy. Każdy filtr dokłada kolumnę w tabeli.</p>
+    <div id="wfs"></div>
+    <button type="button" class="btn" id="addwf">+ Dodaj filtr</button>
+   </div>
+
+   <div class="acts">
+    <button type="submit" class="btn p">Pokaż wyniki</button>
+    <button type="button" class="btn" id="reset">Wyczyść</button>
+    <button type="button" class="btn" id="share">Kopiuj link do tego wyszukiwania</button>
+   </div>
+  </form>
+
+  <aside class="card sum" id="sum" aria-live="polite">
+   <h3>Podsumowanie</h3>
+   <p class="mut">Podsumowanie ukaże się po wyszukaniu.</p>
+  </aside>
+ </div>
+
+ <div class="tw"><table class="m"><thead><tr id="thr"></tr></thead><tbody id="tb"><tr><td class="empty" colspan="12">Ustaw filtr i kliknij „Pokaż wyniki”.</td></tr></tbody></table>
+  <div class="pg"><span class="mut" id="pinfo"></span><button type="button" class="btn" id="prev" disabled>Poprzednia strona</button><button type="button" class="btn" id="next" disabled>Następna strona</button></div>
+ </div>
+</main>
+<footer>
+ <div class="in">
+  <p class="note"><b>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b> Wyniki z przeszłości nie mówią, co stanie się w przyszłości. Dodatni wynik na małej próbie to zwykle przypadek. Dane historyczne: football-data.co.uk.</p>
+  <p class="note"><b>18+. Hazard może uzależniać.</b> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
+ </div>
+</footer>
+<script>
+(()=>{
+const BASE='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
+const $=id=>document.getElementById(id),F=$('form');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n2=v=>v==null?'–':Number(v).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=v=>v==null?'–':Number(v).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%';
+const rpc=(f,b)=>fetch(BASE+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());
+const PROG=100;
+let SL=null,state={kraje:[],ligi:[],gosp:[],gosc:[],wazone:[],sort:'-d',offset:0},LIMIT=100,last=null;
+const NUM=['k1od','k1do','kxod','kxdo','k2od','k2do','mod','mdo','fazaod','fazado','pozhod','pozhdo','pozaod','pozado','pozrod','pozrdo','silhod','silhdo','silaod','silado','silrod','silrdo','forhod','forhdo','foraod','forado','forrod','forrdo'];
+const SER=['s_h','s_hh','s_ha','s_a','s_ah','s_aa'];
+const TABS={glowny:['od','do','kraje','ligi','gosp','gosc'],kursy:['k1od','k1do','kxod','kxdo','k2od','k2do','mod','mdo'],serie:SER,ligowe:NUM.slice(8),wazone:['wazone']};
+
+// zakładki
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
+document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{const h=$(b.dataset.h);h.hidden=!h.hidden});
+
+// stan <-> adres strony
+function collect(){
+  const f={};['od','do'].forEach(k=>{if(F[k].value)f[k]=F[k].value});
+  if(F.kurs.value==='max')f.kurs='max';
+  NUM.forEach(k=>{const v=F[k].value.trim().replace(',','.');if(v!==''&&!isNaN(+v))f[k]=+v});
+  SER.forEach(k=>{const v=F[k].value.trim().toUpperCase();if(v&&v!=='*')f[k]=v});
+  ['kraje','ligi','gosp','gosc'].forEach(k=>{if(state[k].length)f[k]=state[k].slice()});
+  if(state.wazone.length)f.wazone=state.wazone.map(w=>({...w}));
+  f.sort=state.sort;f.offset=state.offset;f.limit=LIMIT;
+  return f}
+function toURL(f){const p=new URLSearchParams();for(const[k,v]of Object.entries(f)){if(k==='limit'||(k==='offset'&&!v)||(k==='sort'&&v==='-d'))continue;p.set(k,typeof v==='object'?JSON.stringify(v):v)}history.replaceState(null,'',location.pathname+(p.toString()?'?'+p:''))}
+function fromURL(){const p=new URLSearchParams(location.search);
+  for(const[k,v]of p){try{
+    if(['kraje','ligi','gosp','gosc','wazone'].includes(k))state[k]=JSON.parse(v);
+    else if(k==='sort')state.sort=v;else if(k==='offset')state.offset=+v||0;
+    else if(F[k])F[k].value=v}catch(e){}}
+  return p.toString().length>0}
+function counts(){const f=collect();for(const[t,ks]of Object.entries(TABS)){const n=ks.filter(k=>f[k]!=null&&!(Array.isArray(f[k])&&!f[k].length)).length;const c=document.querySelector('[data-t='+t+'] .cnt');c.hidden=!n;c.textContent=n}}
+F.addEventListener('input',counts);
+
+// słowniki: kraje, ligi, drużyny
+function renderLigi(){
+  const kr=[...new Set(SL.ligi.map(l=>l.kraj))];
+  $('kraje').innerHTML=kr.map(k=>'<label><input type="checkbox" value="'+esc(k)+'"'+(state.kraje.includes(k)?' checked':'')+'>'+esc(k)+'</label>').join('');
+  $('kraje').querySelectorAll('input').forEach(i=>i.onchange=()=>{state.kraje=[...$('kraje').querySelectorAll('input:checked')].map(x=>x.value);state.ligi=state.ligi.filter(d=>{const l=SL.ligi.find(x=>x.div===d);return !state.kraje.length||state.kraje.includes(l.kraj)});renderLigi();counts()});
+  const ls=SL.ligi.filter(l=>!state.kraje.length||state.kraje.includes(l.kraj));let g='';
+  $('ligi').innerHTML=ls.map(l=>{const h=l.kraj!==g?'<div class="grp">'+esc(g=l.kraj)+'</div>':'';return h+'<label><input type="checkbox" value="'+esc(l.div)+'"'+(state.ligi.includes(l.div)?' checked':'')+'>'+esc(l.liga)+' <span class="mut">'+l.od.slice(0,4)+'–'+l.do.slice(0,4)+'</span></label>'}).join('');
+  $('ligi').querySelectorAll('input').forEach(i=>i.onchange=()=>{state.ligi=[...$('ligi').querySelectorAll('input:checked')].map(x=>x.value);counts()});
+}
+function chips(k,box){$(box).innerHTML=state[k].map((t,i)=>'<span class="chip">'+esc(t)+'<button type="button" aria-label="Usuń '+esc(t)+'" data-i="'+i+'">×</button></span>').join('');$(box).querySelectorAll('button').forEach(b=>b.onclick=()=>{state[k].splice(+b.dataset.i,1);chips(k,box);counts()})}
+function teamInput(inp,k,box){const add=()=>{const v=$(inp).value.trim();if(!v)return;const t=SL&&SL.druzyny.find(d=>d.t.toLowerCase()===v.toLowerCase());if(t&&!state[k].includes(t.t)){state[k].push(t.t);chips(k,box);counts()}$(inp).value=''};
+  $(inp).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();add()}});$(inp).addEventListener('change',add)}
+teamInput('gq','gosp','gch');teamInput('aq','gosc','ach');
+
+// średnie ważone
+const WF_DEF={role:'zgodne',kto:'roznica',stat:'zdobyte',dl:6,w0:1,w1:1,min:'',max:''};
+function renderWF(){
+  $('wfs').innerHTML=state.wazone.map((w,i)=>'<div class="wf" data-i="'+i+'"><h4>Filtr '+(i+1)+'<button type="button" class="btn" data-rm style="min-height:32px">Usuń</button></h4><div class="row">'+
+   '<div class="f"><span class="lb">Zgodność ról</span><select data-k="role"><option value="zgodne">zgodne (gosp. u siebie, goście na wyjeździe)</option><option value="dowolne">wszystkie mecze</option></select></div>'+
+   '<div class="f"><span class="lb">Która drużyna</span><select data-k="kto"><option value="roznica">różnica (gosp. − goście)</option><option value="gosp">gospodarze</option><option value="gosc">goście</option></select></div>'+
+   '<div class="f"><span class="lb">Statystyka</span><select data-k="stat"><option value="zdobyte">gole zdobyte</option><option value="stracone">gole stracone</option><option value="bilans">bilans goli</option></select></div>'+
+   '<div class="f"><span class="lb">Długość średniej (meczów)</span><input data-k="dl" inputmode="numeric"></div>'+
+   '<div class="f"><span class="lb">Waga początkowa → końcowa</span><div class="ft"><input data-k="w0" inputmode="decimal"><input data-k="w1" inputmode="decimal"></div></div>'+
+   '<div class="f"><span class="lb">Minimum → maksimum</span><div class="ft"><input data-k="min" inputmode="decimal" placeholder="brak"><input data-k="max" inputmode="decimal" placeholder="brak"></div></div>'+
+   '</div></div>').join('');
+  $('wfs').querySelectorAll('.wf').forEach(el=>{const w=state.wazone[+el.dataset.i];
+    el.querySelectorAll('[data-k]').forEach(c=>{c.value=w[c.dataset.k]??'';c.oninput=()=>{let v=c.value.replace(',','.');w[c.dataset.k]=c.tagName==='SELECT'?v:(v===''?'':+v);counts()}});
+    el.querySelector('[data-rm]').onclick=()=>{state.wazone.splice(+el.dataset.i,1);renderWF();counts()}});
+}
+$('addwf').onclick=()=>{state.wazone.push({...WF_DEF});renderWF();counts()};
+
+// wyniki
+const COLS=[['lp','LP',''],['d','Data','d'],['kraj','Kraj',''],['liga','Liga',''],['h','Gospodarz',''],['a','Gość',''],['w','Wynik','g'],['k1','1','k1'],['kx','X','kx'],['k2','2','k2'],['m','Marża','m']];
+function head(nf){$('thr').innerHTML=COLS.map(c=>'<th data-s="'+c[2]+'">'+c[1]+(c[2]&&state.sort.replace('-','')===c[2]?(state.sort[0]==='-'?' ▼':' ▲'):'')+'</th>').join('')+Array.from({length:nf},(_,i)=>'<th data-s="">Filtr '+(i+1)+'</th>').join('');
+  $('thr').querySelectorAll('th').forEach(th=>{const s=th.dataset.s;if(!s)return;th.onclick=()=>{state.sort=state.sort===s?'-'+s:(state.sort==='-'+s?s:'-'+s);state.offset=0;run()}})}
+function summary(r){
+  const W=r.wyniki||{},N=r.z_kursami||0,small=N<PROG,o=['1','X','2'],nm={'1':'Gospodarze','X':'Remis','2':'Goście'};
+  if(!r.znaleziono){$('sum').innerHTML='<h3>Podsumowanie</h3><p class="big">0 meczów</p><p class="mut">Nic nie pasuje do filtra. Poluzuj któreś pole.</p>';return}
+  $('sum').innerHTML='<h3>Podsumowanie</h3><p class="big">'+r.znaleziono.toLocaleString('pl-PL')+' meczów</p>'+(N<r.znaleziono?'<p class="mut">z kursami: '+N.toLocaleString('pl-PL')+'</p>':'')+
+   '<table class="st"><tr><th>Wynik</th><th>mecze</th><th>%</th><th>KO</th></tr>'+o.map(k=>'<tr><td>'+nm[k]+'</td><td>'+(W[k]?.n??0)+'</td><td>'+pct(W[k]?.pct)+'</td><td>'+n2(W[k]?.ko)+'</td></tr>').join('')+'</table>'+
+   '<p class="mut" style="margin:-4px 0 8px">KO = 1 ÷ częstość: kurs, który odpowiada temu, jak często taki wynik padał.</p>'+
+   '<table class="st"><tr><th>Kursy</th><th>śr.</th><th>min</th><th>max</th><th>odch.</th></tr>'+o.map(k=>'<tr><td>'+k+'</td><td>'+n2(W[k]?.kursy?.avg)+'</td><td>'+n2(W[k]?.kursy?.min)+'</td><td>'+n2(W[k]?.kursy?.max)+'</td><td>'+n2(W[k]?.kursy?.sd)+'</td></tr>').join('')+'</table>'+
+   '<table class="st"><tr><th>Śr. kurs</th><th>trafione</th><th>nietrafione</th></tr>'+o.map(k=>'<tr><td>'+k+'</td><td>'+n2(W[k]?.trafione?.avg)+'</td><td>'+n2(W[k]?.nietrafione?.avg)+'</td></tr>').join('')+'</table>'+
+   '<h3 style="margin-top:10px">Co dałaby gra na te mecze w przeszłości</h3><p class="mut" style="margin:0 0 4px">Stawka 1 zł na każdy mecz, wypłata = kurs × '+n2(1-(r.podatek||.12))+' (po '+Math.round((r.podatek||.12)*100)+'% podatku od stawki).</p>'+
+   '<table class="st'+(small?' gray':'')+'"><tr><th>Gra na</th><th>trafione</th><th>wynik</th><th>na 100 zł</th></tr>'+o.map(k=>'<tr><td>'+nm[k]+'</td><td>'+(W[k]?.n??0)+' / '+N+'</td><td>'+n2(W[k]?.bilans)+' zł</td><td>'+n2(W[k]?.yield)+' zł</td></tr>').join('')+'</table>'+
+   (small?'<p class="warn">Próba poniżej '+PROG+' meczów z kursami jest za mała. Taki wynik to zwykle przypadek, nie przewaga.</p>':'<p class="mut">Przeszłe wyniki nie mówią, co stanie się w przyszłości.</p>');
+}
+function rows(r){
+  const ms=r.mecze||[],nf=state.wazone.length;head(nf);
+  if(!ms.length){$('tb').innerHTML='<tr><td class="empty" colspan="'+(11+nf)+'">Brak meczów dla tego filtra.</td></tr>'}
+  else $('tb').innerHTML=ms.map((m,i)=>{const k=o=>{const v=m['k'+o.toLowerCase()];return v==null?'–':(m.res===o?'<b>'+n2(v)+'</b>':n2(v))};
+    return '<tr><td class="n">'+(state.offset+i+1)+'</td><td>'+esc(m.d)+'</td><td>'+esc(m.kraj)+'</td><td>'+esc(m.liga)+'</td><td>'+esc(m.h)+'</td><td>'+esc(m.a)+'</td><td>'+(m.hg==null?'planowany':m.hg+':'+m.ag+(m.hthg!=null?' <span class="mut">('+m.hthg+':'+m.htag+')</span>':''))+'</td>'+
+    ['1','X','2'].map(o=>'<td class="n" title="'+esc(m.zr||'')+'">'+k(o)+'</td>').join('')+'<td class="n">'+(m.marza==null?'–':n2(m.marza))+'</td>'+(m.f||[]).map(v=>'<td class="n">'+(v==null?'–':n2(v))+'</td>').join('')+'</tr>'}).join('');
+  const tot=r.znaleziono||0;$('pinfo').textContent=tot?('Mecze '+(state.offset+1)+'–'+Math.min(state.offset+LIMIT,tot)+' z '+tot.toLocaleString('pl-PL')):'';
+  $('prev').disabled=state.offset<=0;$('next').disabled=state.offset+LIMIT>=tot;
+}
+let busy=0;
+function run(){const f=collect();toURL(f);counts();const my=++busy;$('sum').setAttribute('aria-busy','true');
+  rpc('wz_szukaj2',{f}).then(r=>{if(my!==busy)return;$('sum').removeAttribute('aria-busy');
+    if(r&&r.blad){$('sum').innerHTML='<h3>Podsumowanie</h3><p class="warn">'+esc(r.blad)+'</p>';return}
+    if(!r||r.code||r.message){$('sum').innerHTML='<h3>Podsumowanie</h3><p class="warn">Wyszukiwanie trwało za długo albo się nie udało. Zawęź daty albo ligi i spróbuj jeszcze raz.</p>';return}
+    last=r;summary(r);rows(r)}).catch(()=>{$('sum').innerHTML='<h3>Podsumowanie</h3><p class="warn">Brak połączenia z danymi. Spróbuj za chwilę.</p>'})}
+F.addEventListener('submit',e=>{e.preventDefault();state.offset=0;run()});
+$('prev').onclick=()=>{state.offset=Math.max(0,state.offset-LIMIT);run()};
+$('next').onclick=()=>{state.offset+=LIMIT;run()};
+$('reset').onclick=()=>{F.reset();state={kraje:[],ligi:[],gosp:[],gosc:[],wazone:[],sort:'-d',offset:0};renderLigi();chips('gosp','gch');chips('gosc','ach');renderWF();history.replaceState(null,'',location.pathname);counts()};
+$('share').onclick=()=>{toURL(collect());navigator.clipboard?.writeText(location.href).then(()=>{$('share').textContent='Skopiowano';setTimeout(()=>$('share').textContent='Kopiuj link do tego wyszukiwania',1500)})};
+
+const had=fromURL();
+if(!F.od.value){const d=new Date();d.setFullYear(d.getFullYear()-3);F.od.value=d.toISOString().slice(0,10)}
+chips('gosp','gch');chips('gosc','ach');renderWF();counts();head(state.wazone.length);
+rpc('wz_slowniki').then(s=>{SL=s;renderLigi();$('dl').innerHTML=s.druzyny.map(d=>'<option value="'+esc(d.t)+'">').join('');if(had)run()}).catch(()=>{$('ligi').innerHTML='<p class="warn">Nie udało się wczytać listy lig.</p>'});
+})();
+</script>
+</body>
+</html>
