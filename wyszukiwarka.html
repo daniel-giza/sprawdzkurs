@@ -34,7 +34,7 @@ main{padding:16px 0}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:12px}
 .tabs button{border:0;background:transparent;border-radius:9px;padding:8px 12px;min-height:40px;font-weight:600;color:var(--mut);cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.tabs .cnt{display:inline-block;min-width:18px;background:var(--nav);color:var(--y);border-radius:9px;font-size:11px;padding:0 5px;margin-left:4px}
+.tabs .cnt{display:inline-block;min-width:18px;background:var(--nav);color:var(--y);border-radius:9px;font-size:12px;padding:0 5px;margin-left:4px}
 .pane[hidden]{display:none}
 .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px}
 .f label,.f .lb{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
@@ -97,8 +97,8 @@ table.fm th{font-size:12px;color:var(--mut)}
 table.fm td.o{text-align:right}
 table.fm td.o b{display:block;font-size:17px;color:var(--g)}
 table.fm td.o small:first-of-type{color:var(--ink);font-weight:600}
-table.fm td.o small{display:block;color:var(--mut);font-size:11.5px}
-.bkt{display:inline-block;border-radius:5px;padding:0 5px;font-size:11px;font-weight:800;margin-top:2px}
+table.fm td.o small{display:block;color:var(--mut);font-size:12px}
+.bkt{display:inline-block;border-radius:5px;padding:0 5px;font-size:12px;font-weight:800;margin-top:2px}
 .bk-sts{background:linear-gradient(90deg,#f7941d 0 50%,#1d4ed8 50% 100%);color:#fff}.bk-efortuna{background:#ffd400;color:#000}.bk-superbet{background:#e2001a;color:#fff}.bk-betclic{background:#e30613;color:#fff}.bk-betfan{background:#0b2545;color:#ffd23f}
 .sb{min-height:36px;border-radius:10px;padding:0 10px;font-weight:700;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
 .sb[data-add]{border-color:var(--y);background:#fef9c3}.sb[data-add]:hover{background:var(--y)}
@@ -106,7 +106,7 @@ table.fm td.o small{display:block;color:var(--mut);font-size:11.5px}
 tr.det td{background:var(--soft);white-space:normal}
 .det table{border-collapse:collapse;font-size:13px}
 .mgl{margin:10px 0 4px;font-weight:800;font-size:13px}.mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.mgr .o{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}.mgr .o::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700}.mgr .o b{display:block;font-size:15px}.mgr .o small{display:block;color:var(--mut);font-size:11.5px}.det th,.det td{padding:3px 10px 3px 0;text-align:left}
+.mgr .o{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}.mgr .o::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700}.mgr .o b{display:block;font-size:15px}.mgr .o small{display:block;color:var(--mut);font-size:12px}.det th,.det td{padding:3px 10px 3px 0;text-align:left}
 details.hist{margin-top:18px}
 details.hist>summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;list-style:none}
 details.hist>summary::-webkit-details-marker{display:none}
@@ -130,6 +130,9 @@ body.hask{padding-bottom:90px}
 .cr.best{border:2px solid var(--g);background:#f0fdf4}.cr .w{font-size:20px;font-weight:800;text-align:right}.cr.best .w{color:var(--g)}
 .cr .d{grid-column:2/-1;font-size:12.5px;color:var(--mut)}.cr.none{opacity:.55}
 #kcmp .ft{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+#kcmp ul.pk{list-style:none;padding:0}#kcmp ul.pk li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 0;border-bottom:1px solid var(--soft);color:var(--ink)}
+#kcmp li.old{color:#b91c1c}.oldm{font-size:12.5px}.oldw{background:#fef2f2;color:#991b1b;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:600}
+#kcmp .rm{min-height:32px;border-radius:8px;border:1px solid #fecaca;background:#fff;color:#b91c1c;font-weight:700;padding:0 8px;cursor:pointer;font-size:12.5px}
 @media(max-width:700px){#kbar .in{flex-wrap:wrap;gap:8px}#kbar .kt{flex-basis:100%}#kbar a.kg{flex:1;text-align:center;padding:12px 10px}#kbar .dk{display:none}body.hask{padding-bottom:130px}}
 @media(max-width:700px){table.fm{min-width:0}table.fm thead{display:none}
 table.fm>tbody>tr:not(.det){display:grid;grid-template-columns:repeat(3,1fr);gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -428,7 +431,8 @@ function render(){
 }
 function kup(){let e=$('kbar');if(!e){e=document.createElement('div');e.id='kbar';document.body.appendChild(e)}
   const n=slip.length;document.body.classList.toggle('hask',n>0);e.hidden=!n;if(!n)return;
-  const nm=slip.map(x=>{const p=x.id.split('|');return p[1]+' – '+p[2]+': '+(XS[x.o]||x.o)}).join(' · ');
+  const ids=new Set(M.map(mid)),st=M.length?slip.filter(x=>!ids.has(x.id)).length:0;
+  const nm=(st?'⚠ nieaktualne: '+st+' · ':'')+slip.map(x=>{const p=x.id.split('|');return p[1]+' – '+p[2]+': '+(XS[x.o]||x.o)}).join(' · ');
   e.innerHTML='<div class="in"><div class="kt"><b>Twój kupon: '+n+' '+(n===1?'zdarzenie':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'zdarzenia':'zdarzeń')+'</b><span>'+esc(nm)+'</span></div><button type="button" id="kclr">Wyczyść</button><a class="kg" href="/" id="kgo">Porównaj wypłatę<span class="dk"> u 5 bukmacherów</span> →</a></div>';
   $('kclr').onclick=()=>{slip=[];localStorage.setItem('cm-slip','[]');render();kup();cmpClose()};$('kgo').onclick=ev=>{ev.preventDefault();cmp()}}
 /* Porównanie wypłaty na miejscu (Daniel 5.12): bez przechodzenia na stronę główną */
@@ -437,16 +441,20 @@ const zl=v=>n2(v)+' zł';
 function cmpClose(){const e=$('kcmp');if(e)e.remove()}
 function cmp(){if(!slip.length)return cmpClose();let e=$('kcmp');if(!e){e=document.createElement('div');e.id='kcmp';e.setAttribute('role','dialog');e.setAttribute('aria-label','Porównanie wypłaty');document.body.appendChild(e)}
   const ms=new Map(M.map(m=>[mid(m),m])),pk=slip.map(x=>({x,m:ms.get(x.id)}));
-  const per=BKS.map(b=>{let k=1,miss=0;for(const p of pk){const v=p.m?kv(p.m,p.x.o,b):0;if(v>1)k*=v;else miss++}
-    if(miss)return {b,miss};let g=STK*(1-TX)*k;if(g>PIT.prog)g=g*(1-PIT.w);return {b,k,w:gr(g)}});
+  const nm=x=>x.id.split('|')[1]+' – '+x.id.split('|')[2],val=pk.filter(p=>p.m),old=pk.filter(p=>!p.m);
+  const per=BKS.map(b=>{let k=1;const miss=[];for(const p of val){const v=kv(p.m,p.x.o,b);if(v>1)k*=v;else miss.push(p)}
+    if(miss.length||!val.length)return {b,miss};let g=STK*(1-TX)*k;if(g>PIT.prog)g=g*(1-PIT.w);return {b,k,w:gr(g)}});
   const ok=per.filter(r=>!r.miss).sort((a,b)=>b.w-a.w),lo=ok.length?ok[ok.length-1].w:0,no=per.filter(r=>r.miss);
   e.innerHTML='<h3>Ile wypłacisz za ten kupon<button type="button" class="x" id="kx" aria-label="Zamknij">✕</button></h3>'+
-   '<ul class="pk">'+pk.map(p=>'<li>'+esc(p.x.id.split('|')[1]+' – '+p.x.id.split('|')[2])+': <b>'+esc(XS[p.x.o]||p.x.o)+'</b></li>').join('')+'</ul>'+
+   '<ul class="pk">'+pk.map((p,i)=>'<li'+(p.m?'':' class="old"')+'>'+esc(nm(p.x))+': <b>'+esc(XS[p.x.o]||p.x.o)+'</b>'+(p.m?'':' <span class="oldm">nie ma go już w ofercie (mecz się zaczął albo został zdjęty), nie liczymy go</span>')+' <button type="button" class="rm" data-rm="'+i+'" aria-label="Usuń '+esc(nm(p.x))+'">✕ usuń</button></li>').join('')+'</ul>'+
+   (old.length?'<p class="oldw">'+(old.length===1?'Jedno zdarzenie jest nieaktualne':'Nieaktualne zdarzenia: '+old.length)+'. <button type="button" class="rm" id="rmold">Usuń nieaktualne</button></p>':'')+
    '<div class="st"><label for="kst"><b>Stawka</b></label><input id="kst" inputmode="decimal" value="'+String(STK).replace('.',',')+'"> zł'+[10,20,50,100].map(v=>'<button type="button" data-s="'+v+'">'+v+' zł</button>').join('')+'</div>'+
    ok.map((r,i)=>'<div class="cr'+(i===0?' best':'')+'">'+bkt(r.b)+'<span>kurs '+n2(r.k)+'</span><span class="w">'+zl(r.w)+'</span><span class="d">'+(i===0?(ok.length>1?'najwięcej, +'+zl(r.w-lo)+' więcej niż najsłabszy':'jedyny z kompletem kursów'):(r.w>lo?'+'+zl(r.w-lo)+' więcej niż najsłabszy':'najmniej'))+'</span></div>').join('')+
-   no.map(r=>'<div class="cr none">'+bkt(r.b)+'<span>brak kursu na '+r.miss+' '+(r.miss===1?'zdarzenie':'zdarzenia')+'</span><span class="w">–</span></div>').join('')+
+   (val.length?no.map(r=>'<div class="cr none">'+bkt(r.b)+'<span>nie ma kursu na: '+esc(r.miss.map(p=>nm(p.x)+' ('+(XS[p.x.o]||p.x.o)+')').join(', '))+'</span><span class="w">–</span></div>').join(''):'<p class="oldw">Brak aktualnych zdarzeń do porównania.</p>')+
    '<p class="ft">Po 12% podatku od stawki'+(ok.some(r=>STK*(1-TX)*r.k>PIT.prog)?' i 10% od wygranej powyżej 2280 zł':'')+'. Kursy zmieniają się: przed postawieniem porównaj kurs całkowity u bukmachera. <a href="/">Pełny kupon na stronie głównej →</a></p>';
   $('kx').onclick=cmpClose;
+  const drop=ids=>{slip=slip.filter(x=>!ids.includes(x.id));localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup();cmp()};
+  e.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>drop([pk[+b.dataset.rm].x.id]));if($('rmold'))$('rmold').onclick=()=>drop(old.map(p=>p.x.id));
   const set=v=>{v=+String(v).replace(',','.');if(v>0){STK=v;localStorage.setItem('cm-wst',String(v));cmp()}};
   $('kst').onchange=()=>set($('kst').value);e.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>set(b.dataset.s))}
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')cmpClose()});
@@ -460,12 +468,13 @@ function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];ret
 const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
 fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
   TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;if(d.podatek){if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
-  M=(d.mecze||[]).map(prep);if(d.pobrano)$('flive').textContent='kursy na żywo · '+new Date(d.pobrano).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const ls=[...new Set(M.map(m=>m.l))].sort();
+  M=(d.mecze||[]).map(prep);{const ids=new Set(M.map(mid));let ch=0;for(const x of slip){if(ids.has(x.id))continue;const p=x.id.split('|'),t0=new Date(p[0]);const m=M.find(m=>m.h===p[1]&&m.a===p[2]&&Math.abs(new Date(m.t)-t0)<4*864e5);if(m){x.id=mid(m);ch=1}}if(ch)localStorage.setItem('cm-slip',JSON.stringify(slip))}if(d.pobrano)$('flive').textContent='kursy na żywo · '+new Date(d.pobrano).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const ls=[...new Set(M.map(m=>m.l))].sort();
   $('flg').innerHTML='<button type="button" data-l="" aria-pressed="true">Wszystkie ligi</button>'+ls.map(l=>'<button type="button" data-l="'+esc(l)+'" aria-pressed="false">'+esc(l)+'</button>').join('');
   $('flg').querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;if(!l)LG.clear();else LG.has(l)?LG.delete(l):LG.add(l);$('flg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.l?LG.has(x.dataset.l):!LG.size)));render()});
   render();kup()}).catch(()=>{$('fcnt').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
 if(location.search)$('hist').open=true;
 })();
 </script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205153357',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
