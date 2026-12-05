@@ -334,7 +334,7 @@ function rows(r){
 }
 let busy=0;
 function run(){const f=collect();toURL(f);counts();const my=++busy;$('sum').setAttribute('aria-busy','true');
-  rpc('wz_szukaj2',{f}).then(r=>{if(my!==busy)return;$('sum').removeAttribute('aria-busy');
+  rpc(Object.keys(f).some(k=>SER.includes(k)||NUM.slice(8).includes(k)||k==='wazone')?'wz_szukaj2':'wz_szybko',{f}).then(r=>{if(my!==busy)return;$('sum').removeAttribute('aria-busy');
     if(r&&r.blad){$('sum').innerHTML='<h3>Podsumowanie</h3><p class="warn">'+esc(r.blad)+'</p>';return}
     if(!r||r.code||r.message){$('sum').innerHTML='<h3>Podsumowanie</h3><p class="warn">Wyszukiwanie trwało za długo albo się nie udało. Zawęź daty albo ligi i spróbuj jeszcze raz.</p>';return}
     last=r;summary(r);rows(r)}).catch(()=>{$('sum').innerHTML='<h3>Podsumowanie</h3><p class="warn">Brak połączenia z danymi. Spróbuj za chwilę.</p>'})}
