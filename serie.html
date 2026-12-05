@@ -63,11 +63,17 @@ td .vm{display:none}
 
 <main class="in">
  <section>
-  <h2>Najdłuższe serie przed najbliższymi meczami</h2>
+  <h2>Mecze dziś i jutro z serią</h2>
   <p class="mut" id="stn">Wczytuję mecze i serie…</p>
-  <div class="sel"><label>Pokaż serie<select id="ft"><option value="">wszystkie rodzaje</option></select></label><label>Co najmniej (meczów)<select id="fn"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label></div>
+  <div class="sel"><label>Kiedy<select id="fd"><option value="2">dziś i jutro</option><option value="3">najbliższe 3 dni</option><option value="99">wszystkie</option></select></label><label>Pokaż serie<select id="ft"><option value="">wszystkie rodzaje</option></select></label><label>Co najmniej (meczów)<select id="fn"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label></div>
   <div id="lst"></div>
   <p class="mut">Pełne filtry (liga, kurs, data, seria) są w <a href="/wyszukiwarka.html">wyszukiwarce</a>.</p>
+ </section>
+ <section>
+  <h2>Jak serie sprawdziły się w ostatnich 30 dniach</h2>
+  <p>Wszystkie mecze z naszych 38 lig, w których drużyna wchodziła z serią co najmniej 3 meczów. Czy po serii stało się to, co sprawdzamy, jak często zakładał to kurs i jaki byłby wynik gry po każdej takiej serii po średnim kursie rynku, po podatku 12%.</p>
+  <div class="tw"><table><thead><tr><th>Seria (3+)</th><th class="n">Meczów</th><th class="n cr">Potem</th><th class="n">Wyszło</th><th class="n">Kurs zakładał</th><th class="n">Po podatku</th></tr></thead><tbody id="tr30"><tr><td colspan="6">Wczytuję…</td></tr></tbody></table></div>
+  <p class="mut" id="tr30s"></p>
  </section>
  <section>
   <h2>Prawda o seriach: tabela</h2>
@@ -103,7 +109,7 @@ let MECZE=[],TAB=[];
 const dfmt=t=>new Date(t).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 function maxDl(m,t){const D=SER.dane()||{};let best=0;[[m.h,'d'],[m.a,'w']].forEach(([n,s])=>{const k=D[n];if(!k||!k.a||!k.x)return;for(const key in k.x){const [ty,z]=key.split('|');if(t&&ty!==t)continue;if(z==='o'||z===s)best=Math.max(best,k.x[key])}});return best}
 function lista(){const t=$('ft').value,n=+$('fn').value,now=Date.now();
-  const r=MECZE.filter(m=>new Date(m.t)>now).map(m=>[m,maxDl(m,t)]).filter(x=>x[1]>=n).sort((a,b)=>b[1]-a[1]||new Date(a[0].t)-new Date(b[0].t)).slice(0,25);
+  const dd=+$('fd').value,gr=new Date();gr.setHours(0,0,0,0);gr.setDate(gr.getDate()+dd);const r=MECZE.filter(m=>new Date(m.t)>now&&new Date(m.t)<gr).map(m=>[m,maxDl(m,t)]).filter(x=>x[1]>=n).sort((a,b)=>b[1]-a[1]||new Date(a[0].t)-new Date(b[0].t)).slice(0,25);
   $('lst').innerHTML=r.length?r.map(([m],i)=>'<div class="m"><h3>'+E(m.h)+' – '+E(m.a)+'</h3><span class="t">'+dfmt(m.t)+' · '+E(m.l)+'</span>'+(i<3?SER.serie(m).replace('<details class="ser">','<details class="ser" open>'):SER.serie(m))+'</div>').join(''):'<p class="mut">Brak meczów z taką serią w najbliższych dniach.</p>'}
 function werd(x){if(x.n_kurs<200)return 'za mało przypadków';const d=x.czestosc_kurs-x.p_kurs;if(Math.abs(d)<=x.ci_pp)return BZ[x.cel]?'jak średnia ligi':'rynek już to wycenił';if(BZ[x.cel])return d<0?'rzadziej niż średnia ligi':'częściej niż średnia ligi (siła drużyny)';
   if(d<0)return 'rzadziej, niż zakładał kurs';return x.czestosc_kurs/x.p_kurs-1<1/0.88-1?'za mało, by pokonać podatek 12%':'odchylenie, możliwy przypadek'}
@@ -111,7 +117,9 @@ function tabela(){const t=$('tt').value||SER.opcje[0][0],z=$('tz').value,g=$('tg
   const r=TAB.filter(x=>x.typ===t&&x.zakres===z&&x.grupa===g&&x.strona===st).sort((a,b)=>a.dl-b.dl);const cel=r[0]?r[0].cel:'';
   $('th3').textContent='Potem: '+(CEL[cel]||'zdarzenie');$('th4').textContent=BZ[cel]?'Średnia ligi':'Kurs zakładał';
   $('tb').innerHTML=r.map(x=>'<tr><td>'+(x.dl>=10?'10 i więcej':x.dl)+'</td><td class="n">'+x.n_kurs.toLocaleString('pl-PL')+'</td><td class="n">'+p1(x.czestosc_kurs)+'%</td><td class="n">'+p1(x.p_kurs)+'%</td><td class="n cr">'+(x.roznica_pp>0?'+':'')+p1(x.roznica_pp)+' ±'+p1(x.ci_pp)+'</td><td class="n">'+(x.zwrot_pct==null||x.n_kurs<200?'–':(x.zwrot_pct>0?'+':'')+p1(x.zwrot_pct)+'%')+'<span class="vm">'+werd(x)+'</span></td><td class="v">'+werd(x)+'</td></tr>').join('')||'<tr><td colspan="7">Brak danych.</td></tr>'}
-['ft','fn'].forEach(i=>$(i).onchange=lista);['tt','tz','tg','ts'].forEach(i=>$(i).onchange=tabela);
+['ft','fn','fd'].forEach(i=>$(i).onchange=lista);
+const NZ={bez_wygranej:'bez wygranej',wygrane:'wygrane z rzędu',bez_porazki:'bez porażki',porazki:'porażki z rzędu',remisy:'remisy z rzędu',bez_remisu:'bez remisu',over25:'ponad 2,5 gola z rzędu',under25:'najwyżej 2 gole z rzędu'};
+rpc('ser_trafnosc').then(d=>{$('tr30').innerHTML=(d.r||[]).map(x=>'<tr><td>'+NZ[x[0]]+'<span class="vm">potem: '+CEL[x[1]]+'</span></td><td class="n">'+x[2].toLocaleString('pl-PL')+'</td><td class="n cr">'+CEL[x[1]]+'</td><td class="n">'+p1(x[4])+'%</td><td class="n">'+(x[5]==null?'–':p1(x[5])+'%')+'</td><td class="n">'+(x[6]==null?'–':(x[6]>0?'+':'')+p1(x[6])+'%')+'</td></tr>').join('');$('tr30s').textContent='Okres '+new Date(d.od).toLocaleDateString('pl-PL')+' – '+new Date(d.do).toLocaleDateString('pl-PL')+'. Przy ponad 2,5 gola brak kursów z ostatnich tygodni, więc pokazujemy tylko, jak często wyszło. Liczby odświeżamy 2 razy dziennie. To nie są typy.'}).catch(()=>{$('tr30').innerHTML='<tr><td colspan="6">Nie udało się wczytać.</td></tr>'});['tt','tz','tg','ts'].forEach(i=>$(i).onchange=tabela);
 rpc('ser_tabela3').then(d=>{TAB=(d||[]).map(a=>({grupa:a[0],typ:a[1],zakres:a[2],strona:a[3],dl:a[4],cel:a[5],n_kurs:a[6]||a[12],czestosc_kurs:a[7]!=null?a[7]:a[13],p_kurs:a[8],ci_pp:a[9],zwrot_pct:a[10],roznica_pp:a[7]!=null&&a[8]!=null?Math.round((a[7]-a[8])*10)/10:null}));tabela()}).catch(()=>{$('tb').innerHTML='<tr><td colspan="7">Nie udało się wczytać tabeli.</td></tr>'});
 Promise.all([rpc('sk_dane'),SER.ready]).then(([d])=>{MECZE=(d&&d.mecze)||[];const D=SER.dane();$('stn').textContent=D?('Nadchodzące mecze: '+MECZE.length+'. Serie liczone z meczów ligowych (bez pucharów), do ostatniego rozegranego meczu drużyny. To nie są typy.'):'Nie udało się wczytać serii.';lista()}).catch(()=>{$('stn').textContent='Nie udało się wczytać meczów.'});
 })();

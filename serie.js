@@ -50,7 +50,30 @@
     return 'Odchylenie widoczne w danych, ale sprawdzamy kilkaset takich układów, więc część musi wyjść przypadkiem. To nie jest typ.';
   }
   function zw(v){return (v>0?'+':v<0?'−':'')+p1(Math.abs(v))}
-  function linia(x){
+  var BKN={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
+  var LP={wygrana:['wygranej','wygranych'],porazka:['porażki','porażek'],remis:['remisu','remisów'],over25:['meczu z ponad 2,5 gola','meczów z ponad 2,5 gola']};
+  function f1(v){return Number(v).toLocaleString('pl-PL',{maximumFractionDigits:1})}
+  function pech(x){ /* x[11] = [oczekiwane wg kursów, było, meczów z kursem, średnia szansa rywala na wygraną %] */
+    var q=x[11],l=LP[x[4]];if(!q||!l)return '';
+    var e=+q[0],a=+q[1],dz=x[4]==='wygrana'?1:x[4]==='porazka'?-1:0,lo=a<e-1,hi=a>e+1;
+    var t=!lo&&!hi?'mniej więcej tyle, ile zakładał rynek: serię tłumaczy siła rywali.':
+      dz===0?(lo?'mniej':'więcej')+', niż zakładał rynek.':
+      (lo?dz:-dz)>0?(dz>0?'mniej':'więcej')+', niż zakładał rynek: to pech albo słabsza forma, nie tylko siła rywali.':(dz>0?'więcej':'mniej')+', niż zakładał rynek: drużyna gra ponad oczekiwania.';
+    var r=q[3]==null?'':' Rywale w tych meczach: średnio '+q[3]+'% szansy na wygraną według kursów ('+(q[3]>=40?'mocni':q[3]<=28?'słabi':'przeciętni')+').';
+    return '<span class="spr"><span class="sv">Pech czy forma?</span> W '+(q[2]===1?'1 meczu':q[2]+' meczach')+' serii rynek dawał średnio '+f1(e)+' '+(e%1?l[0]:e===1?l[0]:l[1])+', było '+a+'. To '+t+r+'</span>';
+  }
+  function dzis(x,m,dom){ /* seria kontra dzisiejszy kurs: kurs bez marży + poprawka z historii serii vs próg po podatku 12% */
+    if(!m||x[5]<200||x[6]==null||x[7]==null)return '';
+    var o={wygrana:dom?'1':'2',porazka:dom?'2':'1',remis:'X',over25:'O'}[x[4]];if(!o)return '';
+    var src=o==='O'?(m.r||{}):(m.k||{}),grp=o==='O'?['O','U']:['1','X','2'],best=0,who='',fp=[];
+    Object.keys(BKN).forEach(function(b){var k=src[o+'|'+b];if(k>best){best=k;who=BKN[b]}
+      if(grp.every(function(g){return src[g+'|'+b]>1})){var s=grp.reduce(function(t,g){return t+1/src[g+'|'+b]},0);fp.push(1/src[o+'|'+b]/s)}});
+    if(!best||!fp.length)return '';
+    var p=fp.reduce(function(a,b){return a+b},0)/fp.length*100,adj=p+(x[6]-x[7]),be=100/(best*0.88),d=adj-be;
+    var w=d<0?'Po podatku nadal na minus.':Math.abs(x[6]-x[7])<=(x[8]||0)?'Na papierze wystarcza, ale poprawka z historii mieści się w granicach przypadku. To nie jest typ.':'Na papierze wystarcza o '+p1(d)+' pkt proc. Jedna przesłanka to za mało. To nie jest typ.';
+    return '<span class="szw"><span class="sv">Dziś:</span> szansa według kursów '+p1(p)+'%, z poprawką z historii serii '+p1(adj)+'%. Najlepszy kurs '+best.toLocaleString('pl-PL',{minimumFractionDigits:2})+' ('+who+'), po podatku 12% '+(best*0.88).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+', czyli trzeba '+p1(be)+'%. '+w+'</span>';
+  }
+  function linia(x,m,dom){
     var t=T[x[0]];if(!t)return '';
     var dl=x[3],gdzie=x[1]==='s'?(x[2]==='d'?' u siebie':' na wyjeździe'):' (wszystkie mecze)';
     var Z={wygrane:['wygrana','wygrane','wygranych'],porazki:['porażka','porażki','porażek'],remisy:['remis','remisy','remisów']}[x[0]];
@@ -59,14 +82,14 @@
     var ref=BAZA[x[4]]?'średnia ligi':'kurs zakładał';
     var prz=(x[5]&&x[6]!=null&&x[7]!=null)?'<span class="spr">'+po+' drużyny '+t[2]+' w <span class="sv">'+p1(x[6])+'%</span> przypadków, '+ref+' <span class="sv">'+p1(x[7])+'%</span> ('+x[5].toLocaleString('pl-PL')+' przypadków). '+werdykt(x)+'</span>':'';
     var z=(x[9]!=null&&x[10]!=null&&x[5]>=200)?'<span class="szw">Gdyby po każdej takiej serii stawiać na '+NA[x[4]]+' po średnim kursie '+(x[4]==='over25'?'Pinnacle':'rynku')+' ('+Number(x[10]).toLocaleString('pl-PL',{minimumFractionDigits:2})+'), po podatku 12% wynik to <b>'+zw(x[9])+'% stawki</b>.</span>':'';
-    return '<li><b>'+opis+'</b>'+prz+z+'</li>';
+    return '<li><b>'+opis+'</b>'+prz+pech(x)+z+dzis(x,m,dom)+'</li>';
   }
   function druzyna(nazwa,dom){
     var k=D&&D[nazwa];if(!k)return null;
     var st=dom?'d':'w',P=k.p||{},c=[];
     (k.z||[]).forEach(function(r){
       var a=[['o',r[1]],['s',dom?r[2]:r[3]]];
-      a.forEach(function(q){if(q[1]>=3){var v=P[r[0]+'|'+q[0]+'|'+st]||[];c.push([r[0],q[0],st,q[1],v[0],v[1],v[2],v[3],v[4],v[5],v[6]])}});
+      a.forEach(function(q){if(q[1]>=3){var v=P[r[0]+'|'+q[0]+'|'+st]||[];c.push([r[0],q[0],st,q[1],v[0],v[1],v[2],v[3],v[4],v[5],v[6],(k.q||{})[r[0]+'|'+(q[0]==='o'?'a':st)]])}});
     });
     c.sort(function(a,b){return b[3]-a[3]});
     return {k:k,s:c.slice(0,3),st:st};
@@ -114,7 +137,7 @@
       if(!x)return '<p class="stm">'+esc(nazwa)+'</p><p class="sno">Brak tej drużyny w naszej historii.</p>';
       if(!x.k.a)return '<p class="stm">'+esc(nazwa)+'</p><p class="sno">Ostatni mecz w naszej bazie: '+esc(x.k.o||'–')+'. Za stare dane, serii nie pokazujemy.</p>';
       return '<p class="stm">'+esc(nazwa)+' <span class="sbd">'+(dom?'gra u siebie':'gra na wyjeździe')+'</span></p>'+tabelka(x.k,x.st)+
-        (x.s.length?'<ul>'+x.s.map(linia).join('')+'</ul>':'<p class="sno">Brak serii dłuższych niż 2 mecze, które dotyczą tego meczu.</p>');
+        (x.s.length?'<ul>'+x.s.map(function(y){return linia(y,m,dom)}).join('')+'</ul>':'<p class="sno">Brak serii dłuższych niż 2 mecze, które dotyczą tego meczu.</p>');
     };
     return '<details class="ser"><summary>'+forma(m.h,H&&H.k)+forma(m.a,A&&A.k)+'<span class="sgo">Serie i prawda o nich ›</span></summary>'+
       blok(m.h,H,true)+blok(m.a,A,false)+
