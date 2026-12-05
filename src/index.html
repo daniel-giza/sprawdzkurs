@@ -462,7 +462,7 @@ document.querySelector('label[for=pit]').textContent='Podatek od wygranej > '+PR
 document.querySelectorAll('[data-tx]').forEach(e=>e.textContent=pc(PODATEK.stawka));
 function payout(s,od,b){const tx=b?txb(b):+$('tx').value,pit=+$('pit').value,g=s*(1-tx)*od;return g>PODATEK.prog?g*(1-pit):g}
 function calc(){
-  const s=+$('st').value||0, od=+$('od').value||0, tx=+$('tx').value, pit=+$('pit').value;
+  const s=+$('st').value||0, oe=$('od'), od=(oe.dataset.raw&&(+oe.dataset.raw).toFixed(2)===oe.value?+oe.dataset.raw:+oe.value)||0, tx=+$('tx').value, pit=+$('pit').value;
   const base=s*(1-tx), gross=base*od, pitAmt=gross>PODATEK.prog?gross*pit:0, net=gross-pitAmt, eff=s>0?net/s:0;
   $('net').textContent=zl(net);
   $('brk').innerHTML='Podatek od stawki <b>'+zl(s*tx)+'</b> · w grze <b>'+zl(base)+'</b><br>'+
@@ -558,7 +558,7 @@ function renderSlip(){
   box.querySelectorAll('[data-dod]').forEach(e=>e.onchange=()=>{if(e.checked)dod[e.dataset.dod]=1;else delete dod[e.dataset.dod];save('cm-dod',dod);calc()});
   box.querySelectorAll('[data-btx]').forEach(e=>e.onchange=()=>{save('cm-btx',e.checked);promo();render()});
   $('howk').onclick=()=>{const p=$('howp');p.hidden=!p.hidden;$('howk').setAttribute('aria-expanded',String(!p.hidden))};
-  if(hi&&$('od').value!==ok[0].k.toFixed(2)){$('od').value=ok[0].k.toFixed(2);calc();return}
+  if(hi&&($('od').value!==ok[0].k.toFixed(2)||$('od').dataset.raw!==String(ok[0].k))){$('od').value=ok[0].k.toFixed(2);$('od').dataset.raw=String(ok[0].k);calc();return}
   bar.innerHTML='<span>Twój kupon: '+zd(slip.length)+(hi?' · najlepiej wypłaci <b>'+BK[ok[0].b]+'</b>':'')+'</span><b>'+(hi?zl(whi):'zobacz')+' ▲</b>';
 }
 
@@ -637,19 +637,22 @@ $('clrslip').onclick=()=>{slip=[];extra=[];dod={};save('cm-dod',dod);xb=null;sav
 const nrm=x=>String(x).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'');
 const toks=x=>nrm(x).split(/[^a-z0-9]+/).filter(Boolean);
 const ttok=n=>toks(n).filter(t=>t.length>=3);
+/* Polskie nazwy miast z kuponów (STS, Fortuna, Superbet) → nazwy w danych */
+const ALS={lipsk:['leipzig'],kolonia:['cologne','koln'],monachium:['munich','munchen','bayern'],mediolan:['milan','inter'],rzym:['roma'],turyn:['torino','juventus'],neapol:['napoli'],madryt:['madrid'],sewilla:['sevilla','seville'],walencja:['valencia'],londyn:['london'],marsylia:['marseille'],genua:['genoa'],florencja:['fiorentina'],wolfsburg:['wolfsburg'],moguncja:['mainz'],brema:['bremen','werder'],stuttgart:['stuttgart'],augsburg:['augsburg'],frankfurt:['frankfurt','eintracht'],berlin:['berlin','union'],kilonia:['kiel']};
+const ltoks=x=>{const t=toks(x);return t.concat(...t.map(w=>ALS[w]||[]))};
 const upc=()=>DATA?DATA.mecze.filter(m=>new Date(m.t)>Date.now()-2*36e5).slice().sort((a,b)=>new Date(a.t)-new Date(b.t)):[];
 const best=(m,o)=>{let v=0;for(const b of BKS){const k=m.k[o+'|'+b];if(k>v)v=k}return v};
 const tsc=(lt,name)=>{const tt=ttok(name);let n=0;for(const t of tt)if(lt.some(w=>w===t||(t.length>=5&&w.length>=5&&(w.startsWith(t.slice(0,5))))))n++;return {n,all:tt.length&&n===tt.length}};
 /* Dwie drużyny w linii („A - B”, „A vs B”): obie muszą pasować do jednego meczu. Jedna drużyna: tylko pełna nazwa i tylko jeden pasujący mecz. */
 const twoSided=line=>/[a-ząćęłńóśźż.]\s*(-|–|—|vs\.?)\s*[a-ząćęłńóśźż]/i.test(line);
-function findMatch(line){const lt=toks(line),two=twoSided(line);let bm=null,bs=0,singles=[];
+function findMatch(line){const lt=ltoks(line),two=twoSided(line);let bm=null,bs=0,singles=[];
   for(const m of upc()){const h=tsc(lt,m.h),a=tsc(lt,m.a);
     if(h.n&&a.n){const sc=10+h.n+a.n;if(sc>bs){bs=sc;bm=m}}
     else if(!two&&(h.all||a.all))singles.push(m)}
   if(bm)return bm;
   return singles.length===1?singles[0]:null}
 /* Mecze, do których linia pasuje choć jedną drużyną (do komunikatu o błędzie) */
-const nearMatches=line=>{const lt=toks(line);return upc().filter(m=>tsc(lt,m.h).n||tsc(lt,m.a).n)};
+const nearMatches=line=>{const lt=ltoks(line);return upc().filter(m=>tsc(lt,m.h).n||tsc(lt,m.a).n)};
 function addPick(m,o){const id=mid(m),i=slip.findIndex(x=>x.id===id);if(i>=0)slip[i].o=o;else slip.push({id,o});save('cm-slip',slip)}
 function typOf(line,m){const c=nrm(line).replace(/\d{1,2}[.:]\d{2}([.:]\d{2,4})?/g,' ').replace(/\d+[.,]\d+/g,' ');
   if(/(^|[^a-z0-9])(1x|x2|12)([^a-z0-9]|$)/.test(c))return 'DC';
@@ -726,7 +729,7 @@ function prepImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(
 /* Czyszczenie OCR: ikony przed nazwą meczu i krzyżyk „usuń” na końcu linii (czytane jako x/X), linie z datą i „Mecz” pomijamy */
 function ocrClean(t){return t.split(/\n/).map(l=>l.replace(/[|©®™•►▼▲✓✔×«»]/g,' ').replace(/\s+/g,' ').trim()).map(l=>{
     if(/[a-ząćęłńóśźż]{3}.*\s[-–—]/i.test(l)||/[-–—]\s*[xX]?$/.test(l)){l=l.replace(/\s+[xX]$/,'').replace(/^(?:\S{1,2}\s+|[^\p{L}\s]+\s*)+(?=\p{L}{3})/u,'')}
-    return l}).filter(l=>l&&!/^(piłka nożna|pilka nozna|kupon|ako|stawka|kurs całkowity|możliwa wygrana)\b/i.test(l)&&!/^(dzisiaj|dziś|jutro|mecz|wynik meczu|\d{1,2}[.:/]\d{2}([.:/]\d{2,4})?(,?\s*\d{1,2}:\d{2})?)$/i.test(l)&&!/^(dzisiaj|dziś|jutro|pon|wt|śr|czw|pt|sob|niedz?)[a-ząćęłńóśźż.]*,?\s*\d{1,2}[:.]\d{2}$/i.test(l)).join('\n')}
+    return l}).filter(l=>l&&!(/kupon|cashout/i.test(l)&&!/\s[-–—]\s/.test(l))&&!/^(piłka nożna|pilka nozna|kupon|ako|stawka|kurs całkowity|możliwa wygrana)\b/i.test(l)&&!/^(dzisiaj|dziś|jutro|mecz|wynik meczu|\d{1,2}[.:/]\d{2}([.:/]\d{2,4})?(,?\s*\d{1,2}:\d{2})?)$/i.test(l)&&!/^(dzisiaj|dziś|jutro|pon|wt|śr|czw|pt|sob|niedz?)[a-ząćęłńóśźż.]*,?\s*\d{1,2}[:.]\d{2}$/i.test(l)).join('\n')}
 /* Aplikacje, które piszą gospodarza i gościa w osobnych liniach: łączymy dwie linie, jeśli razem dają mecz z naszej listy */
 function ocrPairs(t){const L=t.split('\n'),out=[];for(let i=0;i<L.length;i++){const a=L[i],b=L[i+1];
   if(b&&!/[-–—\d]/.test(a)&&!/[-–—\d]/.test(b)&&findMatch(a+' - '+b)){out.push(a+' - '+b);i++}else out.push(a)}return out.join('\n')}
@@ -736,6 +739,7 @@ async function readShot(file){const info=$('shoti');
     if(!ocrW)ocrW=await Tesseract.createWorker('pol',1,{workerPath:'/ocr/worker.min.js',corePath:'/ocr/',langPath:'/ocr/',gzip:true});
     const r=await ocrW.recognize(await prepImg(file));
     const txt=ocrPairs(ocrClean(r.data.text));
+    const sm=r.data.text.match(/stawka[\s\S]{0,80}?(\d{1,6}[,.]\d{2})\s*z[łl]/i);if(sm){const v=parseFloat(sm[1].replace(',','.'));if(v>0){$('st').value=String(v);$('st').dispatchEvent(new Event('input',{bubbles:true}))}}
     $('ptxt').value=txt;info.textContent='Odczytałem zrzut. Wynik dopasowania niżej. Jeśli czegoś nie rozpoznałem, popraw tekst w polu i kliknij „Dopasuj”.';
     $('pgo').onclick();
   }catch(e){info.textContent='Nie udało się odczytać zrzutu. Spróbuj wyraźniejszego zrzutu albo wklej tekst kuponu.'}}
