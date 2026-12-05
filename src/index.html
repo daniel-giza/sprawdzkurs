@@ -101,7 +101,9 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .mi .vs{font-weight:700;font-size:16px;line-height:1.3;margin-top:2px}
 .mi .vs i{font-style:normal;font-weight:500;color:var(--mut);margin:0 4px}
 .ob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.ob2{grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:17px;grid-column:2}.ob2 .obl{position:absolute;top:0;left:2px;font-size:11.5px;font-weight:700;color:#64748b}.odd2{min-height:56px;align-items:center;justify-content:center;gap:2px}.odd2 .t2{font-size:11.5px;font-weight:700;color:#475569;white-space:nowrap}.odd2 .k{font-size:15px;margin:0}.odd2 .bx2{display:flex;gap:3px;align-items:center;justify-content:center;min-height:13px}.odd2 .bx2 i{font-style:normal;font-size:10.5px;color:var(--g);font-weight:700}
+.ob2{grid-template-columns:repeat(4,minmax(0,1fr));position:relative;padding-top:17px;grid-column:2}.ob2 .obl{position:absolute;top:0;left:2px;font-size:11.5px;font-weight:700;color:#64748b}.more{grid-column:1/-1}.mbt{border:0;background:none;color:var(--b);font-weight:700;font-size:14px;padding:4px 0;cursor:pointer}.mgl{margin:10px 0 4px;font-size:12px;font-weight:700;color:#64748b}.ob3{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.ob3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.odd2{min-height:56px;align-items:center;justify-content:center;gap:2px}.odd2 .t2{font-size:11.5px;font-weight:700;color:#475569;white-space:nowrap}.odd2 .k{font-size:15px;margin:0}.odd2 .bx2{display:flex;gap:3px;align-items:center;justify-content:center;min-height:13px}.odd2 .bx2 i{font-style:normal;font-size:10.5px;color:var(--g);font-weight:700}
 .pr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;margin:8px 0 0;font-size:12.5px;color:#64748b}
 .pr .pb{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#e2e8f0}.pr .pb i{display:block;height:100%}.pr .p0{background:#334155}.pr .p1{background:#94a3b8}.pr .p2{background:#64748b}
 .pr .pv{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;color:#334155;font-variant-numeric:tabular-nums}.pr .pv b{color:#0f172a}
@@ -381,9 +383,17 @@ const zl=v=>n2(v)+' zł';
 const pct=v=>(v*100).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 /* Rynki dodatkowe (5.12): O/U 2,5 i obie strzelą. Kody O/U/T/N nie kolidują z 1/X/2, kursy w m.r */
 const XM=['O','U','T','N'],XL={O:'Powyżej 2,5 gola',U:'Poniżej 2,5 gola',T:'Obie strzelą: tak',N:'Obie strzelą: nie'},XS={O:'Powyżej 2,5',U:'Poniżej 2,5',T:'Obie: tak',N:'Obie: nie'};
+/* Więcej rynków (5.12): podwójna szansa, linie goli, gole drużyn */
+const LN={'05':'0,5','15':'1,5','35':'3,5','45':'4,5'};
+const MG=[['Podwójna szansa',['1X','12','X2']],['Liczba goli w meczu',['O05','U05','O15','U15','O35','U35','O45','U45']],['Gole gospodarza',['HO05','HU05','HO15','HU15']],['Gole gościa',['AO05','AU05','AO15','AU15']]];
+for(const c of ['1X','12','X2']){XS[c]=c;XL[c]='Podwójna szansa '+c}
+for(const l in LN){XS['O'+l]='Pow. '+LN[l];XS['U'+l]='Pon. '+LN[l];XL['O'+l]='Powyżej '+LN[l]+' gola';XL['U'+l]='Poniżej '+LN[l]+' gola'}
+for(const t of ['H','A'])for(const l of ['05','15']){const w=t==='H'?'Gospodarz':'Gość';XS[t+'O'+l]=w+' pow. '+LN[l];XS[t+'U'+l]=w+' pon. '+LN[l];XL[t+'O'+l]=w+': powyżej '+LN[l]+' gola';XL[t+'U'+l]=w+': poniżej '+LN[l]+' gola'}
 const kv=(m,o,b)=>m.k[o+'|'+b]||(m.r||{})[o+'|'+b];
 const lab=o=>XS[o]||o;
-const hit=(o,r)=>o==='O'?r.h+r.a>2:o==='U'?r.h+r.a<3:o==='T'?r.h>0&&r.a>0:o==='N'?!(r.h>0&&r.a>0):r.r===o;
+const hit=(o,r)=>{const g=r.h+r.a,mm=o.match(/^([HA]?)([OU])(\d)5$/);if(mm){const n=mm[1]==='H'?r.h:mm[1]==='A'?r.a:g,v=+mm[3]+0.5;return mm[2]==='O'?n>v:n<v}
+  if(o==='1X')return r.h>=r.a;if(o==='12')return r.h!==r.a;if(o==='X2')return r.a>=r.h;return hit0(o,r)};
+const hit0=(o,r)=>o==='O'?r.h+r.a>2:o==='U'?r.h+r.a<3:o==='T'?r.h>0&&r.a>0:o==='N'?!(r.h>0&&r.a>0):r.r===o;
 /* Wszystkie godziny i daty zawsze w czasie polskim, niezależnie od strefy przeglądarki */
 const TZ='Europe/Warsaw';
 const tm=s=>new Date(s).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ});
@@ -402,7 +412,7 @@ let slip=load('cm-slip',[]);let xb=null,dod=load('cm-dod',{});let addOpen=false;
 let extra=load('cm-extra',[]);
 let where=load('cm-where','');
 const st=load('cm-flt',{sort:'t',mingap:'0',kmin:'',kmax:''});
-const open=new Set();
+const open=new Set(),open2=new Set();
 const mid=m=>m.t+'|'+m.h+'|'+m.a;
 
 $('mybk').querySelectorAll('.tick').forEach(e=>e.remove());
@@ -542,6 +552,10 @@ function render(){
       return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="hd"><span class="ty">'+x.o+'</span><span class="bk">'+(x.hi?whoH:'')+'</span></span><span class="k">'+(x.hi?n2(x.hi):'–')+'</span>'+(sig?'<span class="gp">+'+pct(mg)+' vs najgorsza</span>':'')+'</button>'}).join('');
     const rr=m.r||{},x2=XM.map(o=>{const all=BKS.map(b=>({b,k:rr[o+'|'+b]})).filter(r=>r.k&&books.includes(r.b));if(!all.length)return '';const hi=Math.max(...all.map(r=>r.k)),lo=Math.min(...all.map(r=>r.k)),wb=all.filter(r=>r.k===hi).map(r=>r.b),on=slip.some(s=>s.id===id&&s.o===o);
       return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+XS[o]+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length>2?'':wb.map(bkb).join(''))+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span></button>'}).join('');
+    const btn2=(o,lbl)=>{const all=BKS.map(b=>({b,k:rr[o+'|'+b]})).filter(r=>r.k&&books.includes(r.b));if(!all.length)return '';const hi=Math.max(...all.map(r=>r.k)),lo=Math.min(...all.map(r=>r.k)),wb=all.filter(r=>r.k===hi).map(r=>r.b),on=slip.some(s=>s.id===id&&s.o===o);
+      return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+lbl+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length>2?'':wb.map(bkb).join(''))+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span></button>'};
+    const mOpen=open2.has(id),nMore=MG.reduce((a,g)=>a+g[1].filter(o=>BKS.some(b=>rr[o+'|'+b])).length,0);
+    const more=nMore?'<div class="more"><button type="button" class="mbt" data-more="'+esc(id)+'" aria-expanded="'+mOpen+'">'+(mOpen?'Zwiń rynki':'Więcej rynków ('+nMore+') ›')+'</button>'+(mOpen?MG.map(g=>{const bs=g[1].map(o=>btn2(o,XS[o].replace(/^(Gospodarz|Gość) /,''))).join('');return bs?'<p class="mgl">'+g[0]+'</p><div class="ob ob3">'+bs+'</div>':''}).join(''):'')+'</div>':'';
     const ob2=x2?'<div class="ob ob2"><span class="obl">Gole (linia 2,5) i obie strzelą</span>'+x2+'</div>':'';
     const fb=BKS.filter(b=>OUT.every(o=>m.k[o+'|'+b]));let pr='';
     if(fb.length){const f=OUT.map(o=>fb.reduce((a,b)=>a+(1/m.k[o+'|'+b])/OUT.reduce((t,q)=>t+1/m.k[q+'|'+b],0),0)/fb.length);
@@ -555,7 +569,7 @@ function render(){
         return '<td class="'+(best?'best':'')+(mine?'':' off')+'">'+n2(r.k)+mv+'</td>'}).join('')+'</tr>').join('')+'</table><p>▲▼ ruch kursu w ostatnich godzinach. Zielony = najwyższy kurs, czyli najwyższa wypłata po podatku.</p></div>':'';
     const dd=new Date(m.t),wd=dd.toLocaleDateString('pl-PL',{weekday:'long',timeZone:TZ});
     const html='<article class="m"><div class="mi"><div class="lg">'+esc(m.l)+' · '+esc(wd.charAt(0).toUpperCase()+wd.slice(1))+' '+esc(tm(m.t))+'</div><div class="vs">'+esc(m.h)+'<i>vs</i>'+esc(m.a)+'</div></div>'+
-      '<div class="ob">'+btns+'</div>'+pr+ob2+
+      '<div class="ob">'+btns+'</div>'+pr+ob2+more+
       '<div class="meta"><span>Klik = dodaj do kuponu</span><button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':'3 bukmacherów · 12% podatku policzony ›')+'</button></div>'+tbl+'</article>';
     return {m,mg,anyIn,html};
   }).filter(r=>r.anyIn&&r.mg>=mingap);
@@ -575,6 +589,7 @@ function render(){
     save('cm-slip',slip);render();toast(slip.some(x=>x.id===id&&x.o===o)?'Dodano do kuponu · w kuponie: <b>'+zd(slip.length)+'</b>':'Usunięto z kuponu · w kuponie: <b>'+zd(slip.length)+'</b>');
     if(!was&&slip.length===1&&innerWidth<=980&&!sessionStorage.getItem('sk-auto')){try{sessionStorage.setItem('sk-auto','1')}catch(e){}sheet(true)}
   });
+  $('list').querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const id=b.dataset.more;open2.has(id)?open2.delete(id):open2.add(id);render()});
   $('list').querySelectorAll('[data-cmp]').forEach(b=>b.onclick=()=>{const id=b.dataset.cmp;open.has(id)?open.delete(id):open.add(id);render()});
   hook();
   renderSlip();
