@@ -163,7 +163,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
    <label class="fi"><span>Do dnia</span><input type="date" id="fdo"></label>
    <label class="fi"><span>Drużyna</span><input id="fq" placeholder="np. Legia, Arsenal" autocomplete="off"></label>
    <label class="fi"><span>Typ do filtra kursu</span><select id="fo"><option value="">dowolny (1, X lub 2)</option><option value="1">1 – gospodarze</option><option value="X">X – remis</option><option value="2">2 – goście</option><optgroup label="Inne rynki"><option value="O">Powyżej 2,5 gola</option><option value="U">Poniżej 2,5 gola</option><option value="T">Obie strzelą: tak</option><option value="N">Obie strzelą: nie</option><option value="1X">Podwójna szansa 1X</option><option value="X2">Podwójna szansa X2</option><option value="12">Podwójna szansa 12</option></optgroup></select></label>
-   <div class="fi"><span>Najlepszy kurs: od → do</span><div class="ft2"><input id="fk0" inputmode="decimal" placeholder="od 1,01"><input id="fk1" inputmode="decimal" placeholder="do 50"></div></div>
+   <label class="fi"><span>Filtruj według</span><select id="fm"><option value="nom">kursu u bukmachera</option><option value="net" selected>kursu po 12% podatku</option><option value="pay">wypłaty ze stawki po podatku</option></select></label><div class="fi" id="fsw" hidden><span>Stawka (zł)</span><input id="fst" inputmode="decimal" value="10"></div><div class="fi"><span id="fkl">Kurs po podatku: od → do</span><div class="ft2"><input id="fk0" inputmode="decimal" placeholder="od 1,01"><input id="fk1" inputmode="decimal" placeholder="do 50"></div></div>
    <label class="fi"><span>Sortuj</span><select id="fs"><option value="t">najbliższe najpierw</option><option value="r">największa różnica między bukmacherami</option><option value="m">najniższa marża rynku</option></select></label>
   </div>
   <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p>
@@ -414,7 +414,7 @@ function prep(m){m.o={};for(const o of OS.concat(MC))m.o[o]=odds(m,o);m.nm=MC.fi
 function render(){
   const d0=$('fod').value,d1=$('fdo').value,q=nrm($('fq').value.trim()),fo=$('fo').value,k0=num($('fk0').value),k1=num($('fk1').value),now=Date.now();
   let r=M.filter(m=>new Date(m.t)>now-105*6e4&&(!LG.size||LG.has(m.l))&&(!d0||ymd(new Date(m.t))>=d0)&&(!d1||ymd(new Date(m.t))<=d1)&&(!q||nrm(m.h+' '+m.a).includes(q)));
-  if(k0!=null||k1!=null)r=r.filter(m=>(fo?[fo]:OS).some(o=>{const b=(m.o[o]||[])[0];return b&&(k0==null||b.k>=k0)&&(k1==null||b.k<=k1)}));
+  if(k0!=null||k1!=null){const md=$('fm').value,st=num($('fst').value)||10,val=k=>md==='nom'?k:md==='net'?k*(1-TX):gr(st*(1-TX)*k);r=r.filter(m=>(fo?[fo]:OS).some(o=>{const b=(m.o[o]||[])[0];if(!b)return false;const v=val(b.k);return (k0==null||v>=k0-1e-9)&&(k1==null||v<=k1+1e-9)}))}
   const s=$('fs').value;r.sort(s==='r'?(a,b)=>b.rd-a.rd:s==='m'?(a,b)=>(a.mar??9)-(b.mar??9):(a,b)=>new Date(a.t)-new Date(b.t));
   $('fcnt').textContent=r.length?('Znalezione mecze: '+r.length+(r.length>150?' (pokazuję 150 pierwszych, zawęź filtr)':'')):'Brak nadchodzących meczów dla tego filtra.';
   const inS=(m,o)=>slip.some(x=>x.id===mid(m)&&x.o===o);
@@ -465,7 +465,8 @@ function hist(m){const F=$('form');if(!F)return;const avg=o=>{const a=m.o[o];ret
   for(const[o,p]of[['1','k1'],['X','kx'],['2','k2']]){const v=avg(o);set(p+'od',v&&v*.92);set(p+'do',v&&v*1.08)}
   if(F.od){const d=new Date();d.setFullYear(d.getFullYear()-10);F.od.value=ymd(d)}if(F.do)F.do.value='';
   F.dispatchEvent(new Event('input'));$('hist').open=true;F.requestSubmit();$('hist').scrollIntoView({behavior:'smooth',block:'start'})}
-['fod','fdo','fq','fo','fk0','fk1','fs'].forEach(id=>$(id).addEventListener('input',render));
+['fod','fdo','fq','fo','fk0','fk1','fs','fm','fst'].forEach(id=>$(id).addEventListener('input',render));
+const fml=()=>{const md=$('fm').value;$('fsw').hidden=md!=='pay';$('fkl').textContent=md==='nom'?'Kurs u bukmachera: od → do':md==='net'?'Kurs po podatku: od → do':'Wypłata po podatku (zł): od → do';$('fk0').placeholder=md==='pay'?'od 20':'od 1,01';$('fk1').placeholder=md==='pay'?'do 500':'do 50'};$('fm').addEventListener('input',fml);fml();
 const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
 fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{
   TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;if(d.podatek){if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
@@ -476,6 +477,6 @@ fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'applicat
 if(location.search)$('hist').open=true;
 })();
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205154057',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205160705',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
