@@ -68,7 +68,7 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visi
 .seg{display:flex;background:#e2e8f0;border-radius:12px;padding:3px;gap:2px}
 .seg{flex-wrap:wrap;min-width:0;flex:1 1 auto}.seg button{flex-shrink:0}.seg button[aria-pressed=true]:not([data-l=all])::before{content:'✓ ';color:var(--g)}
 .odd .nt{display:block;font-size:10px;font-weight:600;color:#047857;line-height:1.1;margin-top:1px}
-.lg .ga{color:var(--mut);font-weight:500}.pw .ag{font-weight:400;color:var(--mut)}.pw .ag.old{color:#b45309;font-weight:700}.ptg{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;color:var(--mut);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 10px;margin:6px 0}.ptg input{margin-top:2px;flex-shrink:0}.lg .ga.old{color:#b45309}
+.lg .ga{color:var(--mut);font-weight:500}.shotb{display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 4px;font-weight:700}.shoti{font-size:12.5px;color:var(--mut);margin:0 0 8px}.pw .ag{font-weight:400;color:var(--mut)}.pw .ag.old{color:#b45309;font-weight:700}.ptg{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;color:var(--mut);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 10px;margin:6px 0}.ptg input{margin-top:2px;flex-shrink:0}.lg .ga.old{color:#b45309}
 .seg button{border:0;background:none;font-size:14px;font-weight:600;min-height:36px;padding:4px 14px;border-radius:9px;cursor:pointer;color:var(--mut);white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .fbtn{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:12px;min-height:42px;padding:4px 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -330,7 +330,9 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
    <div id="qres" class="qres" hidden></div>
    <label class="lb keep" for="where" style="margin-top:10px">Gdzie masz ten kupon?</label>
    <select id="where" class="keep"><option value="">Nie podam</option></select>
-   <details class="paste" id="paste"><summary>Wklej cały kupon</summary>
+   <details class="paste" id="paste"><summary>Wklej cały kupon albo zrzut ekranu</summary>
+    <label class="pbtn shotb" for="shot">📷 Wczytaj zrzut ekranu kuponu</label><input type="file" id="shot" accept="image/*" hidden>
+    <p class="shoti" id="shoti">Zrzut odczytujemy w Twojej przeglądarce. Nie wysyłamy go nigdzie.</p>
     <textarea id="ptxt" rows="5" placeholder="Wklej tekst kuponu skopiowany od bukmachera, np.&#10;Legia Warszawa - GKS Katowice 1&#10;Lech Poznań - Motor Lublin X"></textarea>
     <button type="button" id="pgo" class="pbtn">Dopasuj do naszych kursów</button>
     <div id="pres" class="pres" aria-live="polite"></div>
@@ -692,7 +694,7 @@ const scope=()=>{const bs=new Set(),ls=new Set();for(const m of DATA.mecze){ls.a
 $('q').addEventListener('input',qsearch);
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
 $('pgo').onclick=()=>{if(!DATA)return;
-  const L=$('ptxt').value.split(/\r?\n|[;,]\s+(?=[^\d\s])/).map(x=>x.trim()).filter(Boolean);
+  const L=$('ptxt').value.replace(/\s*[-–—]\s*\r?\n\s*/g,' - ').split(/\r?\n|[;,]\s+(?=[^\d\s])/).map(x=>x.trim()).filter(Boolean);
   let ok=0;const miss=[],bad=[],used=new Set();
   for(let i=0;i<L.length;i++){if(used.has(i))continue;const m=findMatch(L[i]);
     const ev=/\S\s*(-|–|—|vs\.?|:)\s*\S/i.test(L[i])&&/[a-ząćęłńóśźż]{3}/i.test(L[i]);
@@ -712,6 +714,32 @@ $('pgo').onclick=()=>{if(!DATA)return;
   const li=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   $('pres').innerHTML=(ok||miss.length||bad.length)?'<p>Dopasowałem '+zd(ok)+' do naszych kursów.</p>'+(bad.length?'<p><b>Nie rozpoznałem '+(bad.length===1?'zdarzenia':'zdarzeń')+'</b> (nie liczę '+(bad.length===1?'go':'ich')+'):</p>'+li(bad):'')+(miss.length?'<p><b>Tych meczów nie mamy</b> (dopisane jako „brak kursów”):</p>'+li(miss)+'<p>'+scope()+'</p>':''):'<p>Nie znalazłem tu meczów. Wklej po jednym zdarzeniu w linii, np. „Legia - GKS 1”.</p>';
   if(ok)$('ptxt').value='';render()};
+/* Zrzut kuponu (5.12, Daniel): OCR w przeglądarce (tesseract.js z naszego serwera, /ocr/), obraz nie opuszcza urządzenia.
+   Przygotowanie: skala szarości, odwrócenie ciemnego tła (aplikacje bukmacherów), powiększenie małych zrzutów. Tekst trafia do zwykłego dopasowania. */
+let ocrW=null;
+const ldScript=u=>new Promise((ok,no)=>{if(window.Tesseract)return ok();const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)});
+function prepImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(3,Math.max(1,1400/im.width)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let sum=0;
+  for(let i=0;i<a.length;i+=4){const g=0.299*a[i]+0.587*a[i+1]+0.114*a[i+2];a[i]=a[i+1]=a[i+2]=g;sum+=g}
+  if(sum/(a.length/4)<128)for(let i=0;i<a.length;i+=4){a[i]=a[i+1]=a[i+2]=255-a[i]}
+  x.putImageData(d,0,0);URL.revokeObjectURL(u);c.toBlob(ok,'image/png')};im.onerror=no;im.src=u})}
+/* Czyszczenie OCR: ikony przed nazwą meczu i krzyżyk „usuń” na końcu linii (czytane jako x/X), linie z datą i „Mecz” pomijamy */
+function ocrClean(t){return t.split(/\n/).map(l=>l.replace(/[|©®™•►▼▲✓✔×«»]/g,' ').replace(/\s+/g,' ').trim()).map(l=>{
+    if(/[a-ząćęłńóśźż]{3}.*\s[-–—]/i.test(l)||/[-–—]\s*[xX]?$/.test(l)){l=l.replace(/\s+[xX]$/,'').replace(/^(?:\S{1,2}\s+|[^\p{L}\s]+\s*)+(?=\p{L}{3})/u,'')}
+    return l}).filter(l=>l&&!/^(piłka nożna|pilka nozna|kupon|ako|stawka|kurs całkowity|możliwa wygrana)\b/i.test(l)&&!/^(dzisiaj|dziś|jutro|mecz|wynik meczu|\d{1,2}[.:/]\d{2}([.:/]\d{2,4})?(,?\s*\d{1,2}:\d{2})?)$/i.test(l)&&!/^(dzisiaj|dziś|jutro|pon|wt|śr|czw|pt|sob|niedz?)[a-ząćęłńóśźż.]*,?\s*\d{1,2}[:.]\d{2}$/i.test(l)).join('\n')}
+/* Aplikacje, które piszą gospodarza i gościa w osobnych liniach: łączymy dwie linie, jeśli razem dają mecz z naszej listy */
+function ocrPairs(t){const L=t.split('\n'),out=[];for(let i=0;i<L.length;i++){const a=L[i],b=L[i+1];
+  if(b&&!/[-–—\d]/.test(a)&&!/[-–—\d]/.test(b)&&findMatch(a+' - '+b)){out.push(a+' - '+b);i++}else out.push(a)}return out.join('\n')}
+async function readShot(file){const info=$('shoti');
+  try{info.textContent=ocrW?'Czytam zrzut…':'Czytam zrzut… Za pierwszym razem pobieramy czytnik tekstu (ok. 7 MB), potem działa szybciej.';
+    await ldScript('/ocr/tesseract.min.js');
+    if(!ocrW)ocrW=await Tesseract.createWorker('pol',1,{workerPath:'/ocr/worker.min.js',corePath:'/ocr/',langPath:'/ocr/',gzip:true});
+    const r=await ocrW.recognize(await prepImg(file));
+    const txt=ocrPairs(ocrClean(r.data.text));
+    $('ptxt').value=txt;info.textContent='Odczytałem zrzut. Wynik dopasowania niżej. Jeśli czegoś nie rozpoznałem, popraw tekst w polu i kliknij „Dopasuj”.';
+    $('pgo').onclick();
+  }catch(e){info.textContent='Nie udało się odczytać zrzutu. Spróbuj wyraźniejszego zrzutu albo wklej tekst kuponu.'}}
+$('shot').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)readShot(f);e.target.value=''});
 ['st','od','tx','pit'].forEach(id=>$(id).addEventListener('input',calc));
 document.querySelectorAll('.qs [data-q]').forEach(b=>b.onclick=()=>{$('st').value=b.dataset.q;calc()});
 $('calc').addEventListener('submit',e=>e.preventDefault());
