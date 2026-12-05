@@ -126,6 +126,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .odd[aria-pressed=true] .k{color:var(--y)}.odd[aria-pressed=true] .gp{color:#86efac}
 .odd:disabled{cursor:default;opacity:.5}
 .meta>*{white-space:nowrap}
+.meta .ana{font-weight:700;color:var(--b);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px;font-size:12.5px;color:var(--mut)}
 .cmp{border:0;background:none;color:var(--b);font-size:12.5px;font-weight:600;cursor:pointer;min-height:32px;padding:0}
 .tbl{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
@@ -369,11 +370,12 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <p class="note"><span class="rg">18+. Hazard może uzależniać.</span> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Ta strona nie przyjmuje zakładów i nie daje typów. Pokazuje tylko, ile realnie wypłaca każdy kurs. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
   <p class="note">SprawdźKurs porównuje kursy STS, Fortuny, Superbetu, Betclic i Betfanu. Kursy odświeżamy automatycznie, przed meczem nawet co kilka minut (ligi zagraniczne u STS, Fortuny i Superbetu rzadziej, godzina kursów przy meczu). Wszystkich bukmacherów porównujemy domyślnie na tych samych zasadach, z podatkiem 12%. Promocję Betclic „bez podatku” można włączyć w kuponie. Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu. Serwis nie ma współpracy afiliacyjnej z żadnym bukmacherem.</p>
   <p class="note" id="stamp"></p>
-  <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
+  <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a> · <a href="/serie.html">Serie i prawda o nich</a> · <a href="/wyszukiwarka.html">Wyszukiwarka zaawansowana</a></p>
  </div>
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
+<script src="/serie.js"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -603,8 +605,8 @@ function render(){
         return '<td class="'+(best?'best':'')+(mine?'':' off')+'">'+n2(r.k)+mv+'</td>'}).join('')+'</tr>').join('')+'</table><p>▲▼ ruch kursu w ostatnich godzinach. Zielony = najwyższa wypłata po podatku'+(BKS.some(b=>txb(b)===0)&&+$('tx').value>0?' (Betclic bez podatku od stawki, więc niższy kurs może wypłacić więcej)':'')+'.</p></div>':'';
     const dd=new Date(m.t),wd=dd.toLocaleDateString('pl-PL',{weekday:'long',timeZone:TZ});
     const html='<article class="m"><div class="mi"><div class="lg">'+esc(m.l)+' · '+esc(wd.charAt(0).toUpperCase()+wd.slice(1))+' '+esc(tm(m.t))+(m.g?'<span class="ga'+(Date.now()-new Date(m.g)>3*36e5?' old':'')+'" title="Kursy STS, Fortuny i Superbetu dla lig zagranicznych pobieramy rzadziej: 2 h przed meczem co 30 min, w dniu meczu co godzinę, poza tym co 6 h. Betclic i Betfan co 5–30 min."> · kursy z '+esc(tm(m.g))+'</span>':'')+'</div><div class="vs">'+esc(m.h)+'<i>vs</i>'+esc(m.a)+'</div></div>'+
-      '<div class="ob">'+btns+'</div>'+more+
-      '<div class="meta"><span>Klik = dodaj do kuponu</span><button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':BKS.filter(b=>OUT.some(o=>m.k[o+'|'+b])).length+' bukmacherów · podatek policzony ›')+'</button></div>'+tbl+'</article>';
+      '<div class="ob">'+btns+'</div>'+more+(window.SER?window.SER.serie(m):'')+
+      '<div class="meta"><span>Klik = dodaj do kuponu</span>'+(m.f?'<a class="ana" href="/mecz.html?f='+encodeURIComponent(m.f)+'">Analiza meczu ›</a>':'')+'<button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':BKS.filter(b=>OUT.some(o=>m.k[o+'|'+b])).length+' bukmacherów · podatek policzony ›')+'</button></div>'+tbl+'</article>';
     return {m,mg,anyIn,html};
   }).filter(r=>r.anyIn&&r.mg>=mingap);
   if(st.sort==='g')rows.sort((a,b)=>b.mg-a.mg);
@@ -757,7 +759,7 @@ calc();
 const API='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/sk_dane',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
 function get(){return fetch(API,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('data.json').then(r=>r.json()))}
 function refresh(){get().then(d=>{
-  DATA=d;fixIds();
+  if(window.SER&&!DATA)window.SER.ready.then(()=>{if(DATA)render()});DATA=d;fixIds();
   $('stamp').textContent='Kursy z '+new Date(d.pobrano).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:TZ})+' · '+d.mecze.length+' meczów · STS, Fortuna, Superbet, Betclic, Betfan';
   upd();promo();
   render();
@@ -775,6 +777,6 @@ function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Mat
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205160705',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205163926',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B||sessionStorage.getItem('rl'+v))return;sessionStorage.setItem('rl'+v,'1');const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
