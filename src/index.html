@@ -295,13 +295,19 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .qleg{margin:4px 0 10px;font-size:14px;color:var(--mut);display:block;line-height:1.5}
 .qleg .qt{flex-basis:100%}
 .qlg2{display:block;margin-top:3px;font-size:13px}.qlg2 .g{color:#15803d}.qlg2 .r{color:#b91c1c;margin-right:4px}
+.dz{margin-top:22px;margin-bottom:6px}.dz h2{margin:0 0 10px;font-size:20px}
+.dzg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.dzt{grid-column:span 2;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.dzt:hover{border-color:#94a3b8}.dzt .ic{font-size:22px;line-height:1}.dzt b{font-size:16.5px}.dzt span:not(.ic){color:var(--mut)}
+.dzt.big{grid-column:span 3;font-size:14px;font-weight:400;line-height:1.4;margin:0;letter-spacing:normal;font-variant-numeric:normal;background:#0b1220;border-color:#0b1220;color:#fff}.dzt.big span:not(.ic){color:#cbd5e1}.dzt.big b{font-size:19px}.dzt em{margin-top:auto;padding-top:6px;font-style:normal;font-weight:800;color:var(--y)}
+@media(max-width:700px){.dzg{grid-template-columns:1fr}.dzt,.dzt.big{grid-column:auto}.dzt{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start}.dzt .ic{grid-row:span 2;margin-top:2px}.dzt.big em{grid-column:2}}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="in">
   <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><span class="tag">kursy legalnych bukmacherów po podatku</span>
-   <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open>Kalkulator</a><a href="/metoda.html">O metodzie</a></nav>
+   <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open>Kalkulator</a><a href="/wyszukiwarka.html">Wyszukiwarka</a><a href="/serie.html">Serie</a><a href="/metoda.html">O metodzie</a></nav>
    <span class="age" title="Tylko dla pełnoletnich">18+</span></div>
   <section class="hero" aria-live="polite">
     <h1 class="cth">Sprawdź, gdzie Twój kupon <span>wypłaci najwięcej</span></h1>
@@ -317,6 +323,17 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <div class="ctafix" id="ctafix" aria-hidden="true"><a class="f2" href="#mecze" tabindex="-1">Porównaj kursy ↓</a><a class="f1" href="#calc" data-open tabindex="-1">Sprawdź kupon</a></div>
  </div>
 </header>
+
+<section class="in dz" aria-labelledby="dzh">
+ <h2 id="dzh">Co możesz sprawdzić</h2>
+ <div class="dzg">
+  <a class="dzt big" href="#calc" data-open><span class="ic" aria-hidden="true">🧾</span><b>Porównywarka kuponu</b><span>Dodaj mecze albo wklej swój kupon. Zobaczysz, który bukmacher wypłaci za niego najwięcej po podatku.</span><em>Sprawdź kupon ›</em></a>
+  <a class="dzt big" href="/wyszukiwarka.html"><span class="ic" aria-hidden="true">🔎</span><b>Wyszukiwarka zaawansowana</b><span>Mecze po kursie, marży, lidze i serii drużyny, z historią z wielu sezonów.</span><em>Otwórz wyszukiwarkę ›</em></a>
+  <a class="dzt" href="/serie.html"><span class="ic" aria-hidden="true">📈</span><b>Serie drużyn</b><span>Serie przed najbliższymi meczami i jak często trwały dalej.</span></a>
+  <a class="dzt" href="#mecze"><span class="ic" aria-hidden="true">⚽</span><b>Analiza meczu</b><span>Kursy, ruch kursów, tabela, forma i H2H. Kliknij „Analiza meczu ›” przy meczu.</span></a>
+  <a class="dzt" href="/alerty.html"><span class="ic" aria-hidden="true">🔔</span><b>Obserwowane kursy</b><span>Znak, gdy kurs na Twoim meczu się zmieni. Bez konta.</span></a>
+ </div>
+</section>
 
 <div class="in main">
  <main id="mecze">
@@ -400,8 +417,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205192113"></script>
-<script src="/alerty.js?v=20261205192113"></script>
+<script src="/serie.js?v=20261205203318"></script>
+<script src="/alerty.js?v=20261205203318"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -812,7 +829,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205192113',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205203318',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
