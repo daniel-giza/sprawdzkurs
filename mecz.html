@@ -90,6 +90,9 @@ table.tb td.n,table.tb th.n{text-align:right}
 table.tb tr.me td{background:#fef9c3;font-weight:700}
 .fr{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 8px}
 .fw{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;font-weight:800;font-size:13px}
+.fr button.fw{border:0;cursor:pointer;padding:0;font-family:inherit}.frh{align-self:center;margin-left:4px;font-size:12px}
+.ftip{position:absolute;z-index:10;max-width:min(320px,calc(100vw - 16px));background:var(--nav);color:#fff;font-size:13px;line-height:1.4;border-radius:10px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.prz{margin:0 0 8px;font-size:14px}
 .fW{background:var(--g);color:#fff}.fR{background:#cbd5e1;color:var(--ink)}.fP{background:var(--r);color:#fff}
 .sts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 8px}
 .st{background:var(--soft);border-radius:10px;padding:6px 8px}
@@ -259,13 +262,34 @@ function serSection(){
 const res=(g,s)=>g>s?'W':g<s?'P':'R';
 function fstats(a){if(!a||!a.length)return null;const n=a.length;return{n,gz:a.reduce((s,x)=>s+x.g,0)/n,gs:a.reduce((s,x)=>s+x.s,0)/n,o25:a.filter(x=>x.g+x.s>2.5).length/n,btts:a.filter(x=>x.g>0&&x.s>0).length/n,w:a.filter(x=>x.g>x.s).length,r:a.filter(x=>x.g===x.s).length,p:a.filter(x=>x.g<x.s).length}}
 let FM={h:'all',a:'all'};
-function formCard(side){const nm=side==='h'?M.h:M.a,fo=X.forma||{},all=fo[side]||[],dom=side==='h'?(fo.hd||[]):(fo.aw||[]),mode=FM[side];
+const dn=(a,b)=>Math.round((Date.parse(String(a).slice(0,10))-Date.parse(String(b).slice(0,10)))/864e5);
+const dwk=d=>{const z=new Date(String(d).slice(0,10)+'T12:00:00');return ['nd','pn','wt','śr','cz','pt','sob'][z.getDay()]+' '+String(z.getDate()).padStart(2,'0')+'.'+String(z.getMonth()+1).padStart(2,'0')};
+const dni=n=>n===1?'1 dzień':n+' dni';
+function formCard(side){const nm=side==='h'?M.h:M.a,fo=X.forma||{},all11=fo[side]||[],mode=FM[side];
+  /* przerwa przed każdym meczem: różnica do poprzedniego meczu ligowego (lista ma 11 pozycji, pokazujemy 10) */
+  all11.forEach((x,i)=>{const p=all11[i+1];x.prz=p?dn(x.d,p.d):null});
+  const all=all11.slice(0,10),isDom=side==='h';
+  const dom=all11.filter(x=>x.dom===isDom).slice(0,5);
   const arr=mode==='all'?all:dom,st=fstats(arr),last5=arr.slice(0,5);
-  const segL=side==='h'?'u siebie':'na wyjeździe';
-  return '<section class="card" aria-label="Forma '+esc(nm)+'"><h2>'+esc(nm)+'</h2><div class="seg" role="group"><button type="button" data-fs="'+side+'" data-m="all" aria-pressed="'+(mode==='all')+'">Wszystkie</button><button type="button" data-fs="'+side+'" data-m="dom" aria-pressed="'+(mode==='dom')+'">Tylko '+segL+'</button></div>'+
-   (st?'<div class="fr" aria-label="Ostatnie mecze, od najnowszego">'+last5.map(x=>{const r=res(x.g,x.s);return '<span class="fw f'+r+'" title="'+esc(x.rywal)+' '+x.g+':'+x.s+'">'+r+'</span>'}).join('')+'</div>'+
+  const segL=isDom?'u siebie':'na wyjeździe';
+  const last=all11[0],teraz=last?dn(M.t,last.d):null;
+  const tip=x=>res(x.g,x.s)+' · '+dwk(x.d)+' · '+(x.dom?'u siebie':'na wyjeździe')+' · '+x.rywal+' '+x.g+':'+x.s+(x.prz!=null?' · '+dni(x.prz)+' przerwy':'');
+  return '<section class="card" aria-label="Forma '+esc(nm)+'"><h2>'+esc(nm)+'</h2>'+
+   (teraz!=null&&teraz>=0?'<p class="prz">Przerwa przed tym meczem: <b>'+dni(teraz)+'</b> <span class="mut">(od meczu z '+esc(last.rywal)+', '+esc(dwk(last.d))+'; liczone od poprzedniego meczu ligowego, bez pucharów)</span></p>':'')+
+   '<div class="seg" role="group"><button type="button" data-fs="'+side+'" data-m="all" aria-pressed="'+(mode==='all')+'">Wszystkie</button><button type="button" data-fs="'+side+'" data-m="dom" aria-pressed="'+(mode==='dom')+'">Tylko '+segL+'</button></div>'+
+   (st?'<div class="fr" aria-label="Ostatnie mecze, od najnowszego. Dotknij literki, żeby zobaczyć szczegóły.">'+last5.map(x=>{const r=res(x.g,x.s);return '<button type="button" class="fw f'+r+'" data-tip="'+esc(tip(x))+'" aria-label="'+esc(tip(x))+'">'+r+'</button>'}).join('')+'<span class="mut frh">najedź lub dotknij literki</span></div>'+
    '<div class="sts"><div class="st"><b>'+n1(st.gz)+'</b><span>gole strzelone / mecz</span></div><div class="st"><b>'+n1(st.gs)+'</b><span>gole stracone / mecz</span></div><div class="st"><b>'+Math.round(st.o25*100)+'%</b><span>powyżej 2,5 gola</span></div><div class="st"><b>'+Math.round(st.btts*100)+'%</b><span>obie strzeliły</span></div></div>'+
-   '<p class="mut" style="margin:0 0 6px">Mecze ligowe ('+st.n+', najnowsze u góry): '+st.w+' W · '+st.r+' R · '+st.p+' P</p><ul class="ml">'+arr.map(x=>{const r=res(x.g,x.s);return '<li><span class="d">'+esc(dd(x.d))+'</span><span>'+(x.dom===undefined?(mode==='dom'&&side==='h'?'dom':'wyjazd'):(x.dom?'dom':'wyjazd'))+' · '+esc(x.rywal)+'</span><span class="s">'+x.g+':'+x.s+'</span><span class="fw f'+r+'">'+r+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak meczów w naszej bazie.</p>')+'</section>'}
+   '<p class="mut" style="margin:0 0 6px">Mecze ligowe ('+st.n+', najnowsze u góry): '+st.w+' W · '+st.r+' R · '+st.p+' P</p><ul class="ml">'+arr.map(x=>{const r=res(x.g,x.s);return '<li><span class="d">'+esc(dd(x.d))+'</span><span>'+(x.dom?'dom':'wyjazd')+' · '+esc(x.rywal)+(x.prz!=null?'<br><span class="mut">'+dni(x.prz)+' przerwy</span>':'')+'</span><span class="s">'+x.g+':'+x.s+'</span><span class="fw f'+r+'">'+r+'</span></li>'}).join('')+'</ul>':'<p class="mut">Brak meczów w naszej bazie.</p>')+'</section>'}
+/* dymek dla literek formy: najechanie myszą lub dotknięcie */
+let TIP=null;
+function hideTip(){if(TIP){TIP.remove();TIP=null}}
+function showTip(b){hideTip();const t=document.createElement('div');t.className='ftip';t.setAttribute('role','tooltip');t.innerHTML=esc(b.dataset.tip)+'<br><span style="opacity:.8;font-size:12px">Przerwa liczona od poprzedniego meczu ligowego, bez pucharów.</span>';document.body.appendChild(t);
+  const r=b.getBoundingClientRect(),w=t.offsetWidth,vw=document.documentElement.clientWidth;let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(x,vw-w-8));
+  t.style.left=(x+scrollX)+'px';t.style.top=(r.bottom+scrollY+6)+'px';TIP=t;TIP.src=b}
+document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('.fr .fw');if(b&&e.pointerType==='mouse')showTip(b)});
+document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.fr .fw');if(b&&e.pointerType==='mouse')hideTip()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fr .fw');if(b){if(TIP&&TIP.src===b)hideTip();else showTip(b)}else hideTip()});
+addEventListener('scroll',()=>{if(TIP&&!TIP.src.isConnected)hideTip()},{passive:true});
 function renderRest(err){
   renderChart();
   const R=$('rest');if(!R)return;
