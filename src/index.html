@@ -255,7 +255,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
    <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open>Kalkulator</a><a href="/metoda.html">O metodzie</a></nav>
    <span class="age" title="Tylko dla pełnoletnich">18+</span></div>
   <section class="hero" aria-live="polite">
-    <p class="kick"><span class="live" aria-hidden="true"></span>Ten sam kupon 30 zł · 3 zdarzenia</p>
+    <p class="kick"><span class="live" aria-hidden="true"></span>Ten sam kupon 100 zł · 5 zdarzeń</p>
     <p class="num" id="hnum">…</p>
     <p class="sub" id="hsub">Ładuję kursy STS, Fortuny i Superbetu.</p>
     <p class="note2">różnica po <span data-tx>12%</span> podatku · kursy przed meczem co 5 min, w innym czasie co godzinę · <a href="#jak" id="jaklink">jak liczymy?</a></p>
@@ -407,17 +407,18 @@ function calc(){
   renderSlip();
 }
 
-/* Haczyk (reguła 3.12): AKO 3 zdarzenia × 30 zł, faworyci 3 najbliższych meczów z kursami u wszystkich 3 bukmacherów, po podatku 12% od stawki */
+/* Haczyk (decyzja Daniela 5.12, wcześniej 3.12: 30 zł × 3): AKO 5 zdarzeń × 100 zł, faworyci 5 najbliższych meczów z kursami u wszystkich 3 bukmacherów, po podatku 12% od stawki i od wygranej > 2280 zł */
+const HN=5,HS=100;
 function hook(){
   const now=Date.now();
-  const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&OUT.every(o=>BKS.every(b=>m.k[o+'|'+b]))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,3);
-  if(ms.length<3){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';return}
+  const ms=DATA.mecze.filter(m=>new Date(m.t)>now&&OUT.every(o=>BKS.every(b=>m.k[o+'|'+b]))).sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0).slice(0,HN);
+  if(ms.length<HN){$('hnum').textContent='–';$('hsub').textContent='Za mało meczów z kursami u wszystkich trzech bukmacherów.';$('hmeth').textContent='';return}
   const picks=ms.map(m=>{const o=['1','2'].reduce((a,c)=>BKS.reduce((s,b)=>s+m.k[c+'|'+b],0)<BKS.reduce((s,b)=>s+m.k[a+'|'+b],0)?c:a);return {m,o}});
-  const per=BKS.map(b=>{const k=picks.reduce((p,x)=>p*x.m.k[x.o+'|'+b],1);return {b,k,w:30*TAX*k}}).sort((a,b)=>b.w-a.w);
+  const per=BKS.map(b=>{const k=picks.reduce((p,x)=>p*x.m.k[x.o+'|'+b],1);return {b,k,w:payout(HS,k)}}).sort((a,b)=>b.w-a.w);
   const hi=per[0],lo=per[per.length-1];
   $('hnum').textContent='do '+zl(hi.w-lo.w);
   $('hsub').innerHTML='tyle może się różnić <b>wypłata za ten sam kupon</b> u STS, Fortuny i Superbetu. Sprawdź, gdzie Twój wypłaci najwięcej.';
-  $('hmeth').innerHTML='Kupon AKO z 3 zdarzeń, stawka 30 zł: faworyci 3 najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = 30 zł × '+MN+' × kurs łączny, czyli po podatku '+pc(PODATEK.stawka)+' od stawki: '+per.map(r=>esc(BK[r.b])+' '+zl(r.w)).join(', ')+'. Liczba odświeża się co 5 minut. To nie jest typ.';
+  $('hmeth').innerHTML='Kupon AKO z '+HN+' zdarzeń, stawka '+HS+' zł: faworyci '+HN+' najbliższych meczów ('+picks.map(x=>esc(x.m.h)+' – '+esc(x.m.a)+': <b>'+x.o+'</b>').join('; ')+'). Wypłata = '+HS+' zł × '+MN+' × kurs łączny, po podatku '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł: '+per.map(r=>esc(BK[r.b])+' '+zl(r.w)).join(', ')+'. Przy wyższej stawce albo dłuższym kuponie różnica rośnie. Liczba odświeża się co 5 minut. To nie jest typ.';
 }
 
 const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'zdarzenia':'zdarzeń');
