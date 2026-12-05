@@ -68,7 +68,7 @@ input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visi
 .seg{display:flex;background:#e2e8f0;border-radius:12px;padding:3px;gap:2px}
 .seg{overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto}.seg::-webkit-scrollbar{display:none}.seg button{flex-shrink:0}
 .odd .nt{display:block;font-size:10px;font-weight:600;color:#047857;line-height:1.1;margin-top:1px}
-.lg .ga{color:var(--mut);font-weight:500}.lg .ga.old{color:#b45309}
+.lg .ga{color:var(--mut);font-weight:500}.ptg{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35;color:var(--mut);background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 10px;margin:6px 0}.ptg input{margin-top:2px;flex-shrink:0}.lg .ga.old{color:#b45309}
 .seg button{border:0;background:none;font-size:14px;font-weight:600;min-height:36px;padding:4px 14px;border-radius:9px;cursor:pointer;color:var(--mut);white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .fbtn{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:12px;min-height:42px;padding:4px 14px;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -362,7 +362,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  <div class="in">
   <p class="note"><b class="rg">Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b> <a href="/metoda.html">O metodzie: jak liczymy i skąd dane</a></p>
   <p class="note"><span class="rg">18+. Hazard może uzależniać.</span> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Ta strona nie przyjmuje zakładów i nie daje typów. Pokazuje tylko, ile realnie wypłaca każdy kurs. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
-  <p class="note">SprawdźKurs porównuje kursy STS, Fortuny, Superbetu, Betclic i Betfanu. Kursy odświeżamy automatycznie, przed meczem nawet co kilka minut (ligi zagraniczne u STS, Fortuny i Superbetu rzadziej, godzina kursów przy meczu). Betclic liczymy bez podatku od stawki (stała promocja, warunki w „Jaki haczyk?”). Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu. Serwis nie ma współpracy afiliacyjnej z żadnym bukmacherem.</p>
+  <p class="note">SprawdźKurs porównuje kursy STS, Fortuny, Superbetu, Betclic i Betfanu. Kursy odświeżamy automatycznie, przed meczem nawet co kilka minut (ligi zagraniczne u STS, Fortuny i Superbetu rzadziej, godzina kursów przy meczu). Wszystkich bukmacherów porównujemy domyślnie na tych samych zasadach, z podatkiem 12%. Promocję Betclic „bez podatku” można włączyć w kuponie. Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu. Serwis nie ma współpracy afiliacyjnej z żadnym bukmacherem.</p>
   <p class="note" id="stamp"></p>
   <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
  </div>
@@ -378,7 +378,7 @@ const bkb=b=>'<span class="bkb '+bkc(b)+'">'+BK[b]+'</span>';
 const bkn=b=>'<i class="bkd '+bkc(b)+'" aria-hidden="true"></i>'+BK[b];
 const BKW={'sts.pl':'w STS','efortuna.pl':'w Fortunie','superbet.pl':'w Superbecie','betclic.pl':'w Betclic','betfan.pl':'w Betfanie'};
 /* Podatek od stawki per bukmacher (5.12): stała promocja „bez podatku” z cm.promocje (Betclic) = 0%. Ranking zawsze wg wypłaty po podatku, nie wg kursu nominalnego. */
-const BTX={};const txb=b=>b in BTX?BTX[b]:+$('tx').value;const ef=(b,k)=>k*(1-txb(b));
+const BTX={},PRB=new Set();const txb=b=>b in BTX?BTX[b]:+$('tx').value;const ef=(b,k)=>k*(1-txb(b));
 const FL={'Premier League':1,'LaLiga':1,'Bundesliga':1,'Serie A':1,'Ligue 1':1};
 const OUT=['1','X','2'];
 /* PODATKI: jedyne miejsce ze stawkami. Zmiana ustawy = zmiana tej stałej. */
@@ -519,6 +519,7 @@ function renderSlip(){
     ok.map((r,i)=>{const w=r.w,d=w-wlo,best=i===0&&whi-wlo>0.004;
       return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+bkn(r.b)+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku od stawki':'')+(s*(1-txb(r.b))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-txb(r.b))*r.k-w):'')+(best?' · najwięcej (+'+zlf(d)+')':d>0.004?' · +'+zlf(d)+' więcej niż najsłabszy':ok.length>1&&whi-wlo>0.004?' · najmniej':'')+'</span></div>'}).join('')+
     per.filter(r=>!r.k).map(r=>'<div class="pw"><span class="n">'+bkn(r.b)+'</span><span class="a">–</span><span class="l">brak któregoś typu w ofercie</span></div>').join('')+
+    ok.filter(r=>PRB.has(r.b)&&+$('tx').value>0).map(r=>{const on=r.b in BTX,g=s*r.k,wp=g>PODATEK.prog?g*(1-(+$('pit').value)):g;return '<label class="ptg"><input type="checkbox" data-btx="'+r.b+'"'+(on?' checked':'')+'><span>'+(on?'Liczę '+BK[r.b]+' z promocją „bez podatku” (warunki w „Jaki haczyk?”). Odznacz, by porównać wszystkich na tych samych zasadach.':'Wariant z promocją '+BK[r.b]+' „bez podatku”: <b>'+zl(wp)+'</b>, jeśli spełniasz warunki promocji (w „Jaki haczyk?”). Zaznacz, by liczyć tak w porównaniu.')+'</span></label>'}).join('')+
     (DATA&&Date.now()-new Date(DATA.pobrano)>36e5?'<p class="kinfo stale" style="margin:4px 0 0">Kwoty z kursów sprzed ponad godziny. Sprawdź aktualny kurs u bukmachera przed postawieniem.</p>':'')+'<p class="kinfo" style="margin:4px 0 0">Wypłata na konto — po '+pc(PODATEK.stawka)+' od stawki i '+pc(PODATEK.wygrana)+' od wygranej powyżej '+PR+' zł (jeśli dotyczy)</p>'+
     (load('cm-kupon',false)&&ok.length?(()=>{if(xb&&!ok.some(r=>r.b===xb))xb=null;
       const keyOf=x=>xb+'|'+x.id+'|'+x.o,nd=xb?slip.filter(x=>dod[keyOf(x)]).length:0,nxi=xb?slip.findIndex(x=>!dod[keyOf(x)]):-1;
@@ -538,6 +539,7 @@ function renderSlip(){
   if($('xreset'))$('xreset').onclick=()=>{slip.forEach(x=>delete dod[xb+'|'+x.id+'|'+x.o]);save('cm-dod',dod);calc()};
   box.querySelectorAll('[data-go]').forEach(e=>e.onclick=ev=>{if(e.getAttribute('href')==='#')ev.preventDefault();dod[e.dataset.go]=1;save('cm-dod',dod);setTimeout(calc,400)});
   box.querySelectorAll('[data-dod]').forEach(e=>e.onchange=()=>{if(e.checked)dod[e.dataset.dod]=1;else delete dod[e.dataset.dod];save('cm-dod',dod);calc()});
+  box.querySelectorAll('[data-btx]').forEach(e=>e.onchange=()=>{save('cm-btx',e.checked);promo();render()});
   $('howk').onclick=()=>{const p=$('howp');p.hidden=!p.hidden;$('howk').setAttribute('aria-expanded',String(!p.hidden))};
   if(hi&&$('od').value!==ok[0].k.toFixed(2)){$('od').value=ok[0].k.toFixed(2);calc();return}
   bar.innerHTML='<span>Twój kupon: '+zd(slip.length)+(hi?' · najlepiej wypłaci <b>'+BK[ok[0].b]+'</b>':'')+'</span><b>'+(hi?zl(whi):'zobacz')+' ▲</b>';
@@ -707,7 +709,7 @@ function refresh(){get().then(d=>{
   upd();promo();
   render();
 }).catch(()=>{if(!DATA)$('list').innerHTML='<p class="note">Nie udało się wczytać kursów.</p>'})}
-function promo(){const p=(DATA&&DATA.promo)||[];for(const k in BTX)delete BTX[k];p.forEach(x=>{if(x.typ==='stala'&&/bez podatku/i.test(x.n))BTX[x.b]=0});$('promo').innerHTML=p.map(x=>'<details class="pr0"><summary><span class="t">Bez podatku</span><span><b class="bkb '+bkc(x.b)+'" style="font-size:13px;line-height:20px;padding:0 7px">'+esc(BK[x.b]||({'betclic.pl':'Betclic'})[x.b]||x.b.replace(/\.pl$/,''))+'</b>: '+esc(x.k)+'</span><span class="w">Jaki haczyk? ›</span></summary><p>'+esc(x.h)+'</p><p>Informacja, nie zachęta do gry. Warunki sprawdzone '+esc(new Date(x.s).toLocaleDateString('pl-PL',{timeZone:TZ}))+' w źródłach: '+x.z.map((u,i)=>'<a href="'+esc(u)+'" rel="nofollow noopener" target="_blank">'+(i+1)+'</a>').join(', ')+'. Zawsze czytaj aktualny regulamin bukmachera. Promocji nie wliczamy do porównania kursów.</p></details>').join('')}
+function promo(){const p=(DATA&&DATA.promo)||[];for(const k in BTX)delete BTX[k];PRB.clear();p.forEach(x=>{if(x.typ==='stala'&&/bez podatku/i.test(x.n)){PRB.add(x.b);if(load('cm-btx',false))BTX[x.b]=0}});$('promo').innerHTML=p.map(x=>'<details class="pr0"><summary><span class="t">Bez podatku</span><span><b class="bkb '+bkc(x.b)+'" style="font-size:13px;line-height:20px;padding:0 7px">'+esc(BK[x.b]||({'betclic.pl':'Betclic'})[x.b]||x.b.replace(/\.pl$/,''))+'</b>: '+esc(x.k)+'</span><span class="w">Jaki haczyk? ›</span></summary><p>'+esc(x.h)+'</p><p>Informacja, nie zachęta do gry. Warunki sprawdzone '+esc(new Date(x.s).toLocaleDateString('pl-PL',{timeZone:TZ}))+' w źródłach: '+x.z.map((u,i)=>'<a href="'+esc(u)+'" rel="nofollow noopener" target="_blank">'+(i+1)+'</a>').join(', ')+'. Zawsze czytaj aktualny regulamin bukmachera. Promocji nie wliczamy do porównania kursów.</p></details>').join('')}
 function upd(){if(!DATA)return;const t=new Date(DATA.pobrano),min=Math.max(0,Math.round((Date.now()-t)/60000));
   const e=$('upd');e.classList.toggle('old',min>60);const lv=min>60?' l-old':min>10?' l-mid':'';
   e.innerHTML='<span class="live" aria-hidden="true"></span><span>Kursy z <b>'+t.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</b>'+(PRE?'':' (')+(PRE?'':(min<1?'przed chwilą':min<60?min+' min temu':Math.floor(min/60)+' godz. '+(min%60)+' min temu'))+(PRE?'':')')+' · przed meczem co 5 min, w dniu meczu co 30 min, w innym czasie co godzinę · wypłaty po '+pc(PODATEK.stawka)+' podatku'+(min>60?'<span class="stale">Kursy sprzed ponad godziny mogą być już inne. Sprawdź kurs u bukmachera przed postawieniem.</span>':'')+'</span>';
