@@ -192,7 +192,11 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .xa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:4px}
 .xa a{font-weight:800;color:#1d4ed8}.xn{color:#64748b;font-size:13px}
 .xc{display:inline-flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}.xc input{width:20px;height:20px}
-.aud{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45}
+.aud{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-size:14px;line-height:1.4}
+.aud .ar{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0}.aud .ar span{color:#475569}.aud .ar b{font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.aud .ar.best b{color:var(--g)}.aud .ad{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#dcfce7;color:#14532d;font-size:16px;text-align:center}.aud .ad b{font-size:18px}
+.aud.ok .ad{background:#e0f2fe;color:#0c4a6e;font-size:14px;text-align:left}
+#add.mini>*:not(.keep){display:none!important}.addmore{display:none;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:15px;padding:6px 0;cursor:pointer}#add.mini .addmore{display:inline-block!important}
 .add input[type=search]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .qres{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .qr{padding:10px 12px;border-bottom:1px solid var(--soft)}.qr:last-child{border-bottom:0}
@@ -285,11 +289,12 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <details class="typy" id="typy" hidden><summary id="typys">Twoje typy</summary><div id="typyl"></div></details>
   <p class="empty" id="slipempty">Kliknij kurs przy meczu i zobacz, gdzie wypłacisz najwięcej za cały kupon.</p>
   <div class="add" id="add">
+   <button type="button" class="addmore keep" id="addmore">+ Dodaj mecz lub wklej kupon</button>
    <label class="lb" for="q">Masz już swój kupon? Wpisz mecz</label>
    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="np. Legia albo Lech Cracovia" enterkeyhint="search">
    <div id="qres" class="qres" hidden></div>
-   <label class="lb" for="where" style="margin-top:10px">Gdzie masz ten kupon?</label>
-   <select id="where"><option value="">Nie podam</option></select>
+   <label class="lb keep" for="where" style="margin-top:10px">Gdzie masz ten kupon?</label>
+   <select id="where" class="keep"><option value="">Nie podam</option></select>
    <details class="paste" id="paste"><summary>Wklej cały kupon</summary>
     <textarea id="ptxt" rows="5" placeholder="Wklej tekst kuponu skopiowany od bukmachera, np.&#10;Legia Warszawa - GKS Katowice 1&#10;Lech Poznań - Motor Lublin X"></textarea>
     <button type="button" id="pgo" class="pbtn">Dopasuj do naszych kursów</button>
@@ -359,7 +364,7 @@ const crest=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;return '<s
 let DATA=null,league='all';
 const PRE=/[?&]prerender=1/.test(location.search);
 let my=load('cm-my',BKS);
-let slip=load('cm-slip',[]);let xb=null,dod=load('cm-dod',{});let typy=load('cm-typy',[]),wyn=load('cm-wyn',{});
+let slip=load('cm-slip',[]);let xb=null,dod=load('cm-dod',{});let addOpen=false;let typy=load('cm-typy',[]),wyn=load('cm-wyn',{});
 let extra=load('cm-extra',[]);
 let where=load('cm-where','');
 const st=load('cm-flt',{sort:'t',mingap:'0',kmin:'',kmax:''});
@@ -413,6 +418,7 @@ const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'z
 let prevOrder='',flashT=0;
 function renderSlip(){
   const box=$('slip'),bar=$('bar'),ul=$('slipl'),adv=$('adv');
+  $('add').classList.toggle('mini',slip.length>0&&!addOpen);
   const ms=DATA?new Map(DATA.mecze.map(m=>[mid(m),m])):new Map();
   if(DATA)slip=slip.filter(x=>ms.has(x.id));
   const sx=$('slipx');sx.hidden=!extra.length;
@@ -434,7 +440,9 @@ function renderSlip(){
   box.hidden=false;
   const mine=where&&ok.find(r=>r.b===where);
   const aud=!mine||!hi?'':(()=>{const wm=payout(s,mine.k),top=ok[0],wt=payout(s,top.k);
-    return '<p class="aud">Twój kupon '+BKW[where]+': <b>'+zl(wm)+'</b>. '+(top.b===where||wt-wm<0.005?'Żaden z porównywanych bukmacherów nie wypłaca za ten kupon więcej.':'Ten sam kupon '+BKW[top.b]+': '+zl(wt)+', czyli <b>'+zl(wt-wm)+'</b> więcej po podatku.')+(extra.length?' Porównanie bez zdarzeń oznaczonych „brak kursów”.':'')+'</p>'})();
+    const nb=extra.length?'<p class="kinfo" style="margin:6px 0 0">Porównanie bez zdarzeń oznaczonych „brak kursów”.</p>':'';
+    if(top.b===where||wt-wm<0.005)return '<div class="aud ok"><div class="ar"><span>Twój kupon '+BKW[where]+'</span><b>'+zl(wm)+'</b></div><p class="ad">Lepiej się nie da: żaden z porównywanych bukmacherów nie wypłaci za ten kupon więcej.</p>'+nb+'</div>';
+    return '<div class="aud"><div class="ar"><span>Twój kupon '+BKW[where]+'</span><b>'+zl(wm)+'</b></div><div class="ar best"><span>Ten sam kupon '+BKW[top.b]+'</span><b>'+zl(wt)+'</b></div><p class="ad">'+BKW[top.b].replace(/^w /,'W ')+' wypłacisz <b>'+zl(wt-wm)+' więcej</b></p><p class="kinfo" style="margin:4px 0 0">Kwoty na konto po '+pc(PODATEK.stawka)+' podatku, stawka '+zl(s)+'.</p>'+nb+'</div>'})();
   box.innerHTML=aud+'<p class="kinfo">Kupon: '+zd(slip.length)+' · stawka '+zl(s)+' · podatek '+pc(PODATEK.stawka)+' płacisz raz od stawki całego kuponu</p>'+
     ok.map((r,i)=>{const w=payout(s,r.k),d=w-wlo,best=i===0&&hi>lo;
       return '<div class="pw'+(best?' best':'')+(moved?' flash':'')+'"><span class="n">'+bkn(r.b)+'</span><span class="a">'+zl(w)+'</span><span class="l">kurs '+n2(r.k)+(s*(1-(+$('tx').value))*r.k>PODATEK.prog?' · po podatku od wygranej '+zl(s*(1-(+$('tx').value))*r.k-w):'')+(best?' · najwięcej (+'+zl(d)+')':d>0.004?' · +'+zl(d)+' więcej niż najsłabszy':ok.length>1&&hi>lo?' · najmniej':'')+'</span></div>'}).join('')+
@@ -559,6 +567,7 @@ function fetchWyniki(){const ids=[...new Set(typy.flatMap(t=>t.z).filter(z=>z.f&
   fetch(API.replace('sk_dane','sk_wyniki'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({ids})}).then(r=>r.ok?r.json():{}).then(w=>{Object.assign(wyn,w||{});save('cm-wyn',wyn);renderTypy()}).catch(()=>{})}
 /* Moduł „własny kupon” za flagą do bramki 13.12: włącza ?kupon=1 (zapamiętane w przeglądarce), wyłącza ?kupon=0 */
 {const q=location.search.match(/[?&]kupon=([01])/);if(q)save('cm-kupon',q[1]==='1');$('add').hidden=!load('cm-kupon',false)}
+$('addmore').onclick=()=>{addOpen=true;$('add').classList.remove('mini');$('q').focus()};
 setTimeout(()=>{renderTypy();fetchWyniki()},0);
 addEventListener('pageshow',e=>{if(e.persisted){dod=load('cm-dod',{});calc()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&xb)calc()});
