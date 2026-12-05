@@ -435,8 +435,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205224000"></script>
-<script src="/alerty.js?v=20261205224000"></script>
+<script src="/serie.js?v=20261205223718"></script>
+<script src="/alerty.js?v=20261205223718"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -851,7 +851,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205224000',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205223718',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});

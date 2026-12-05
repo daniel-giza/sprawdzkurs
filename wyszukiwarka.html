@@ -183,7 +183,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
    <label class="fi"><span>Filtruj według</span><select id="fm"><option value="nom">kursu u bukmachera</option><option value="net" selected>kursu po 12% podatku</option><option value="pay">wypłaty ze stawki po podatku</option></select></label><div class="fi" id="fsw" hidden><span>Stawka (zł)</span><input id="fst" inputmode="decimal" value="10"></div><div class="fi"><span id="fkl">Kurs po podatku: od → do</span><div class="ft2"><input id="fk0" inputmode="decimal" placeholder="od 1,01"><input id="fk1" inputmode="decimal" placeholder="do 50"></div></div>
    <label class="fi"><span>Sortuj</span><select id="fs"><option value="t">najbliższe najpierw</option><option value="r">największa różnica między bukmacherami</option><option value="m">najniższa marża rynku</option></select></label>
   </div>
-  <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p>
+  <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p><noscript><p class="fcnt">Wyszukiwarka działa w przeglądarce z włączonym JavaScriptem. Kursy wszystkich meczów są też na <a href="/">stronie głównej</a>.</p></noscript>
   <div class="tw"><p class="qlm">Co to jest „marża rynku” przy meczu?<button type="button" class="qi" data-qi="m" data-to="fqt" aria-expanded="false" aria-label="Co to jest marża?">?</button></p><p class="qt" id="fqt" role="note" hidden></p><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża<button type="button" class="qi" data-qi="m" data-to="fqt" aria-expanded="false" aria-label="Co to jest marża?">?</button></th></tr></thead><tbody id="ftb"></tbody></table></div>
   <p class="mut" style="font-size:13px;margin:8px 0 0">Pod kursem: ile wypłaci 100 zł po 12% podatku u najlepszego bukmachera i różnica do najsłabszego. „Więcej rynków” pokazuje gole, obie strzelą, podwójną szansę i kursy każdego bukmachera. „Historia” wypełnia wyszukiwarkę historyczną kursami tego meczu. Kursy zmieniają się: przed postawieniem sprawdź kurs u bukmachera.</p>
  </section>
@@ -284,7 +284,7 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
 <footer>
  <div class="in">
   <p class="note"><b>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b> Wyniki z przeszłości nie mówią, co stanie się w przyszłości. Dodatni wynik na małej próbie to zwykle przypadek. Dane historyczne: football-data.co.uk.</p>
-  <p class="note"><b>18+. Hazard może uzależniać.</b> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
+  <p class="note"><b>18+. Hazard może uzależniać i wiąże się z ryzykiem utraty pieniędzy.</b> Udział w nielegalnych grach hazardowych jest karany na podstawie Kodeksu karnego skarbowego. Porównujemy tylko bukmacherów, którzy mają zezwolenie Ministra Finansów na urządzanie zakładów wzajemnych (<a href="https://www.gov.pl/web/finanse/legalne-gry-hazardowe-przez-internet" rel="noopener">lista MF</a>). Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. Nie przyjmujemy zakładów i nie mamy współpracy afiliacyjnej: bukmacherzy nie płacą nam za miejsce w porównaniu, kolejność wynika tylko z wypłaty. To nie jest doradztwo finansowe ani prawne.</p>
   <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
  </div>
 </footer>
@@ -400,8 +400,8 @@ chips('gosp','gch');chips('gosc','ach');renderWF();counts();head(state.wazone.le
 rpc('wz_slowniki').then(s=>{SL=s;renderLigi();$('dl').innerHTML=s.druzyny.map(d=>'<option value="'+esc(d.t)+'">').join('');if(had)run()}).catch(()=>{$('ligi').innerHTML='<p class="warn">Nie udało się wczytać listy lig.</p>'});
 })();
 </script>
-<script src="/serie.js?v=20261205224000"></script>
-<script src="/alerty.js?v=20261205224000"></script>
+<script src="/serie.js?v=20261205223718"></script>
+<script src="/alerty.js?v=20261205223718"></script>
 <script>
 (()=>{
 const BASE='https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/',KEY='sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw';
@@ -494,7 +494,11 @@ const fml=()=>{const md=$('fm').value;$('fsw').hidden=md!=='pay';$('fkl').textCo
 const t=new Date();$('fod').value=ymd(t);t.setDate(t.getDate()+7);$('fdo').value=ymd(t);
 if(window.ALR)window.ALR.podepnij();
 if(window.SER){$('fut').querySelector('.row').insertAdjacentHTML('beforeend',window.SER.filtrHTML());window.SER.podepnij(()=>{if(M)render()})}
-fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>r.json()).then(d=>{DD=d;
+/* raport 5.12: gdy baza odpowiada wolno albo wcale, po 6 s bierzemy kopię kursów z serwera strony (/data.json, odświeżana co 10 min) */
+const ldData=()=>{const db=fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:'{}'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
+  fb=()=>fetch('/data.json?'+Math.floor(Date.now()/6e5),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+  return Promise.race([db,new Promise((_,j)=>setTimeout(()=>j(0),6000))]).catch(()=>fb().catch(()=>db))};
+ldData().then(d=>{DD=d;
   TX=d.podatek&&d.podatek.stawka!=null?+d.podatek.stawka:.12;if(TX>1)TX/=100;if(d.podatek){if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
   M=(d.mecze||[]).map(prep);{const ids=new Set(M.map(mid));let ch=0;for(const x of slip){if(ids.has(x.id))continue;const p=x.id.split('|'),t0=new Date(p[0]);const m=M.find(m=>m.h===p[1]&&m.a===p[2]&&Math.abs(new Date(m.t)-t0)<4*864e5);if(m){x.id=mid(m);ch=1}}if(ch)localStorage.setItem('cm-slip',JSON.stringify(slip))}if(d.pobrano)$('flive').textContent='kursy na żywo · '+new Date(d.pobrano).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});const ls=[...new Set(M.map(m=>m.l))].sort();
   $('flg').innerHTML='<button type="button" data-l="" aria-pressed="true">Wszystkie ligi</button>'+ls.map(l=>'<button type="button" data-l="'+esc(l)+'" aria-pressed="false">'+esc(l)+'</button>').join('');
@@ -503,7 +507,7 @@ fetch(BASE+'sk_dane',{method:'POST',headers:{apikey:KEY,'Content-Type':'applicat
 if(location.search)$('hist').open=true;
 })();
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205224000',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205223718',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
