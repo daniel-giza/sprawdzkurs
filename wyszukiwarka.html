@@ -94,7 +94,9 @@ table.fm td.o small{display:block;color:var(--mut);font-size:11.5px}
 .sb{min-height:36px;border-radius:10px;padding:0 10px;font-weight:700;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
 .sb.on{background:var(--g);border-color:var(--g);color:#fff}
 tr.det td{background:var(--soft);white-space:normal}
-.det table{border-collapse:collapse;font-size:13px}.det th,.det td{padding:3px 10px 3px 0;text-align:left}
+.det table{border-collapse:collapse;font-size:13px}
+.mgl{margin:10px 0 4px;font-weight:800;font-size:13px}.mgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mgr .o{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center}.mgr .o::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut);font-weight:700}.mgr .o b{display:block;font-size:15px}.mgr .o small{display:block;color:var(--mut);font-size:11.5px}.det th,.det td{padding:3px 10px 3px 0;text-align:left}
 details.hist{margin-top:18px}
 details.hist>summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;list-style:none}
 details.hist>summary::-webkit-details-marker{display:none}
@@ -129,13 +131,13 @@ tr.det{display:block}tr.det>td{display:block;overflow-x:auto}}
    <label class="fi"><span>Od dnia</span><input type="date" id="fod"></label>
    <label class="fi"><span>Do dnia</span><input type="date" id="fdo"></label>
    <label class="fi"><span>Drużyna</span><input id="fq" placeholder="np. Legia, Arsenal" autocomplete="off"></label>
-   <label class="fi"><span>Typ do filtra kursu</span><select id="fo"><option value="">dowolny (1, X lub 2)</option><option value="1">1 – gospodarze</option><option value="X">X – remis</option><option value="2">2 – goście</option></select></label>
+   <label class="fi"><span>Typ do filtra kursu</span><select id="fo"><option value="">dowolny (1, X lub 2)</option><option value="1">1 – gospodarze</option><option value="X">X – remis</option><option value="2">2 – goście</option><optgroup label="Inne rynki"><option value="O">Powyżej 2,5 gola</option><option value="U">Poniżej 2,5 gola</option><option value="T">Obie strzelą: tak</option><option value="N">Obie strzelą: nie</option><option value="1X">Podwójna szansa 1X</option><option value="X2">Podwójna szansa X2</option><option value="12">Podwójna szansa 12</option></optgroup></select></label>
    <div class="fi"><span>Najlepszy kurs: od → do</span><div class="ft2"><input id="fk0" inputmode="decimal" placeholder="od 1,01"><input id="fk1" inputmode="decimal" placeholder="do 50"></div></div>
    <label class="fi"><span>Sortuj</span><select id="fs"><option value="t">najbliższe najpierw</option><option value="r">największa różnica między bukmacherami</option><option value="m">najniższa marża rynku</option></select></label>
   </div>
   <p class="fcnt" id="fcnt" aria-live="polite">Wczytuję kursy…</p>
   <div class="tw"><table class="fm"><thead><tr><th>Data</th><th>Liga</th><th>Mecz</th><th style="text-align:right">1</th><th style="text-align:right">X</th><th style="text-align:right">2</th><th>Marża</th><th></th></tr></thead><tbody id="ftb"></tbody></table></div>
-  <p class="mut" style="font-size:13px;margin:8px 0 0">Pod kursem: ile wypłaci 100 zł po 12% podatku u najlepszego bukmachera i różnica do najsłabszego. „Wszyscy” pokazuje kursy każdego bukmachera. „Historia” wypełnia wyszukiwarkę historyczną kursami tego meczu. Kursy zmieniają się: przed postawieniem sprawdź kurs u bukmachera.</p>
+  <p class="mut" style="font-size:13px;margin:8px 0 0">Pod kursem: ile wypłaci 100 zł po 12% podatku u najlepszego bukmachera i różnica do najsłabszego. „Więcej rynków” pokazuje gole, obie strzelą, podwójną szansę i kursy każdego bukmachera. „Historia” wypełnia wyszukiwarkę historyczną kursami tego meczu. Kursy zmieniają się: przed postawieniem sprawdź kurs u bukmachera.</p>
  </section>
  <details class="hist" id="hist"><summary>Historia: jak kończyły się podobne mecze<small>Dla zainteresowanych. Mecze z przeszłości z wynikami i kursami średnimi rynku (football-data.co.uk).</small></summary>
  <div class="grid">
@@ -364,26 +366,33 @@ const dfmt=t=>new Date(t).toLocaleString('pl-PL',{weekday:'short',day:'2-digit',
 const nrm=x=>String(x).toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[̀-ͯ]/g,'');
 const num=v=>{v=String(v).trim().replace(',','.');return v===''||isNaN(+v)?null:+v};
 const OS=['1','X','2'];
+const LN={'05':'0,5','15':'1,5','35':'3,5','45':'4,5'};
+const XS={O:'Powyżej 2,5 gola',U:'Poniżej 2,5 gola',T:'Obie strzelą: tak',N:'Obie strzelą: nie','1X':'1X','12':'12','X2':'X2'};
+for(const l in LN){XS['O'+l]='Powyżej '+LN[l];XS['U'+l]='Poniżej '+LN[l]}
+for(const t of ['H','A'])for(const l of ['05','15']){XS[t+'O'+l]='Powyżej '+LN[l];XS[t+'U'+l]='Poniżej '+LN[l]}
+const MG=[['Gole (linia 2,5) i obie strzelą',['O','U','T','N']],['Podwójna szansa',['1X','12','X2']],['Liczba goli w meczu',['O05','U05','O15','U15','O35','U35','O45','U45']],['Gole gospodarza',['HO05','HU05','HO15','HU15']],['Gole gościa',['AO05','AU05','AO15','AU15']]];
+const MC=MG.flatMap(g=>g[1]);
 let M=[],TX=.12,LG=new Set(),OPEN=new Set();
 let slip=[];try{slip=JSON.parse(localStorage.getItem('cm-slip')||'[]')||[]}catch(e){}
 const mid=m=>m.t+'|'+m.h+'|'+m.a;
-function odds(m,o){const r=BKS.filter(b=>m.k[o+'|'+b]>1).map(b=>({b,k:+m.k[o+'|'+b]})).sort((x,y)=>y.k-x.k);return r}
-function prep(m){m.o={};for(const o of OS)m.o[o]=odds(m,o);
+const kv=(m,o,b)=>+(m.k[o+'|'+b]||(m.r||{})[o+'|'+b]||0);
+function odds(m,o){const r=BKS.filter(b=>kv(m,o,b)>1).map(b=>({b,k:kv(m,o,b)})).sort((x,y)=>y.k-x.k);return r}
+function prep(m){m.o={};for(const o of OS.concat(MC))m.o[o]=odds(m,o);m.nm=MC.filter(o=>m.o[o].length).length;
   const ok=OS.every(o=>m.o[o].length);m.mar=ok?(1/m.o['1'][0].k+1/m.o.X[0].k+1/m.o['2'][0].k-1):null;
   m.rd=Math.max(0,...OS.filter(o=>m.o[o].length>1).map(o=>m.o[o][0].k/m.o[o][m.o[o].length-1].k-1));return m}
 function render(){
   const d0=$('fod').value,d1=$('fdo').value,q=nrm($('fq').value.trim()),fo=$('fo').value,k0=num($('fk0').value),k1=num($('fk1').value),now=Date.now();
   let r=M.filter(m=>new Date(m.t)>now-105*6e4&&(!LG.size||LG.has(m.l))&&(!d0||ymd(new Date(m.t))>=d0)&&(!d1||ymd(new Date(m.t))<=d1)&&(!q||nrm(m.h+' '+m.a).includes(q)));
-  if(k0!=null||k1!=null)r=r.filter(m=>(fo?[fo]:OS).some(o=>{const b=m.o[o][0];return b&&(k0==null||b.k>=k0)&&(k1==null||b.k<=k1)}));
+  if(k0!=null||k1!=null)r=r.filter(m=>(fo?[fo]:OS).some(o=>{const b=(m.o[o]||[])[0];return b&&(k0==null||b.k>=k0)&&(k1==null||b.k<=k1)}));
   const s=$('fs').value;r.sort(s==='r'?(a,b)=>b.rd-a.rd:s==='m'?(a,b)=>(a.mar??9)-(b.mar??9):(a,b)=>new Date(a.t)-new Date(b.t));
   $('fcnt').textContent=r.length?('Meczów: '+r.length+(r.length>150?' (pokazuję 150 pierwszych, zawęź filtr)':'')):'Brak nadchodzących meczów dla tego filtra.';
   const inS=(m,o)=>slip.some(x=>x.id===mid(m)&&x.o===o);
   $('ftb').innerHTML=r.slice(0,150).map((m,i)=>{const id=esc(mid(m));
-    const cell=o=>{const a=m.o[o];if(!a.length)return '<td class="o" data-l="'+o+'">–</td>';const b=a[0],lo=a[a.length-1];
-      return '<td class="o" data-l="'+o+'"><b>'+n2(b.k)+'</b>'+bkt(b.b)+'<small>'+n2(gr(100*(1-TX)*b.k))+' zł</small>'+(a.length>1&&lo.k<b.k?'<small>+'+n2(gr(100*(1-TX)*b.k)-gr(100*(1-TX)*lo.k))+' zł vs '+BK[lo.b]+'</small>':'')+
-      '<button type="button" class="sb'+(inS(m,o)?' on':'')+'" data-add="'+i+'" data-o="'+o+'" aria-pressed="'+inS(m,o)+'">'+(inS(m,o)?'✓ dodano':'+ kupon')+'</button></td>'};
-    const det=OPEN.has(mid(m))?'<tr class="det"><td colspan="8"><table><tr><th>Bukmacher</th><th>1</th><th>X</th><th>2</th></tr>'+BKS.filter(b=>OS.some(o=>m.k[o+'|'+b])).map(b=>'<tr><td>'+bkt(b)+'</td>'+OS.map(o=>'<td>'+(m.k[o+'|'+b]?n2(m.k[o+'|'+b])+' <span class="mut">('+n2((1-TX)*m.k[o+'|'+b])+' po podatku)</span>':'–')+'</td>').join('')+'</tr>').join('')+'</table></td></tr>':'';
-    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'</td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td><td><button type="button" class="sb" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">Wszyscy</button> <button type="button" class="sb" data-h="'+i+'">Historia</button></td></tr>'+det}).join('');
+    const box=(o,tag,lab)=>{const a=m.o[o];if(!a.length)return '<'+tag+' class="o" data-l="'+lab+'">–</'+tag+'>';const b=a[0],lo=a[a.length-1];
+      return '<'+tag+' class="o" data-l="'+esc(lab)+'"><b>'+n2(b.k)+'</b>'+bkt(b.b)+'<small>'+n2(gr(100*(1-TX)*b.k))+' zł</small>'+(a.length>1&&lo.k<b.k?'<small>+'+n2(gr(100*(1-TX)*b.k)-gr(100*(1-TX)*lo.k))+' zł vs '+BK[lo.b]+'</small>':'')+
+      '<button type="button" class="sb'+(inS(m,o)?' on':'')+'" data-add="'+i+'" data-o="'+o+'" aria-pressed="'+inS(m,o)+'">'+(inS(m,o)?'✓ dodano':'+ kupon')+'</button></'+tag+'>'};const cell=o=>box(o,'td',o);
+    const det=OPEN.has(mid(m))?'<tr class="det"><td colspan="8">'+MG.map(g=>{const bs=g[1].filter(o=>m.o[o].length).map(o=>box(o,'div',XS[o])).join('');return bs?'<p class="mgl">'+g[0]+'</p><div class="mgr">'+bs+'</div>':''}).join('')+'<p class="mgl">Kursy 1X2 u każdego bukmachera</p><table><tr><th>Bukmacher</th><th>1</th><th>X</th><th>2</th></tr>'+BKS.filter(b=>OS.some(o=>m.k[o+'|'+b])).map(b=>'<tr><td>'+bkt(b)+'</td>'+OS.map(o=>'<td>'+(m.k[o+'|'+b]?n2(m.k[o+'|'+b])+' <span class="mut">('+n2((1-TX)*m.k[o+'|'+b])+' po podatku)</span>':'–')+'</td>').join('')+'</tr>').join('')+'</table></td></tr>':'';
+    return '<tr><td>'+esc(dfmt(m.t))+'</td><td>'+esc(m.l)+'</td><td><b style="color:var(--ink)">'+esc(m.h)+'</b> – '+esc(m.a)+'</td>'+OS.map(cell).join('')+'<td class="mr">'+(m.mar!=null?n2(m.mar*100)+'%':'–')+'</td><td><button type="button" class="sb" data-all="'+i+'" aria-expanded="'+OPEN.has(mid(m))+'">'+(OPEN.has(mid(m))?'Zwiń':'Więcej rynków ('+m.nm+')')+'</button> <button type="button" class="sb" data-h="'+i+'">Historia</button></td></tr>'+det}).join('');
   const R=r.slice(0,150);
   $('ftb').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const m=R[+b.dataset.add],o=b.dataset.o,id=mid(m),j=slip.findIndex(x=>x.id===id);
     if(j>=0&&slip[j].o===o)slip.splice(j,1);else if(j>=0)slip[j].o=o;else slip.push({id,o});localStorage.setItem('cm-slip',JSON.stringify(slip));render();kup()});
