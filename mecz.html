@@ -183,7 +183,9 @@ let slip=load('cm-slip');
 
 function toast(h){let e=document.querySelector('.toast');if(e)e.remove();e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.innerHTML=h;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}
 
-rpc('sk_dane').catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('timeout'),ms))]);
+const kopia=()=>fetch('/data.json?nc='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+tmo(rpc('sk_dane'),6000).catch(()=>kopia()).then(d=>{
   if(d.podatek){if(d.podatek.stawka!=null)TX=+d.podatek.stawka;if(TX>1)TX/=100;if(d.podatek.prog)PIT.prog=+d.podatek.prog;if(d.podatek.wygrana!=null)PIT.w=+d.podatek.wygrana}
   const ms=d.mecze||[];ALL=ms;M=ms.find(m=>m.f===F)||(F.length>6?ms.find(m=>String(m.f).endsWith(F.slice(-8))):null);
   if(!M){$('ld').remove();$('tt').textContent='Nie ma tego meczu w ofercie';$('ts').textContent='Mecz już się rozpoczął albo bukmacherzy zdjęli go z oferty.';
@@ -193,8 +195,8 @@ rpc('sk_dane').catch(()=>fetch('data.json').then(r=>r.json())).then(d=>{
   $('tt').innerHTML=esc(M.h)+' – '+esc(M.a)+' <span class="flag">wersja testowa</span>';
   const g=M.g||d.pobrano;$('ts').textContent='Kursy pobrane '+(g?hm(g):'niedawno')+'. Wszystkie wypłaty po 12% podatku od stawki.';
   renderOdds();
-  Promise.all([rpc('ser_druzyna',{p_nazwa:M.h}).catch(()=>null),rpc('ser_druzyna',{p_nazwa:M.a}).catch(()=>null)]).then(r=>{SER=r;if(X)renderRest()});
-  return rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}).then(x=>{X=x||{};if(X.ruch)for(const k of Object.keys(X.ruch))if(!BKS.includes(k.split('|')[0]))delete X.ruch[k];renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
+  Promise.all([rpc('ser_druzyna',{p_nazwa:M.h}).catch(()=>null),rpc('ser_druzyna',{p_nazwa:M.a}).catch(()=>null)]).then(r=>{SER=r;if(X&&X.druzyny)renderRest()});
+  return tmo(rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}),12000).then(x=>{X=x||{};if(X.ruch)for(const k of Object.keys(X.ruch))if(!BKS.includes(k.split('|')[0]))delete X.ruch[k];renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
 }).catch(()=>{$('ld').textContent='Nie udało się wczytać kursów. Odśwież stronę za chwilę.'});
 
 /* 1. Kursy 1X2 po podatku */
