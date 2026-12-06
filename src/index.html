@@ -298,6 +298,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .qleg .qt{flex-basis:100%}
 .mbk{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;font-size:14px}.mbk label{font-weight:800;color:var(--ink)}.mbk select{font:inherit;font-weight:700;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:38px}.mbk.on select{border-color:var(--nav);box-shadow:0 0 0 1px var(--nav)}
 .mbc{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px;line-height:1.4;color:var(--ink)}.mbc p{margin:0 0 4px}.mbc .mbh{font-weight:800}.mbc .mbn{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.mbc .mbn b{font-size:22px;font-weight:800;color:#b45309;font-variant-numeric:tabular-nums}.mbc .mbn b.ok{color:#15803d}.mbc .mbm{font-size:12px;color:var(--mut);margin:4px 0 0}.mbc .mbm summary{cursor:pointer;font-weight:700;color:#1d4ed8;font-size:13px;min-height:24px}.mbc .mbn b{font-size:20px}.mbc .mbn span{flex:1 1 180px;font-size:13px;line-height:1.3}
+.mmh{margin:6px 0 0;font-size:13px;color:#334155;line-height:1.4}.mmh b{color:var(--ink)}.mmh span{color:var(--mut)}
 .odd .gp.dn{color:#b45309}.odd[aria-pressed=true] .gp.dn{color:#fcd34d}.odd .gm{font-size:12px;font-weight:600;color:#64748b;line-height:1.15}.odd2 .bx2 i.dn{color:#b45309}
 .qlg2{display:block;margin-top:3px;font-size:13px}.qlg2 .g{color:#15803d}.qlg2 .r{color:#b91c1c;margin-right:4px}
 .dz{margin-top:22px;margin-bottom:6px}.dz h2{margin:0 0 10px;font-size:20px}
@@ -377,7 +378,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <div class="mbc" id="mbc" hidden></div>
   <div class="ctrl" id="ctrl" hidden>
    <fieldset id="mybk"><legend>Moi bukmacherzy (gdzie masz konto)</legend></fieldset>
-   <div><label class="lb" for="sort">Sortuj</label><select id="sort"><option value="t">Po godzinie meczu</option><option value="g">Największa różnica wypłaty</option></select></div>
+   <div><label class="lb" for="sort">Sortuj</label><select id="sort"><option value="t">Po godzinie meczu</option><option value="g">Największa różnica wypłaty</option><option value="m">Najniższa marża 1X2</option></select></div>
    <div><label class="lb" for="mingap">Różnica wypłaty co najmniej</label><select id="mingap"><option value="0">dowolna</option><option value="0.03">3%</option><option value="0.05">5%</option><option value="0.08">8%</option></select></div>
    <div><span class="lb">Kurs od–do</span><input id="kmin" type="number" inputmode="decimal" step="0.05" min="1" placeholder="od" aria-label="Kurs od"> <input id="kmax" type="number" inputmode="decimal" step="0.05" min="1" placeholder="do" aria-label="Kurs do"></div>
   </div>
@@ -650,9 +651,14 @@ function renderSlip(){
 
 /* Licznik „ile kosztuje jedno konto” (Daniel 6.12): z aktualnej oferty, tylko kursy z tej samej chwili (20 min), po podatku */
 const QLG0=$('qlg2').innerHTML;
+/* Daniel 6.12 („ma być najrzetelniej”): marża liczona z kursów jednego bukmachera z tej samej chwili; przy „najwyższych kursach” tylko bukmacherzy z kursami pobranymi do 20 min od najświeższych */
+const MKT=[['1X2',['1','X','2'],'k'],['Gole 2,5',['O','U'],'r'],['Obie strzelą',['T','N'],'r'],['Gole 0,5',['O05','U05'],'r'],['Gole 1,5',['O15','U15'],'r'],['Gole 3,5',['O35','U35'],'r'],['Gole 4,5',['O45','U45'],'r'],['Gole gospodarza 0,5',['HO05','HU05'],'r'],['Gole gospodarza 1,5',['HO15','HU15'],'r'],['Gole gościa 0,5',['AO05','AU05'],'r'],['Gole gościa 1,5',['AO15','AU15'],'r']];
+const marB=(m,b,os,src)=>{const d=src==='k'?m.k:(m.r||{});let t=0;for(const o of os){const v=d[o+'|'+b];if(!v)return null;t+=1/v}return t-1};
+const marBest=m=>{const a=BKS.filter(b=>OUT.every(o=>m.k[o+'|'+b]));if(a.length<3)return null;const nw=Math.max(...a.map(b=>+ageOf(m,b))),fb=a.filter(b=>nw-ageOf(m,b)<=AGW);if(fb.length<3)return null;const v=OUT.reduce((t,o)=>t+1/Math.max(...fb.map(b=>m.k[o+'|'+b])),0)-1;marBest.n=fb.length;return v};
+const pm=v=>(v*100).toLocaleString('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const bx2m=(mk,he,hi)=>{const MB=where;if(!mk)return '<span class="bx2"><em>brak '+BKW[MB]+'</em></span>';const me=ef(MB,mk);return '<span class="bx2">'+(me>=he-1e-9?'<i>✓ najwyższy</i>':'<i class="dn">−'+pct(he/me-1)+'</i>')+'</span>'};
 function mbCost(){const e=$('mbc'),MB=BKS.includes(where)?where:'';$('mbk').classList.toggle('on',!!MB);
-  $('qlg2').innerHTML=MB?'Kursy '+BK[MB]+' · <b class="g">✓</b> najwyższy po podatku · <b style="color:#b45309">−zł</b> o tyle mniej niż u najlepszego, przy stawce 100 zł po podatku · <b class="g">▲</b><b class="r">▼</b> ruch kursu':QLG0;
+  $('qlg2').innerHTML=MB?'Kursy '+BK[MB]+' · <b class="g">✓</b> najwyższy po podatku · <b style="color:#b45309">−zł</b> o tyle mniej niż u najlepszego, przy stawce 100 zł po podatku · <b class="g">▲</b><b class="r">▼</b> ruch kursu · marża to zarobek bukmachera wliczony w kursy: niższa marża, wyższe kursy za ten sam wynik':(st.sort==='m'?QLG0+'<span class="qlg2">Marża to zarobek bukmachera wliczony w kursy: niższa marża, wyższe kursy za ten sam wynik.</span>':QLG0);
   if(!MB||!DATA){e.hidden=true;return}
   const now=Date.now();let n=0,nb=0,sd=0,se=0,nm=0,bks=new Set();
   for(const m of DATA.mecze){if(new Date(m.t)<=now)continue;const a=BKS.filter(b=>OUT.every(o=>m.k[o+'|'+b]));if(!a.includes(MB))continue;const nw=Math.max(...a.map(b=>+ageOf(m,b))),fb=a.filter(b=>nw-ageOf(m,b)<=AGW);if(fb.length<3||!fb.includes(MB))continue;
@@ -697,6 +703,9 @@ function render(){
     if(fb.length){const f=OUT.map(o=>fb.reduce((a,b)=>a+(1/m.k[o+'|'+b])/OUT.reduce((t,q)=>t+1/m.k[q+'|'+b],0),0)/fb.length);
       const pf=f.map(v=>Math.round(v*100));
       pr='<div class="pr" title="Szansa według kursów: średnia z '+fb.length+' bukmacherów po odjęciu ich marży. To nie jest typ."><span class="pl">Szansa wg kursów</span><span class="pb">'+OUT.map((o,i)=>'<i class="p'+i+'" style="width:'+(f[i]*100).toFixed(1)+'%"></i>').join('')+'</span><span class="pv">'+OUT.map((o,i)=>'<span><b>'+o+'</b> '+pf[i]+'%</span>').join('')+'</span></div>'}
+    const mar=MB?marB(m,MB,OUT,'k'):marBest(m);
+    const mh=MB?(()=>{const l=MKT.map(x=>({n:x[0],v:marB(m,MB,x[1],x[2])})).filter(x=>x.v!=null).sort((a,b)=>a.v-b.v);if(l.length<2)return '';const t=l[0],x=l.find(y=>y.n==='1X2');
+      return '<p class="mmh">Najniższa marża '+BK[MB]+' w tym meczu: <b>'+t.n+' '+pm(t.v)+'</b>'+(x&&t.n!=='1X2'?' · 1X2 '+pm(x.v):'')+'<span> · z '+l.length+' rynków, kursy z '+esc(tm(ageOf(m,MB)))+'</span></p>'})():(st.sort==='m'&&mar!=null?'<p class="mmh">Marża 1X2 przy najwyższych kursach: <b>'+pm(mar)+'</b><span> · '+marBest.n+' bukmacherów, kursy z tej samej chwili</span></p>':'');
     const isOpen=open.has(id);
     const tbl=isOpen?'<div class="tbl"><table><tr><th></th>'+BKS.map(b=>'<th>'+bkb(b)+'</th>').join('')+'</tr>'+info.map(x=>'<tr><td>'+x.o+'</td>'+x.all.map(r=>{
         if(!r.k)return '<td class="off">–</td>';
@@ -705,13 +714,14 @@ function render(){
         return '<td class="'+(best?'best':'')+(mine?'':' off')+'">'+n2(r.k)+mv+'</td>'}).join('')+'</tr>').join('')+'</table><p>▲▼ ruch kursu w ostatnich godzinach. Zielony = najwyższa wypłata po podatku'+(BKS.some(b=>txb(b)===0)&&+$('tx').value>0?' (Betclic bez podatku od stawki, więc niższy kurs może wypłacić więcej)':'')+'.</p></div>':'';
     const dd=new Date(m.t),wd=dd.toLocaleDateString('pl-PL',{weekday:'long',timeZone:TZ});
     const html='<article class="m"><div class="mi"><div class="lg">'+esc(m.l)+' · '+esc(wd.charAt(0).toUpperCase()+wd.slice(1))+' '+esc(tm(m.t))+(m.g?'<span class="ga'+(Date.now()-new Date(m.g)>3*36e5?' old':'')+'" title="Kursy STS, Fortuny i Superbetu dla lig zagranicznych pobieramy rzadziej: 2 h przed meczem co 30 min, w dniu meczu co godzinę, poza tym co 6 h. Betclic i Betfan co 5–30 min."> · kursy z '+esc(tm(m.g))+'</span>':'')+'</div><div class="vs">'+esc(m.h)+'<i>vs</i>'+esc(m.a)+'</div></div>'+
-      '<div class="ob">'+btns+'</div>'+more+(window.SER?window.SER.serie(m):'')+
+      '<div class="ob">'+btns+'</div>'+mh+more+(window.SER?window.SER.serie(m):'')+
       '<div class="meta">'+(window.ALR?window.ALR.przycisk(m):'')+(m.f?'<a class="ana" href="/mecz.html?f='+encodeURIComponent(m.f)+'">Analiza meczu ›</a>':'')+'<button type="button" class="cmp" data-cmp="'+esc(id)+'" aria-expanded="'+isOpen+'">'+(isOpen?'Zwiń':BKS.filter(b=>OUT.some(o=>m.k[o+'|'+b])).length+' bukmacherów · podatek policzony ›')+'</button></div>'+tbl+'</article>';
-    return {m,mg,anyIn,html};
+    return {m,mg,mar,anyIn,html};
   }).filter(r=>r.anyIn&&r.mg>=mingap);
   if(st.sort==='g')rows.sort((a,b)=>b.mg-a.mg);
+  if(st.sort==='m')rows.sort((a,b)=>(a.mar??9)-(b.mar??9)||(a.m.t<b.m.t?-1:1));
   let html='',cur='';
-  if(st.sort==='g'){html='<div class="list">'+rows.map(r=>r.html).join('')+'</div>'}
+  if(st.sort!=='t'){html='<div class="list">'+rows.map(r=>r.html).join('')+'</div>'}
   else{for(const r of rows){const [d,sub]=dayName(r.m.t);if(d!==cur){if(cur)html+='</div>';html+='<h2 class="day">'+esc(d)+(sub?'<span>'+esc(sub)+'</span>':'')+'</h2><div class="list">';cur=d}html+=r.html}if(cur)html+='</div>'}
   $('list').innerHTML=html||'<p class="note">Żaden mecz nie spełnia filtrów.</p>';
   const nAct=(+st.mingap>0)+(!!(st.kmin||st.kmax))+(books.length<BKS.length);
