@@ -124,7 +124,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .odd .pp{font-size:12px;font-weight:600;color:#64748b;line-height:1.1;margin-top:1px;font-variant-numeric:tabular-nums}.odd2 .bx2 em{font-style:normal;font-size:12px;font-weight:700;color:#475569}.odd2 .bx2{max-width:100%;flex-wrap:wrap;row-gap:1px}.odd2 .bx2 .bkb{flex-shrink:0}
 .odd .mv2{font-size:12px;margin-left:3px;vertical-align:2px}
 .odd .mv2.up{color:#15803d}.odd .mv2.dn{color:#b91c1c}
-.odd .gp{font-size:12px;font-weight:800;color:var(--g);text-align:center;line-height:1.15}
+.odd .gp{font-size:12px;font-weight:800;color:var(--g);text-align:center;line-height:1.15}.odd .gp small{display:block;font-size:12px;font-weight:600;opacity:.85}
 .odd.sig{color:var(--ink)}
 .odd.sig .k{font-size:19px;font-weight:800}
 .odd[aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:#cbd5e1;box-shadow:0 0 0 2px var(--y) inset}
@@ -377,7 +377,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <p class="upd" id="upd" aria-live="polite">Ładuję kursy…</p>
   <div id="promo"></div>
   <div class="fl"><span id="count"></span><button type="button" id="reset" hidden>Wyczyść filtry</button></div>
-  <p class="qleg">Procent pod kursem to szansa według <span style="white-space:nowrap">kursów<button type="button" class="qi" data-qi="s" aria-expanded="false" aria-label="Co to jest szansa według kursów?">?</button></span><span class="qlg2"><b class="g">+%</b> o tyle więcej wypłaca najlepszy bukmacher niż najsłabszy · <b class="g">▲</b><b class="r">▼</b> kurs wzrósł lub spadł w ostatnich godzinach</span></p>
+  <p class="qleg">Procent pod kursem to szansa według <span style="white-space:nowrap">kursów<button type="button" class="qi" data-qi="s" aria-expanded="false" aria-label="Co to jest szansa według kursów?">?</button></span><span class="qlg2"><b class="g">+zł</b> o tyle więcej wypłaci najlepszy bukmacher niż najsłabszy, przy stawce 100 zł po podatku · <b class="g">▲</b><b class="r">▼</b> kurs wzrósł lub spadł w ostatnich godzinach</span></p>
   <div id="list"><p class="note">Ładuję kursy…</p></div>
  </main>
 
@@ -427,16 +427,16 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 <footer>
  <div class="in">
   <p class="note"><b class="rg">Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b> <a href="/metoda.html">O metodzie: jak liczymy i skąd dane</a></p>
-  <p class="note"><span class="rg">18+. Hazard może uzależniać. Pomoc: <a href="https://www.kcpu.gov.pl" rel="noopener">kcpu.gov.pl</a>.</span> Graj tylko u legalnych bukmacherów z listy Ministerstwa Finansów. Ta strona nie przyjmuje zakładów i nie daje typów. Pokazuje tylko, ile realnie wypłaca każdy kurs. Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. To nie jest doradztwo finansowe ani prawne.</p>
-  <p class="note">SprawdźKurs porównuje kursy STS, Fortuny, Superbetu, Betclic i Betfanu. Kursy odświeżamy automatycznie, przed meczem nawet co kilka minut (ligi zagraniczne u STS, Fortuny i Superbetu rzadziej, godzina kursów przy meczu). Wszystkich bukmacherów porównujemy domyślnie na tych samych zasadach, z podatkiem 12%. Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu. Serwis nie ma współpracy afiliacyjnej z żadnym bukmacherem.</p>
+  <p class="note"><span class="rg">18+. Hazard może uzależniać. Pomoc: <a href="https://www.kcpu.gov.pl" rel="noopener">kcpu.gov.pl</a>.</span> Hazard wiąże się z ryzykiem utraty pieniędzy. Udział w nielegalnych grach hazardowych jest karany na podstawie Kodeksu karnego skarbowego. Porównujemy tylko bukmacherów, którzy mają zezwolenie Ministra Finansów na urządzanie zakładów wzajemnych (<a href="https://www.gov.pl/web/finanse/legalne-gry-hazardowe-przez-internet" rel="noopener">lista MF</a>). Nie dajemy typów. Pokazujemy tylko, ile realnie wypłaca każdy kurs. Nie mamy współpracy afiliacyjnej: bukmacherzy nie płacą nam za miejsce w porównaniu, kolejność wynika tylko z wypłaty. To nie jest doradztwo finansowe ani prawne.</p>
+  <p class="note">SprawdźKurs porównuje kursy STS, Fortuny, Superbetu, Betclic i Betfanu. Kursy odświeżamy automatycznie, przed meczem nawet co kilka minut (ligi zagraniczne u STS, Fortuny i Superbetu rzadziej, godzina kursów przy meczu). Wszystkich bukmacherów porównujemy domyślnie na tych samych zasadach, z podatkiem 12%. Zawsze sprawdź kurs u bukmachera przed zawarciem zakładu.</p>
   <p class="note" id="stamp"></p>
   <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a> · <a href="/serie.html">Serie i prawda o nich</a> · <a href="/alerty.html">Obserwowane kursy</a> · <a href="/wyszukiwarka.html">Wyszukiwarka zaawansowana</a></p>
  </div>
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261205224319"></script>
-<script src="/alerty.js?v=20261205224319"></script>
+<script src="/serie.js?v=20261206074758"></script>
+<script src="/alerty.js?v=20261206074758"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -653,7 +653,7 @@ function render(){
     const btns=info.map(x=>{
       const on=slip.some(s=>s.id===id&&s.o===x.o),sig=x.o===mgo&&mg>0;
       const who=x.who.length>2?'wszędzie':x.who.join(', '),whoH=x.wb.length>2?'wszędzie':x.wb.map(bkb).join('');
-      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="hd"><span class="ty">'+x.o+'</span><span class="bk">'+(x.hi?whoH:'')+'</span></span><span class="k">'+(x.hi?n2(x.hi):'–')+(()=>{const pv=x.hi&&x.wb.length?(m.p||{})[x.o+'|'+x.wb[0]]:null;if(!pv||Math.abs(pv-x.hi)<0.005)return '';const up=x.hi>pv,t=(up?'Kurs wzrósł: ':'Kurs spadł: ')+n2(pv)+' → '+n2(x.hi)+' ('+BK[x.wb[0]]+')';return '<span class="mv2 '+(up?'up':'dn')+'" title="'+t+'" aria-label="'+t+'">'+(up?'▲':'▼')+'</span>'})()+'</span>'+(x.hi&&x.wb.every(b=>txb(b)===0)&&+$('tx').value>0?'<span class="nt">bez podatku</span>':'')+(x.gap>0.004?'<span class="gp" title="Tyle więcej wypłaci najlepszy bukmacher niż najsłabszy">+'+pct(x.gap)+'</span>':'')+pcs(chance(m,x.o))+'</button>'}).join('');
+      return '<button type="button" class="odd'+(sig?' sig':'')+'" data-id="'+esc(id)+'" data-o="'+x.o+'" aria-pressed="'+on+'"'+(x.hi?'':' disabled')+' aria-label="Typ '+x.o+', najlepszy kurs '+(x.hi?n2(x.hi):'brak')+(x.who.length?' w '+esc(x.who.join(', ')):'')+(sig?', '+pct(mg)+' więcej niż u najgorszego bukmachera':'')+(on?', w kuponie':'')+'"><span class="hd"><span class="ty">'+x.o+'</span><span class="bk">'+(x.hi?whoH:'')+'</span></span><span class="k">'+(x.hi?n2(x.hi):'–')+(()=>{const pv=x.hi&&x.wb.length?(m.p||{})[x.o+'|'+x.wb[0]]:null;if(!pv||Math.abs(pv-x.hi)<0.005)return '';const up=x.hi>pv,t=(up?'Kurs wzrósł: ':'Kurs spadł: ')+n2(pv)+' → '+n2(x.hi)+' ('+BK[x.wb[0]]+')';return '<span class="mv2 '+(up?'up':'dn')+'" title="'+t+'" aria-label="'+t+'">'+(up?'▲':'▼')+'</span>'})()+'</span>'+(x.hi&&x.wb.every(b=>txb(b)===0)&&+$('tx').value>0?'<span class="nt">bez podatku</span>':'')+(x.gap>0.004?'<span class="gp" title="Przy stawce 100 zł najlepszy bukmacher wypłaci o tyle więcej niż najsłabszy (po podatku), czyli +'+pct(x.gap)+'">+'+zl(100*(x.he-x.he/(1+x.gap)))+'<small>vs najsłabszy</small></span>':'')+pcs(chance(m,x.o))+'</button>'}).join('');
     const rr=m.r||{},x2=XM.map(o=>{const all=BKS.map(b=>({b,k:rr[o+'|'+b]})).filter(r=>r.k&&books.includes(r.b));if(!all.length)return '';const he=Math.max(...all.map(r=>ef(r.b,r.k))),lo0=Math.min(...all.map(r=>ef(r.b,r.k))),tp=all.filter(r=>ef(r.b,r.k)===he),hi=tp[0].k,lo=hi*lo0/he,wb=tp.map(r=>r.b),on=slip.some(s=>s.id===id&&s.o===o);
       return '<button type="button" class="odd odd2" data-id="'+esc(id)+'" data-o="'+o+'" aria-pressed="'+on+'" aria-label="'+XL[o]+', najlepszy kurs '+n2(hi)+'"><span class="t2">'+XS[o]+'</span><span class="k">'+n2(hi)+'</span><span class="bx2">'+(wb.length===1?bkb(wb[0]):'')+(hi/lo-1>0.004?'<i>+'+pct(hi/lo-1)+'</i>':'')+'</span>'+pcs(chance(m,o))+'</button>'}).join('');
     const btn2=(o,lbl)=>{const all=BKS.map(b=>({b,k:rr[o+'|'+b]})).filter(r=>r.k&&books.includes(r.b));if(!all.length)return '';const he=Math.max(...all.map(r=>ef(r.b,r.k))),lo0=Math.min(...all.map(r=>ef(r.b,r.k))),tp=all.filter(r=>ef(r.b,r.k)===he),hi=tp[0].k,lo=hi*lo0/he,wb=tp.map(r=>r.b),on=slip.some(s=>s.id===id&&s.o===o);
@@ -851,7 +851,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261205224319',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261206074758',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
