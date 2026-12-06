@@ -227,7 +227,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .aud .kd span{display:block;margin-top:2px;font-size:17px}
 .aud .ak{margin:6px 0 0;font-size:12.5px;color:#94a3b8}
 .aud .ab{display:block;margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(134,239,172,.15);color:#86efac;font-weight:700;font-size:15px}
-#add.mini>*:not(.keep){display:none!important}.addmore{display:none;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:15px;padding:6px 0;cursor:pointer}#add.mini .addmore{display:inline-block!important}
+#add.mini>*:not(.keep){display:none!important}.addmore{display:none;border:0;background:none;color:#1d4ed8;font-weight:700;font-size:15px;padding:6px 0;cursor:pointer}#add .addmore{display:none!important}
 .add input[type=search]{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .qres{margin-top:6px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .qr{padding:10px 12px;border-bottom:1px solid var(--soft)}.qr:last-child{border-bottom:0}
@@ -237,7 +237,7 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .qr .qb button[aria-pressed=true]{background:var(--nav);color:var(--y);border-color:var(--nav)}
 .qn{padding:10px 12px;font-size:13.5px;color:var(--mut)}.qn button,.pbtn{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--soft);border-radius:10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .paste{margin-top:10px;font-size:14px}
-.ptop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.pbig{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px 10px;border:2px solid var(--nav);border-radius:12px;background:var(--nav);color:#fff;font:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer}.pbig+.pbig{background:#fff;color:var(--nav)}@media(max-width:340px){.ptop{grid-template-columns:1fr}}.paste summary{cursor:pointer;color:var(--b);font-weight:600;min-height:32px;display:flex;align-items:center}
+.ptop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}.pbig{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px 10px;border:2px solid var(--nav);border-radius:12px;background:var(--nav);color:#fff;font:inherit;font-size:15px;font-weight:800;line-height:1.2;cursor:pointer}.pbig+.pbig{background:#fff;color:var(--nav)}.add .ptop{margin:0 0 8px}.add .pbig{min-height:46px;font-size:15px;font-weight:700;background:#fff;color:var(--nav);border:1.5px solid #94a3b8}.qh{margin:8px 0 4px;font-size:13.5px;font-weight:700;color:var(--ink)}.por{margin:12px 0 6px;font-size:13.5px;color:var(--mut)}#paste>summary{display:none}.paste{margin-top:0}.pv{margin:4px 0 0;font-size:13px}.whr{margin:4px 0 14px}.whr select{width:100%}.empty p{margin:0 0 10px;font-size:15px;color:var(--ink)}.emb{width:100%;min-height:48px;border:0;border-radius:12px;background:#16a34a;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}@media(max-width:340px){.ptop{grid-template-columns:1fr}}.paste summary{cursor:pointer;color:var(--b);font-weight:600;min-height:32px;display:flex;align-items:center}
 .paste textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:15px;resize:vertical}
 #slipx .sl li em{font-style:normal;font-size:12px;font-weight:600;color:#92400e;background:#fef3c7;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .exbox{margin:0 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.exbox .exh{margin:0 0 6px;font-weight:700;font-size:14px}.exbox ol{margin:0 0 8px;padding-left:18px;font-size:13.5px;color:var(--mut)}.exbox ol b{color:var(--ink)}
@@ -383,31 +383,31 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 
  <aside class="side" id="side">
  <form class="calc" id="calc" aria-label="Kupon i kalkulator wypłaty">
-  <div class="sh"><h2 id="calch">Twój kupon</h2><span class="shb"><button type="button" class="clr" id="clrslip" hidden>Wyczyść</button><button type="button" class="x" id="close" aria-label="Zamknij">✕</button></span></div>
+  <div class="sh"><h2 id="calch">Porównaj swój kupon</h2><span class="shb"><button type="button" class="clr" id="clrslip" hidden>Wyczyść</button><button type="button" class="x" id="close" aria-label="Zamknij">✕</button></span></div>
   <details class="typy" id="typy" hidden><summary id="typys">Twoje typy</summary><div id="typyl"></div></details>
   <div class="add" id="add">
    <button type="button" class="addmore keep" id="addmore">+ Dodaj mecz lub wklej kupon</button>
-   <div class="ptop"><label class="pbig" for="shot" role="button" tabindex="0">📷 Wczytaj zrzut ekranu kuponu</label><button type="button" class="pbig" id="pastego">📋 Wklej cały kupon</button><input type="file" id="shot" accept="image/*" hidden></div>
-   <label class="lb" for="q">Masz już swój kupon? Wpisz mecz</label>
-   <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="np. Legia albo Lech Cracovia" enterkeyhint="search">
-   <div id="qres" class="qres" hidden></div>
-   <label class="lb keep" for="where" style="margin-top:10px">Gdzie masz ten kupon?</label>
-   <select id="where" class="keep"><option value="">Nie podam</option></select>
-   <details class="paste" id="paste"><summary>Tekst kuponu (wklej i dopasuj)</summary>
+   <label class="lb keep" for="q" id="ql">Wpisz mecz ze swojego kuponu</label>
+   <input class="keep" id="q" type="search" autocomplete="off" spellcheck="false" placeholder="np. Legia albo Lech Cracovia" enterkeyhint="search">
+   <div id="qres" class="qres keep" hidden></div>
+   <p class="por">albo dodaj cały kupon naraz:</p>
+   <div class="ptop"><label class="pbig" for="shot" role="button" tabindex="0">📷 Zrzut ekranu</label><button type="button" class="pbig" id="pastego">📋 Wklej tekst</button><input type="file" id="shot" accept="image/*" hidden></div>
+   <details class="paste" id="paste"><summary>Tekst kuponu</summary>
     <p class="shoti" id="shoti">Zrzut odczytujemy w Twojej przeglądarce. Nie wysyłamy go nigdzie.</p>
     <textarea id="ptxt" rows="5" placeholder="Wklej tekst kuponu skopiowany od bukmachera, np.&#10;Legia Warszawa - GKS Katowice 1&#10;Lech Poznań - Motor Lublin X"></textarea>
     <button type="button" id="pgo" class="pbtn">Dopasuj do naszych kursów</button>
     <div id="pres" class="pres" aria-live="polite"></div>
    </details>
-   <p class="kinfo" style="margin:8px 0 0">Kupon zostaje w Twojej przeglądarce. Nie wysyłamy go nigdzie i nie używamy do marketingu.</p>
+   <p class="kinfo pv">Kupon zostaje tylko w Twojej przeglądarce.</p>
   </div>
-  <p class="empty" id="slipempty">Kliknij kurs przy meczu i zobacz, gdzie wypłacisz najwięcej za cały kupon. Zawsze porównujemy wszystkich bukmacherów, którzy mają mecz w ofercie.</p><div class="exbox" id="exbox" hidden></div>
+  <div class="empty" id="slipempty"><p>Dodaj mecze ze swojego kuponu: kliknij kurs przy meczu na liście. Porównamy wypłatę u wszystkich bukmacherów.</p><button type="button" class="emb" id="emgo">Wybierz mecze z listy ↓</button></div><div class="exbox" id="exbox" hidden></div>
   <div id="slipx" hidden></div>
   <ul class="sl" id="slipl" hidden></ul>
   <div class="stk"><label class="lb" for="st">Stawka (zł): wpisz własną albo kliknij kwotę</label>
    <div class="stkr"><input id="st" type="number" inputmode="decimal" min="1" step="1" value="30">
     <div class="qs" role="group" aria-label="Szybka stawka"><button type="button" data-q="10">10</button><button type="button" data-q="30">30</button><button type="button" data-q="50">50</button><button type="button" data-q="100">100</button></div></div></div>
   <div class="slip" id="slip" hidden></div>
+  <div class="whr" id="whr" hidden><label class="lb" for="where">Twój bukmacher (opcjonalnie): porównamy kupon z nim</label><select id="where"><option value="">Nie wybrano</option></select></div>
   <details class="adv" id="adv" open><summary id="advs">Własny kurs i podatki</summary>
   <div class="row">
     <div><label class="lb" for="od">Kurs łączny</label><input id="od" type="number" inputmode="decimal" min="1.01" step="0.01" value="3.00"></div>
@@ -435,8 +435,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261206080430"></script>
-<script src="/alerty.js?v=20261206080430"></script>
+<script src="/serie.js?v=20261206081140"></script>
+<script src="/alerty.js?v=20261206081140"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -513,7 +513,7 @@ $('mybk').addEventListener('change',()=>{my=[...$('mybk').querySelectorAll('inpu
 ['sort','mingap','kmin','kmax'].forEach(id=>{$(id).value=st[id];$(id).addEventListener('input',()=>{st[id]=$(id).value;save('cm-flt',st);render()})});
 
 /* arkusz kuponu na telefonie */
-const sheet=on=>{const sd=$('side');sd.classList.toggle('open',on);$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':'';
+const sheet=on=>{const sd=$('side');sd.classList.toggle('open',on);window.updFix&&updFix();$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':'';
   /* od razu wynik: przy pełnym kuponie przewiń arkusz do stawki i wypłat */
   if(on&&innerWidth<=980){const t=slip.length&&!$('slip').hidden?$('st').closest('.stk'):null;sd.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-sd.getBoundingClientRect().top+sd.scrollTop-56):0}};
 $('bar').onclick=()=>sheet(true);$('bd').onclick=()=>sheet(false);$('close').onclick=()=>sheet(false);
@@ -573,7 +573,7 @@ const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'z
 let prevOrder='',flashT=0;
 function renderSlip(){
   const box=$('slip'),bar=$('bar'),ul=$('slipl'),adv=$('adv');
-  $('add').classList.toggle('mini',slip.length>0&&!addOpen);
+  $('add').classList.toggle('mini',slip.length>0&&!addOpen);$('ql').textContent=slip.length?'Dodaj kolejny mecz z kuponu':'Wpisz mecz ze swojego kuponu';
   {const live=new Set(slip.map(x=>x.id+'|'+x.o));let ch=false;for(const k of Object.keys(dod)){const r=k.slice(k.indexOf('|')+1);if(!live.has(r)){delete dod[k];ch=true}}if(ch)save('cm-dod',dod)}
   const ms=DATA?new Map(DATA.mecze.map(m=>[mid(m),m])):new Map();
   if(DATA)slip=slip.filter(x=>ms.has(x.id));
@@ -583,9 +583,9 @@ function renderSlip(){
   $('clrslip').hidden=!(slip.length||extra.length);
   const s=+$('st').value||0;
   document.querySelectorAll('.qs [data-q]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===s)));
-  if(!DATA||!slip.length){window.updFix&&updFix();box.hidden=true;ul.hidden=true;$('slipempty').hidden=!!extra.length;$('calch').textContent='Ile naprawdę dostaniesz';adv.setAttribute('data-solo','');adv.open=false;renderExbox();prevOrder='';bar.innerHTML='<span>Kliknij kurs — zobacz, gdzie wypłacisz najwięcej</span><b>Kupon ›</b>';return}
+  if(!DATA||!slip.length){window.updFix&&updFix();box.hidden=true;ul.hidden=true;$('slipempty').hidden=!!extra.length||!$('add').hidden;$('calch').textContent='Porównaj swój kupon';$('whr').hidden=true;$('st').closest('.stk').style.display=adv.open?'':'none';adv.setAttribute('data-solo','');adv.open=false;renderExbox();prevOrder='';bar.innerHTML='<span>Kliknij kurs — zobacz, gdzie wypłacisz najwięcej</span><b>Kupon ›</b>';return}
   if(adv.hasAttribute('data-solo')){adv.removeAttribute('data-solo');adv.open=false}
-  $('slipempty').hidden=true;$('exbox').hidden=true;$('bar').classList.remove('away');window.updFix&&updFix();$('clrslip').hidden=false;$('calch').textContent='Sprawdź, gdzie Twój kupon wypłaci najwięcej';
+  $('slipempty').hidden=true;$('exbox').hidden=true;$('whr').hidden=false;$('st').closest('.stk').style.display='';$('bar').classList.remove('away');window.updFix&&updFix();$('clrslip').hidden=false;$('calch').textContent='Porównaj swój kupon';
   const books=my.length?my:BKS;
   const per=books.map(b=>{let k=1;for(const x of slip){const v=kv(ms.get(x.id),x.o,b);if(!v)return {b,k:null};k*=v}return {b,k}});
   const ok0=per.filter(r=>r.k).map(r=>({...r,w:payout(s,r.k,r.b),age:Math.min(...slip.map(x=>+ageOf(ms.get(x.id),r.b)))})).sort((a,b)=>b.w-a.w),nw=ok0.length?Math.max(...ok0.map(r=>r.age)):0,ok=ok0.filter(r=>nw-r.age<=AGW),olds=ok0.filter(r=>nw-r.age>AGW),hi=ok.length?ok[0].k:0,lo=ok.length?ok[ok.length-1].k:0,whi=ok.length?ok[0].w:0,wlo=ok.length?ok[ok.length-1].w:0;
@@ -741,8 +741,8 @@ function qsearch(){const q=$('q').value.trim(),box=$('qres');
   box.hidden=false;
   if(!res.length){box.innerHTML='<div class="qn">Tego meczu nie mamy. '+scope()+'<br><button type="button" id="qx">Dodaj jako zdarzenie bez kursów</button></div>';
     $('qx').onclick=()=>{extra.push({t:q});save('cm-extra',extra);$('q').value='';qsearch();render()};return}
-  box.innerHTML=res.map((m,i)=>{const id=mid(m),cur=slip.find(x=>x.id===id);return '<div class="qr"><div class="qm">'+esc(m.h)+' – '+esc(m.a)+'</div><div class="qt">'+esc(m.l)+' · '+new Date(m.t).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</div><div class="qb">'+['1','X','2'].map(o=>{const v=best(m,o);return '<button type="button" data-qi="'+i+'" data-qo="'+o+'" aria-pressed="'+(cur&&cur.o===o)+'"'+(v?'':' disabled')+'>'+o+'<b>'+(v?n2(v):'–')+'</b></button>'}).join('')+'</div></div>'}).join('');
-  box.querySelectorAll('[data-qo]').forEach(b=>b.onclick=()=>{addPick(res[+b.dataset.qi],b.dataset.qo);$('q').value='';qsearch();render()})}
+  box.innerHTML='<p class="qh">Kliknij typ, który masz na kuponie:</p>'+res.map((m,i)=>{const id=mid(m),cur=slip.find(x=>x.id===id);return '<div class="qr"><div class="qm">'+esc(m.h)+' – '+esc(m.a)+'</div><div class="qt">'+esc(m.l)+' · '+new Date(m.t).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</div><div class="qb">'+['1','X','2'].map(o=>{const v=best(m,o);return '<button type="button" data-qi="'+i+'" data-qo="'+o+'" aria-pressed="'+(cur&&cur.o===o)+'"'+(v?'':' disabled')+'>'+o+'<b>'+(v?n2(v):'–')+'</b></button>'}).join('')+'</div></div>'}).join('');
+  box.querySelectorAll('[data-qo]').forEach(b=>b.onclick=()=>{addPick(res[+b.dataset.qi],b.dataset.qo);$('q').value='';qsearch();render();setTimeout(()=>{const k=document.querySelector('#slip .aud');if(k)k.scrollIntoView({block:'nearest',behavior:'smooth'})},60)})}
 /* Twoje typy: kupony zapisane w przeglądarce, wynik po meczach z public.sk_wyniki */
 function renderTypy(open){const el=$('typy');if(!load('cm-kupon',false)||!typy.length){el.hidden=true;return}
   el.hidden=false;if(open)el.open=true;$('typys').textContent='Twoje typy ('+typy.length+')';
@@ -757,7 +757,7 @@ function fetchWyniki(){const ids=[...new Set(typy.flatMap(t=>t.z).filter(z=>z.f&
 {const q=location.search.match(/[?&]kupon=([01])/);if(q)save('cm-kupon',q[1]==='1');$('add').hidden=!load('cm-kupon',false)}
 /* telefon (5.12, Daniel): jeden komplet przycisków. Pasek z „Porównaj kursy” i „Sprawdź kupon” jest przypięty na dole od pierwszego ekranu,
    dopóki gracz nie dojdzie do listy meczów; potem jego miejsce zajmuje pasek „Kupon”. Na komputerze zostają przyciski w banerze. */
-{const cf=$('ctafix'),mm=$('mecze');let raf=0;window.updFix=()=>{const top=mm?mm.getBoundingClientRect().top:0,on=innerWidth<=700&&!slip.length&&top>innerHeight*0.55;cf.classList.toggle('on',on);cf.setAttribute('aria-hidden',String(!on));cf.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1);$('bar').classList.toggle('away',on||(!slip.length&&top>innerHeight*0.55))};
+{const cf=$('ctafix'),mm=$('mecze');let raf=0;window.updFix=()=>{const top=mm?mm.getBoundingClientRect().top:0,on=innerWidth<=700&&!slip.length&&top>innerHeight*0.55&&!$('side').classList.contains('open');cf.classList.toggle('on',on);cf.setAttribute('aria-hidden',String(!on));cf.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1);$('bar').classList.toggle('away',on||(!slip.length&&top>innerHeight*0.55))};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;updFix()})},{passive:true});addEventListener('resize',()=>updFix());updFix()}
 let toastT=0;function toast(h){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=h;t.classList.toggle('top',innerWidth<=980&&$('side').classList.contains('open'));t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
 /* przykład w panelu kuponu wyłączony (5.12, Daniel: po kliknięciu bez przykładów; przykład tylko w banerze) */
@@ -765,6 +765,8 @@ const SHOW_EX=false;function renderExbox(){const el=$('exbox'),c=HEX[0];if(!c||!
   el.innerHTML='<p class="exh">Przykład: ten sam kupon za '+HS+' zł</p><ol>'+c.pk.slice().sort((a,b)=>a.m.t<b.m.t?-1:1).map(x=>'<li>'+esc(x.m.h)+' – '+esc(x.m.a)+' <b>'+x.o+'</b></li>').join('')+'</ol>'+c.per.map((r,i)=>'<div class="exr'+(i===0?' best':'')+'">'+bkb(r.b)+'<span>kurs '+n2(r.k)+(txb(r.b)===0&&+$('tx').value>0?' · bez podatku':'')+'</span><b>'+zl(r.w)+'</b></div>').join('')+'<p class="exd">Różnica: <b>'+zlf(c.per[0].w-c.per[c.per.length-1].w)+'</b></p><button type="button" class="exb" id="exbtn">Dodaj te mecze do kuponu</button>';
   el.hidden=false;$('exbtn').onclick=()=>{const c=HEX[0];if(!c)return;c.pk.forEach(x=>addPick(x.m,x.o));$('st').value=HS;render();calc&&calc();toast('Dodano przykład z banera: <b>'+zd(c.pk.length)+'</b>')}}
 $('pastego').onclick=()=>{$('paste').open=true;$('ptxt').focus();$('paste').scrollIntoView({block:'nearest'})};$('shot').addEventListener('change',()=>{$('paste').open=true});document.querySelector('label.pbig[for=shot]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('shot').click()}});
+$('adv').addEventListener('toggle',()=>{if(!slip.length)$('st').closest('.stk').style.display=$('adv').open?'':'none'});
+$('emgo').onclick=()=>{sheet(false);const mm=$('mecze');if(mm)mm.scrollIntoView({behavior:'smooth',block:'start'})};
 $('addmore').onclick=()=>{addOpen=true;$('add').classList.remove('mini');$('q').focus()};
 setTimeout(()=>{renderTypy();fetchWyniki()},0);
 addEventListener('pageshow',e=>{if(e.persisted){dod=load('cm-dod',{});calc()}});
@@ -851,7 +853,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261206080430',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261206081140',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
