@@ -261,6 +261,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
  .main{grid-template-columns:minmax(0,1fr)}
  .side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:8;transform:translateY(105%);transition:transform .25s;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;background:#fff}
  .side.open{transform:none}
+ .side.srch{height:88vh}.side.srch .add{padding-bottom:70vh}
  .calc{border:0;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
  .side .sh{position:sticky;top:0;background:#fff;z-index:2;margin:-18px -16px 10px;padding:14px 16px 8px;border-radius:18px 18px 0 0}
  .x{display:inline-block}
@@ -436,8 +437,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 </footer>
 <div class="bd" id="bd" hidden></div>
 <button class="sbar" id="bar" type="button"></button>
-<script src="/serie.js?v=20261206090629"></script>
-<script src="/alerty.js?v=20261206090629"></script>
+<script src="/serie.js?v=20261206100428"></script>
+<script src="/alerty.js?v=20261206100428"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -514,7 +515,7 @@ $('mybk').addEventListener('change',()=>{my=[...$('mybk').querySelectorAll('inpu
 ['sort','mingap','kmin','kmax'].forEach(id=>{$(id).value=st[id];$(id).addEventListener('input',()=>{st[id]=$(id).value;save('cm-flt',st);render()})});
 
 /* arkusz kuponu na telefonie */
-const sheet=on=>{const sd=$('side');sd.classList.toggle('open',on);window.updFix&&updFix();$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':'';
+const sheet=on=>{const sd=$('side');if(!on&&window.srchOff)srchOff();sd.classList.toggle('open',on);window.updFix&&updFix();$('bd').hidden=!on;document.body.style.overflow=on&&innerWidth<=980?'hidden':'';
   /* od razu wynik: przy pełnym kuponie przewiń arkusz do stawki i wypłat */
   if(on&&innerWidth<=980){const t=slip.length&&!$('slip').hidden?$('st').closest('.stk'):null;sd.scrollTop=t?Math.max(0,t.getBoundingClientRect().top-sd.getBoundingClientRect().top+sd.scrollTop-56):0}};
 $('bar').onclick=()=>sheet(true);$('bd').onclick=()=>sheet(false);$('close').onclick=()=>sheet(false);
@@ -748,7 +749,7 @@ function qsearch(){const q=$('q').value.trim(),box=$('qres');
   if(!res.length){box.innerHTML='<div class="qn">Tego meczu nie mamy. '+scope()+'<br><button type="button" id="qx">Dodaj jako zdarzenie bez kursów</button></div>';
     $('qx').onclick=()=>{extra.push({t:q});save('cm-extra',extra);$('q').value='';qsearch();render()};return}
   box.innerHTML='<p class="qh">Kliknij typ, który masz na kuponie:</p>'+res.map((m,i)=>{const id=mid(m),cur=slip.find(x=>x.id===id);return '<div class="qr"><div class="qm">'+esc(m.h)+' – '+esc(m.a)+'</div><div class="qt">'+esc(m.l)+' · '+new Date(m.t).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</div><div class="qb">'+['1','X','2'].map(o=>{const v=best(m,o);return '<button type="button" data-qi="'+i+'" data-qo="'+o+'" aria-pressed="'+(cur&&cur.o===o)+'"'+(v?'':' disabled')+'>'+o+'<b>'+(v?n2(v):'–')+'</b></button>'}).join('')+'</div></div>'}).join('');
-  box.querySelectorAll('[data-qo]').forEach(b=>b.onclick=()=>{addPick(res[+b.dataset.qi],b.dataset.qo);addOpen=false;$('q').value='';qsearch();render();setTimeout(()=>{const k=document.querySelector('#slip .aud');if(k)k.scrollIntoView({block:'nearest',behavior:'smooth'})},60)})}
+  box.querySelectorAll('[data-qo]').forEach(b=>b.onclick=()=>{addPick(res[+b.dataset.qi],b.dataset.qo);addOpen=false;window.srchOff&&srchOff();$('q').blur();$('q').value='';qsearch();render();setTimeout(()=>{const k=document.querySelector('#slip .aud');if(k)k.scrollIntoView({block:'nearest',behavior:'smooth'})},60)})}
 /* Twoje typy: kupony zapisane w przeglądarce, wynik po meczach z public.sk_wyniki */
 function renderTypy(open){const el=$('typy');if(!load('cm-kupon',false)||!typy.length){el.hidden=true;return}
   el.hidden=false;if(open)el.open=true;$('typys').textContent='Twoje typy ('+typy.length+')';
@@ -781,6 +782,15 @@ $('where').insertAdjacentHTML('beforeend',BKS.map(b=>'<option value="'+b+'"'+(wh
 $('where').onchange=e=>{where=e.target.value;save('cm-where',where);renderSlip()};
 const scope=()=>{const bs=new Set(),ls=new Set();for(const m of DATA.mecze){ls.add(m.l);for(const k in m.k)bs.add(k.split('|')[1])}const b=[...bs].map(x=>BK[x]||x);return 'Porównujemy kursy '+b.length+' bukmacherów ('+b.join(', ')+') na mecze '+[...ls].map(l=>l==='Ekstraklasa'?'Ekstraklasy':l==='I liga'?'I ligi':l).join(', ')+'.'};
 $('q').addEventListener('input',qsearch);
+/* Daniel 6.12 (iPhone): arkusz rósł w górę, gdy pojawiały się wyniki, i wynik uciekał nad ekran. Przy szukaniu arkusz ma stałą wysokość (przy klawiaturze: dokładnie widoczna część ekranu), a pole wyszukiwania stoi tuż pod nagłówkiem, wyniki pod nim */
+{const sd=$('side'),vv=window.visualViewport;
+ const fit=()=>{const on=innerWidth<=980&&sd.classList.contains('srch')&&sd.classList.contains('open')&&vv&&innerHeight-vv.height>120;
+   if(on){sd.style.top=vv.offsetTop+'px';sd.style.bottom='auto';sd.style.height=vv.height+'px';sd.style.maxHeight=vv.height+'px'}else{sd.style.top=sd.style.bottom=sd.style.height=sd.style.maxHeight=''}};
+ const pin=()=>{if(innerWidth>980||!sd.classList.contains('srch'))return;const h=sd.querySelector('.sh'),q=$('q');sd.scrollTop+=q.getBoundingClientRect().top-sd.getBoundingClientRect().top-(h?h.offsetHeight:0)-8};
+ window.srchOff=()=>{if(!sd.classList.contains('srch'))return;sd.classList.remove('srch');fit()};
+ $('q').addEventListener('focus',()=>{if(innerWidth>980)return;sd.classList.add('srch');fit();pin();setTimeout(()=>{fit();pin()},350)});
+ $('q').addEventListener('input',()=>requestAnimationFrame(pin));
+ if(vv){vv.addEventListener('resize',()=>{fit();pin()});vv.addEventListener('scroll',fit)}}
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault()});
 $('pgo').onclick=()=>{if(!DATA)return;
   const L=$('ptxt').value.replace(/\s*[-–—]\s*\r?\n\s*/g,' - ').split(/\r?\n|[;,]\s+(?=[^\d\s])/).map(x=>x.trim()).filter(Boolean);
@@ -859,7 +869,7 @@ if(window.SER)window.SER.ready.then(()=>{if(DATA)render()},()=>{});
 refresh();setInterval(refresh,60*1000);setInterval(upd,60*1000);
 }
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261206090629',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261206100428',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
