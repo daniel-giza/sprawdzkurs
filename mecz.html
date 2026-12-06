@@ -411,5 +411,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const tgt=b.dataset.to?document.getElementById(b.dataset.to):null;
  if(open){b.setAttribute('aria-expanded','false');if(tgt)tgt.hidden=true;else{const n=b.nextElementSibling;if(n&&n.classList.contains('qt'))n.remove()}return}
  b.setAttribute('aria-expanded','true');if(tgt){tgt.textContent=Q[b.dataset.qi];tgt.hidden=false}else{const t=document.createElement('span');t.className='qt';t.setAttribute('role','note');t.textContent=Q[b.dataset.qi];b.after(t)}},true)})();</script>
+<script src="/ruch.js?v=20261206" defer></script>
 </body>
 </html>

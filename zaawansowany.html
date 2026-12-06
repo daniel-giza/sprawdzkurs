@@ -96,8 +96,9 @@ f.addEventListener('submit',e=>{e.preventDefault();const em=$('em').value.trim()
  if(!$('z1').checked||!$('z2').checked){msg.className='msg er';msg.textContent='Zaznacz obie zgody, żeby się zapisać.';return}
  $('go').disabled=true;msg.textContent='Zapisuję…';
  fetch('https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/zapis_zaawansowany',{method:'POST',headers:{apikey:'sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw','Content-Type':'application/json'},body:JSON.stringify({p_email:em})})
- .then(r=>r.ok?r.json():Promise.reject(r.status)).then(v=>{msg.className='msg ok';msg.textContent=v==='juz'?'Ten e-mail jest już zapisany. Dziękujemy.':'Zapisane. Napiszemy raz, gdy tryb zaawansowany ruszy.';f.querySelectorAll('input').forEach(i=>i.disabled=true)})
+ .then(r=>r.ok?r.json():Promise.reject(r.status)).then(v=>{if(window.skRuch&&v!=='juz')skRuch('zapis_zaawansowany',{});msg.className='msg ok';msg.textContent=v==='juz'?'Ten e-mail jest już zapisany. Dziękujemy.':'Zapisane. Napiszemy raz, gdy tryb zaawansowany ruszy.';f.querySelectorAll('input').forEach(i=>i.disabled=true)})
  .catch(()=>{$('go').disabled=false;msg.className='msg er';msg.textContent='Nie udało się zapisać. Spróbuj za chwilę.'})})})();
 </script>
+<script src="/ruch.js?v=20261206" defer></script>
 </body>
 </html>
