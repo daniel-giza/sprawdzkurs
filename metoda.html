@@ -81,7 +81,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <h2>3. Liczba na górze strony</h2>
   <p>Duża kwota na stronie głównej to przykład różnicy wypłaty za ten sam kupon u różnych bukmacherów, liczony na bieżąco z aktualnych kursów:</p>
   <ul>
-   <li>bierzemy 20 najbliższych meczów, które mają kursy 1X2 u co najmniej trzech bukmacherów, pobrane w tym samym czasie (do 20 minut różnicy);</li>
+   <li>bierzemy 20 najbliższych meczów, które mają kursy 1X2 u co najmniej trzech bukmacherów, pobrane w tej samej rundzie;</li>
    <li>w każdym meczu wybieramy typ (1, X albo 2, kurs do 4,00), na który kursy u bukmacherów różnią się najbardziej;</li>
    <li>spośród nich składamy kupon AKO z 3 meczów, na którym różnica wypłat jest największa (kilka takich kuponów pokazujemy po kolei);</li>
    <li>liczymy kupon za 50 zł: 50 zł × 0,88 × kurs łączny, osobno u każdego bukmachera, z 10% podatku od wygranej powyżej 2280 zł;</li>
@@ -98,7 +98,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
    <tr><td>Rozgrywki</td><td>Ekstraklasa, I liga, Premier League, LaLiga, Bundesliga, Serie A, Ligue 1</td></tr>
    <tr><td>Rynki</td><td>1X2 (wygrana gospodarzy, remis, wygrana gości), podwójna szansa, liczba goli (0,5–4,5), gole każdej drużyny, obie strzelą</td></tr>
    <tr><td>Źródło</td><td>Agregatory kursów przez API: OddsPapi (STS, Fortuna, Superbet) i Odds-API.io (Betclic, Betfan)</td></tr>
-   <tr><td>Odświeżanie</td><td>STS, Fortuna, Superbet (wszystkie ligi): na 45 minut przed najbliższym meczem co 10 minut, na 2 godziny przed co 30 minut, na 12 godzin przed co godzinę, wcześniej co 6 godzin (w granicach miesięcznego limitu zapytań). Betclic i Betfan: na 2 godziny przed meczem co 5 minut, na 12 godzin przed co 10 minut, wcześniej co 30 minut. Kursy, które różnią się o ponad 20 minut od najświeższych w danym meczu, pokazujemy z godziną i nie porównujemy. Strona sprawdza nowe kursy co minutę.</td></tr>
+   <tr><td>Odświeżanie</td><td>STS, Fortuna, Superbet (wszystkie ligi): na 45 minut przed najbliższym meczem co 10 minut, na 2 godziny przed co 30 minut, na 12 godzin przed co godzinę, wcześniej co 6 godzin (w granicach miesięcznego limitu zapytań). Betclic i Betfan: na 2 godziny przed meczem co 5 minut, na 12 godzin przed co 10 minut, wcześniej co 30 minut. Porównujemy tylko kursy z tej samej rundy pobierania: tuż przed meczem (45 min) różniące się najwyżej o 20 minut, na 2 godziny przed o 40 minut, na 12 godzin przed o 70 minut, przy dalszych meczach o ok. 6 godzin. Starsze pokazujemy z godziną pobrania i nie liczymy do „najwyższego”. Strona sprawdza nowe kursy co minutę.</td></tr>
    <tr><td>Ruch kursu ▲▼</td><td>Porównanie z kursem sprzed około 12 godzin</td></tr>
   </table>
   <p>Przy każdym nowym pobraniu sprawdzamy też automatycznie, czy każda drużyna należy do składu swojej ligi. Niezgodność trafia do naszej listy alarmów i jest sprawdzana ręcznie.</p>
