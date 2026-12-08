@@ -136,6 +136,13 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .qt[hidden]{display:none}
 .qlm{display:none;margin:4px 0 6px;font-size:14px;color:var(--mut);align-items:center}
 @media(max-width:600px){.qlm{display:flex}}
+.skb{display:inline-block;font-size:12px;font-weight:800;border-radius:6px;padding:1px 8px;vertical-align:middle;margin-left:4px;text-transform:uppercase;letter-spacing:.3px}.skb.ok{background:var(--gbg);color:var(--g)}.skb.no{background:#e2e8f0;color:#334155}
+.skg{margin-top:4px}.skt{background:var(--soft);border-radius:12px;padding:10px 12px;min-width:0}.skt h3{margin:0;font-size:16px}.skm{margin:2px 0 6px}
+.skl{display:grid;grid-template-columns:82px 1fr;gap:8px;padding:5px 0;border-top:1px solid var(--line)}.skp{font-size:12px;font-weight:700;color:var(--mut);padding-top:3px}
+.skt ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 12px}.skt li{display:flex;gap:6px;align-items:center;font-size:14px}
+.nr{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;border-radius:6px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.skr{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}.skr summary{cursor:pointer;font-weight:700;font-size:13px;min-height:32px;display:flex;align-items:center}.skr ul{margin-top:4px}
+@media(max-width:600px){.skl{grid-template-columns:1fr;gap:2px}}
 </style>
 </head>
 <body>
@@ -184,6 +191,45 @@ let slip=load('cm-slip');
 
 function toast(h){let e=document.querySelector('.toast');if(e)e.remove();e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.innerHTML=h;document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}
 
+
+/* Składy meczu (API-Football przez naszą bazę; klucz nie trafia na stronę). Pokazujemy tylko oficjalne składy, zawsze z godziną pobrania. */
+let SK=null,SKT=null;
+const hhmm=t=>new Date(t).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+const POZ=[['G','Bramkarz'],['D','Obrona'],['M','Pomoc'],['F','Atak']];
+function skTeam(s,nm){
+  const col=p=>{const g=String(p.grid||'').split(':');return (+g[0]||0)*100+(+g[1]||0)};
+  const pl=p=>'<li><span class="nr">'+esc(p.n??'')+'</span><span>'+esc(p.z)+'</span></li>';
+  const xi=s.xi||[],inne=xi.filter(p=>!POZ.some(z=>z[0]===p.poz));
+  return '<div class="skt"><h3>'+esc(nm)+'</h3><p class="mut skm">'+(s.ustawienie?'Ustawienie <b>'+esc(s.ustawienie)+'</b>':'Ustawienie nie podane')+(s.trener?' · trener '+esc(s.trener):'')+'</p>'+
+    POZ.map(([k,l])=>{const g=xi.filter(p=>p.poz===k).sort((a,b)=>col(a)-col(b));return g.length?'<div class="skl"><span class="skp">'+l+'</span><ul>'+g.map(pl).join('')+'</ul></div>':''}).join('')+
+    (inne.length?'<div class="skl"><span class="skp">Inne</span><ul>'+inne.map(pl).join('')+'</ul></div>':'')+
+    ((s.rez||[]).length?'<details class="skr"><summary>Rezerwowi ('+s.rez.length+')</summary><ul>'+s.rez.map(pl).join('')+'</ul></details>':'')+'</div>'}
+function renderSklady(){
+  const B=$('skb'),Z=$('skz');if(!B||!M)return;
+  const t=new Date(M.t).getTime(),now=Date.now(),start=t-55*60e3,s=SK||{},st=s.stan||'czeka';
+  let bad='',h='';
+  if(st==='potwierdzone'&&s.sklady){
+    bad='<span class="skb ok">potwierdzone</span>';
+    h='<p class="sub">Oficjalne składy podane przez kluby. Źródło: API-Football, pobrane o <b>'+hhmm(s.potwierdzono||s.sprawdzono)+'</b>.</p><div class="g2 skg">'+skTeam(s.sklady.h,M.h)+skTeam(s.sklady.a,M.a)+'</div>'+
+      '<p class="mut" style="margin:8px 0 0">Skład może się jeszcze zmienić tuż przed meczem, np. po urazie na rozgrzewce. To informacja, nie typ.</p>';
+  }else if(st==='brak_ligi'){h='<p class="mut">Dla tej ligi nie pobieramy jeszcze składów.</p>'}
+  else if(st==='brak_dopasowania'){h='<p class="mut">Nie udało się jednoznacznie znaleźć tego meczu w źródle składów, więc ich nie pokazujemy. Wolimy nic niż pomyłkę.</p>'}
+  else if(st==='limit'){bad='<span class="skb no">niepotwierdzone</span>';h='<p class="warn">Dzienny limit zapytań do źródła składów jest wyczerpany (plan darmowy, odnawia się w nocy). Składy tego meczu sprawdź na stronie klubu.</p>'}
+  else if(st==='blad'){bad='<span class="skb no">niepotwierdzone</span>';h='<p class="warn">Sprawdzenie o '+hhmm(s.sprawdzono)+' nie powiodło się. '+((s.proby||0)<4?'Spróbujemy ponownie ok. '+hhmm(new Date(s.sprawdzono).getTime()+13*60e3)+'.':'Nie będziemy już ponawiać.')+'</p>'}
+  else if(st==='sprawdzam'&&s.sprawdzono){bad='<span class="skb no">niepotwierdzone</span>';
+    h='<p>Sprawdzone o <b>'+hhmm(s.sprawdzono)+'</b>: kluby jeszcze nie ogłosiły składów.</p><p class="mut" style="margin:4px 0 0">'+((s.proby||0)<4?'Kolejne sprawdzenie ok. '+hhmm(new Date(s.sprawdzono).getTime()+13*60e3)+'. Strona odświeży się sama.':'To było ostatnie sprawdzenie przed meczem.')+' Nie pokazujemy przewidywanych składów, tylko oficjalne.</p>'}
+  else if(now<start){h='<p>Kluby ogłaszają składy zwykle 20–60 minut przed meczem. Zaczniemy je sprawdzać '+(new Date(start).toDateString()===new Date().toDateString()?'dziś ok. <b>'+hhmm(start)+'</b>':'<b>'+new Date(start).toLocaleDateString('pl-PL',{day:'numeric',month:'numeric'})+'</b> ok. <b>'+hhmm(start)+'</b>')+'.</p><p class="mut" style="margin:4px 0 0">Nie pokazujemy przewidywanych składów, tylko oficjalne, z godziną pobrania.</p>'}
+  else{bad='<span class="skb no">niepotwierdzone</span>';h='<p>Sprawdzamy składy. Pierwszy wynik w ciągu kilku minut.</p>'}
+  Z.innerHTML=bad;B.innerHTML=h;
+}
+function loadSklady(){
+  clearTimeout(SKT);if(!M)return;
+  tmo(rpc('sk_sklady',{f:M.f}),8000).then(r=>{SK=r}).catch(()=>{}).then(()=>{renderSklady();
+    const st=SK&&SK.stan,t=new Date(M.t).getTime(),now=Date.now();
+    if(['potwierdzone','brak_ligi','brak_dopasowania','limit'].includes(st)||now>t+10*60e3)return;
+    const w=t-55*60e3;SKT=setTimeout(loadSklady,now<w?Math.min(w-now+60e3,2147e6):120e3)});
+}
+
 const tmo=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j('timeout'),ms))]);
 const kopia=()=>fetch('/data.json?nc='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw r.status;return r.json()});
 tmo(rpc('sk_dane'),6000).catch(()=>kopia()).then(d=>{
@@ -194,7 +240,7 @@ tmo(rpc('sk_dane'),6000).catch(()=>kopia()).then(d=>{
   document.title=M.h+' – '+M.a+': kursy po podatku i analiza — SprawdźKurs';
   $('lg').textContent=M.l+' · '+dfmt(M.t);
   $('tt').innerHTML=esc(M.h)+' – '+esc(M.a)+' <span class="flag">wersja testowa</span>';
-  const g=M.g||d.pobrano;$('ts').textContent='Kursy pobrane '+(g?hm(g):'niedawno')+'. Wszystkie wypłaty po 12% podatku od stawki.';
+  loadSklady();const g=M.g||d.pobrano;$('ts').textContent='Kursy pobrane '+(g?hm(g):'niedawno')+'. Wszystkie wypłaty po 12% podatku od stawki.';
   renderOdds();
   Promise.all([rpc('ser_druzyna',{p_nazwa:M.h}).catch(()=>null),rpc('ser_druzyna',{p_nazwa:M.a}).catch(()=>null)]).then(r=>{SER=r;if(X&&X.druzyny)renderRest()});
   return tmo(rpc('mk_mecz',{f:M.f,h:M.h,a:M.a,l:M.l}),12000).then(x=>{X=x||{};if(X.ruch)for(const k of Object.keys(X.ruch))if(!BKS.includes(k.split('|')[0]))delete X.ruch[k];renderOdds();renderRest()}).catch(()=>{X={};renderRest(true)});
@@ -219,6 +265,7 @@ function renderOdds(){
     return '<td class="c">wypłata <b>'+n2(pay(100,x.v))+' zł</b><br><span class="ke">u '+BK[x.k]+'</span><button type="button" class="add" data-o="'+o+'" aria-pressed="'+inS+'">'+(inS?'✓ w kuponie':'+ Dodaj do kuponu')+'</button></td>'}).join('')+'<td class="dl"></td></tr></tbody></table></div><p class="ml1 ke" style="margin:6px 0 0">1 = '+esc(M.h)+', X = remis, 2 = '+esc(M.a)+'</p>';
   const inv=OS.every(o=>B[o])?OS.reduce((s,o)=>s+1/B[o].v,0):null;
   h+='<div class="kl">'+(inv?'<span class="mut">Marża przy najwyższych kursach '+(bs.length>1?'z '+bs.length+' bukmacherów ':'')+'(międzybukmacherska): <b style="color:var(--ink)">'+n1((inv-1)*100)+'%</b>. To koszt zagrania na wszystkie trzy wyniki u najlepszych bukmacherów jeszcze przed podatkiem. Podatek 12% od stawki dochodzi do tego.</span>':'')+'</div></section>';
+  h+='<section class="card" id="sklady" aria-labelledby="skh"><h2 id="skh">Składy <span id="skz"></span></h2><div id="skb"><p class="mut">Sprawdzam składy…</p></div></section>';
   h+='<section class="card" id="gole" aria-labelledby="gh"><h2 id="gh">Gole i obie strzelą</h2><div id="golb"></div></section>';
   h+='<section class="card" id="szanse" aria-labelledby="sh"><h2 id="sh">Co mówią kursy</h2><div id="prob"></div></section>';
   h+='<section class="card" id="ruch" aria-labelledby="rh"><h2 id="rh">Jak zmieniały się kursy</h2><p class="sub" id="rs">Wczytuję historię kursów…</p><div id="rch"></div></section>';
@@ -228,7 +275,7 @@ function renderOdds(){
     if(k>=0&&slip[k].o===o)slip.splice(k,1);else if(k>=0)slip[k].o=o;else slip.push({id,o});
     try{localStorage.setItem('cm-slip',JSON.stringify(slip));localStorage.setItem('cm-slipt',String(Date.now()))}catch(e){}
     const on=slip.some(x=>x.id===id&&x.o===o);toast((on?'Dodano do kuponu':'Usunięto z kuponu')+' · w kuponie: <b>'+slip.length+'</b> · <a href="/#calc">Porównaj wypłatę kuponu ›</a>');renderOdds();if(X)renderRest()});
-  renderProb();renderGoals();renderSum();renderStk();
+  renderProb();renderGoals();renderSum();renderStk();renderSklady();
 }
 /* 2. Szansa wg kursów vs próg po podatku */
 function renderProb(){
@@ -398,13 +445,12 @@ function renderRest(err){
   else h+='<section class="card"><h2>Bezpośrednie mecze (H2H)</h2><p class="mut">Te drużyny nie grały ze sobą w lidze w okresie, który obejmuje nasza baza.</p></section>';
   const tb=X.tabela||[];
   if(tb.length)h+='<section class="card" aria-labelledby="tbh"><h2 id="tbh">Tabela: '+esc(M.l)+'</h2><p class="sub">Liczona z wyników w naszej bazie, stan na '+esc(dd(X.stan_na))+'. Może się różnić od oficjalnej, np. przy walkowerach lub odjętych punktach.</p><div class="tw"><table class="tb"><thead><tr><th class="n">#</th><th>Drużyna</th><th class="n">M</th><th class="n">W</th><th class="n">R</th><th class="n">P</th><th class="n">Bramki</th><th class="n">Pkt</th></tr></thead><tbody>'+tb.map((r,i)=>'<tr'+(r.t===wh||r.t===wa?' class="me"':'')+'><td class="n">'+(i+1)+'</td><td>'+esc(r.t)+'</td><td class="n">'+r.m+'</td><td class="n">'+r.w+'</td><td class="n">'+r.r+'</td><td class="n">'+r.p+'</td><td class="n">'+r.gz+':'+r.gs+'</td><td class="n"><b>'+r.pkt+'</b></td></tr>').join('')+'</tbody></table></div></section>';
-  h+='<section class="card"><h2>Składy i widownia</h2><p class="mut">Sprawdzamy legalne, licencjonowane źródło składów. Nie pokazujemy danych, których nie możemy zweryfikować.</p></section>';
   R.innerHTML=h;
   R.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{FM[b.dataset.fs]=b.dataset.m;renderRest()});
 }
 })();
 </script>
-<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261206122623',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
+<script>/* Nowa wersja strony: przeładuj z pominięciem pamięci podręcznej (Daniel 5.12) */(()=>{const B='20261208092032',chk=()=>fetch('/bld.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(!v||v===B)return;const k='rl'+v,s=(sessionStorage.getItem(k)||'0|0').split('|'),n=+s[0],t=+s[1];if(n>=3&&Date.now()-t<120000)return;sessionStorage.setItem(k,(n>=3?1:n+1)+'|'+Date.now());const u=new URL(location.href);u.searchParams.set('v',v+'.'+(n%3+1));location.replace(u.toString())}).catch(()=>{});chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(()=>{if(!document.hidden)chk()},60000)})();</script>
 <script>/* Proste wyjaśnienia „?” dla amatora (Daniel 5.12) */(()=>{const Q={m:'Marża to zarobek bukmachera wbudowany w kursy. Im niższa marża, tym więcej bukmacher wypłaca za ten sam wynik.',s:'Szansa według kursów mówi, jak prawdopodobny jest wynik według samych kursów bukmacherów, po odjęciu ich zarobku (marży). To nie jest typ ani pewniak.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.qi');if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute('aria-expanded')==='true';
  document.querySelectorAll('.qi[aria-expanded=true]').forEach(x=>{if(x!==b){x.setAttribute('aria-expanded','false');const t=x.dataset.to?document.getElementById(x.dataset.to):x.nextElementSibling;if(t&&t.classList.contains('qt')){if(x.dataset.to)t.hidden=true;else t.remove()}}});
