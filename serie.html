@@ -124,5 +124,6 @@ rpc('ser_tabela3').then(d=>{TAB=(d||[]).map(a=>({grupa:a[0],typ:a[1],zakres:a[2]
 Promise.all([rpc('sk_dane'),SER.ready]).then(([d])=>{MECZE=(d&&d.mecze)||[];const D=SER.dane();$('stn').textContent=D?('Nadchodzące mecze: '+MECZE.length+'. Serie liczone z meczów ligowych (bez pucharów), do ostatniego rozegranego meczu drużyny. To nie są typy.'):'Nie udało się wczytać serii.';lista()}).catch(()=>{$('stn').textContent='Nie udało się wczytać meczów.'});
 })();
 </script>
+<script src="/ruch.js?v=20261206" defer></script>
 </body>
 </html>
