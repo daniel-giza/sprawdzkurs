@@ -81,6 +81,7 @@
     }).then(function(r){
       if(!r||!r.ok)throw new Error((r&&r.blad)||'Nie udało się');
       ustaw(f,typ,true);odswiez();
+      if(window.skRuch)window.skRuch('alert_wlacz',{typ:String(typ).slice(0,20),prog:Math.round(prog*100)});
       toast('Obserwujesz. Damy znać, gdy kurs zmieni się o '+Math.round(prog*100)+'% lub więcej. <a href="/alerty.html">Obserwowane kursy</a>',6000);
     }).catch(function(e){
       var m=String(e&&e.message||e);

@@ -129,5 +129,6 @@ fetch('https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/sk_dane',{method:'PO
 .then(d=>{const t=new Date(d.pobrano);document.getElementById('stan').innerHTML='<span class="live"></span>Ostatnie kursy w bazie: <b>'+t.toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Warsaw'})+'</b> · '+d.mecze.length+' nadchodzących meczów · STS, Fortuna, Superbet, Betclic, Betfan'})
 .catch(()=>{document.getElementById('stan').textContent='Nie udało się teraz sprawdzić stanu danych.'});
 </script>
+<script src="/ruch.js?v=20261206" defer></script>
 </body>
 </html>
