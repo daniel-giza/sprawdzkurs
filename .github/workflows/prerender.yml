@@ -13,7 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prerender:
-    runs-on: ubuntu-latest
+    # 24.04: Playwright 1.49 oficjalnie wspiera; na 26.04 brakuje pakietow czcionek
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +25,13 @@ jobs:
         run: |
           npm init -y >/dev/null
           npm install playwright@1.49.1 --no-audit --no-fund
-          npx playwright install --with-deps chromium
+          # repo Microsoftu na runnerze bywa niedostepne (403) i psuje apt-get update
+          sudo rm -f /etc/apt/sources.list.d/microsoft*
+          for i in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "Proba $i nieudana, ponawiam za 15 s"; sleep 15
+          done
+          exit 1
       - name: Pobierz kursy
         run: |
           curl -sf -X POST 'https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/sk_dane' \
