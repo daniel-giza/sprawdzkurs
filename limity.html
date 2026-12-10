@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limit wydatków na zakłady – SprawdźKurs</title>
+<meta name="description" content="Ustaw miesięczny budżet na zakłady i zapisuj stawki. Strona ostrzeże, gdy zbliżasz się do limitu. Za darmo, bez konta, dane tylko w Twojej przeglądarce. 18+.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/ikona-192.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1220">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f2f3f5;--ink:#0f172a;--mut:#475569;--line:#e2e8f0;--soft:#f1f5f9;--g:#15803d;--b:#1d4ed8;--nav:#0b1220;--y:#facc15}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.in{max-width:820px;margin:0 auto;padding:0 16px}
+.top{background:var(--nav);color:#f8fafc}
+.bar1{display:flex;align-items:center;gap:12px;height:58px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.4px;color:#fff;text-decoration:none;display:flex;gap:3px}
+.logo span{background:var(--y);color:var(--nav);padding:0 6px;border-radius:5px}
+.back{margin-left:auto;color:#cbd5e1;text-decoration:none;font-weight:600;font-size:14px}
+.age{font-size:12px;font-weight:800;border:1.5px solid #94a3b8;border-radius:999px;padding:1px 8px}
+.hd{padding:26px 0 30px}
+.hd h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.8px}
+.hd p{margin:10px 0 0;color:#cbd5e1;max-width:60ch}
+main{padding:22px 0 10px}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 14px}
+h2{margin:0 0 8px;font-size:20px;letter-spacing:-.3px}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:20px}li{margin:4px 0}
+.f{background:var(--soft);border-left:4px solid var(--y);border-radius:0 10px 10px 0;padding:10px 14px;font-weight:700;font-variant-numeric:tabular-nums;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:6px}
+.mut{color:var(--mut);font-size:14px}
+footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;margin-top:10px}
+.note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.it .tx{flex:1;min-width:200px}.it h3{margin:0;font-size:15px}.it .t{font-size:13px;color:var(--mut)}
+.it .k{font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
+.bt{font:600 14px/1 inherit;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);cursor:pointer}
+.bt:hover{border-color:var(--b)}.bt.dk{background:var(--nav);color:#fff;border-color:var(--nav)}
+.st{padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);font-weight:600;gap:4px}
+.row input{font:500 16px/1.2 inherit;padding:9px 10px;border:1px solid #cbd5e1;border-radius:10px;min-height:42px;width:150px}
+.row input.w{width:220px}
+.pb{height:14px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.pb i{display:block;height:100%;background:var(--g);border-radius:999px}
+.pb.o i{background:#d97706}.pb.x i{background:#b91c1c}
+.big{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 0}
+.wr{padding:10px 12px;border-radius:10px;font-size:15px;margin:10px 0}
+.wr.o{background:#fef3c7;color:#78350f}.wr.x{background:#fee2e2;color:#7f1d1d}
+td:first-child,td.n{white-space:nowrap}
+.del{border:0;background:none;color:#b91c1c;cursor:pointer;font:600 13px inherit;padding:4px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><a class="back" href="/">← Mecze i kupon</a><span class="age">18+</span></div>
+  <div class="hd">
+   <h1>Limit wydatków</h1>
+   <p>Ustal, ile w tym miesiącu możesz wydać na zakłady, i zapisuj stawki. Ostrzeżemy Cię przy 80% budżetu i po jego przekroczeniu. Za darmo, zawsze.</p>
+  </div>
+ </div>
+</header>
+<main class="in">
+<section aria-labelledby="bh">
+ <h2 id="bh">Twój budżet w <span id="mies"></span></h2>
+ <div class="row"><label for="bud">Miesięczny budżet (zł)<input id="bud" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 200"></label><button class="bt dk" id="bzap" type="button">Zapisz budżet</button></div>
+ <div id="stan" aria-live="polite"></div>
+</section>
+<section aria-labelledby="sh">
+ <h2 id="sh">Zapisz stawkę</h2>
+ <p class="mut">Wpisz każdą wpłatę na kupon. Wygrane nie zmniejszają wydanej kwoty: limit liczy, ile postawiłeś, a nie wynik.</p>
+ <div class="row"><label for="kw">Stawka (zł)<input id="kw" type="text" inputmode="decimal" autocomplete="off" placeholder="np. 20"></label><label for="op">Opis (opcjonalnie)<input class="w" id="op" type="text" maxlength="60" placeholder="np. kupon STS, 3 mecze"></label><button class="bt dk" id="dod" type="button">Dodaj</button></div>
+ <p id="er" class="wr x" role="alert" hidden></p>
+ <div id="lst"></div>
+</section>
+<section aria-labelledby="jh">
+ <h2 id="jh">Jak to działa</h2>
+ <ul>
+  <li>Budżet i stawki zapisujemy <b>tylko w Twojej przeglądarce</b> na tym urządzeniu. Nie wysyłamy ich do nas, nie potrzebujesz konta ani e-maila. Wyczyszczenie danych przeglądarki usuwa też ten zapis.</li>
+  <li>Miesiąc liczymy od 1. dnia kalendarzowego. Nowy miesiąc zaczyna się od zera, budżet zostaje.</li>
+  <li>Przy 80% budżetu pokazujemy ostrzeżenie, po przekroczeniu wyraźny komunikat. Nie blokujemy gry: konto i limity ustawisz też u swojego bukmachera, każdy legalny bukmacher ma narzędzia limitów wpłat.</li>
+  <li>Limit wydatków jest i zostanie darmowy. Nie zamykamy go za opłatą.</li>
+ </ul>
+ <p class="note">Jeśli granie przestaje być zabawą, porozmawiaj z kimś zaufanym albo skontaktuj się z Krajowym Centrum Przeciwdziałania Uzależnieniom: <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>.</p>
+ <p><button class="bt" id="wyc" type="button">Usuń wszystkie moje zapisy</button></p>
+</section>
+</main>
+<footer>
+ <div class="in">
+  <p class="note"><b>Nie przyjmujemy zakładów. Wskazujemy, gdzie warunki są najlepsze.</b></p>
+  <p class="note"><b>18+. Hazard może uzależniać i wiąże się z ryzykiem utraty pieniędzy.</b> Udział w nielegalnych grach hazardowych jest karany na podstawie Kodeksu karnego skarbowego. Porównujemy tylko bukmacherów, którzy mają zezwolenie Ministra Finansów na urządzanie zakładów wzajemnych (<a href="https://www.gov.pl/web/finanse/legalne-gry-hazardowe-przez-internet" rel="noopener">lista MF</a>). Pomoc przy problemie z hazardem: Krajowe Centrum Przeciwdziałania Uzależnieniom, <a href="https://kcpu.gov.pl">kcpu.gov.pl</a>. Nie przyjmujemy zakładów i nie mamy współpracy afiliacyjnej: bukmacherzy nie płacą nam za miejsce w porównaniu, kolejność wynika tylko z wypłaty. To nie jest doradztwo finansowe ani prawne.</p>
+  <p class="note op">Serwis prowadzi Daniel Giza. Kontakt: <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a> · <a href="/prywatnosc.html">Polityka prywatności</a></p>
+ </div>
+</footer>
+<script>
+(function(){
+ 'use strict';
+ var $=function(i){return document.getElementById(i)};
+ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var K='sk_limit_v1';
+ var zl=function(x){return Number(x).toLocaleString('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2})+' zł'};
+ var MN=['styczniu','lutym','marcu','kwietniu','maju','czerwcu','lipcu','sierpniu','wrześniu','październiku','listopadzie','grudniu'];
+ function load(){try{var d=JSON.parse(localStorage.getItem(K)||'{}');if(!d||typeof d!=='object')d={};if(!Array.isArray(d.s))d.s=[];return d}catch(e){return {s:[]}}}
+ function save(d){try{localStorage.setItem(K,JSON.stringify(d));return true}catch(e){err('Nie udało się zapisać. Przeglądarka może blokować zapis danych (np. tryb prywatny).');return false}}
+ function err(t){var e=$('er');if(!t){e.hidden=true;return}e.textContent=t;e.hidden=false}
+ function ym(d){return d.getFullYear()+'-'+(d.getMonth()+1)}
+ function num(v){v=String(v).replace(',','.').trim();var x=Number(v);return isFinite(x)?Math.round(x*100)/100:NaN}
+ var D=load();
+ function render(){
+  var now=new Date(),cur=ym(now);
+  $('mies').textContent=MN[now.getMonth()]+' '+now.getFullYear();
+  if(D.b)$('bud').value=D.b;
+  var tm=D.s.filter(function(x){return ym(new Date(x.t))===cur});
+  var sum=tm.reduce(function(a,x){return a+x.k},0);
+  var h='';
+  if(!D.b){h='<p class="mut">Ustaw budżet, żeby widzieć, ile z niego zostało. Wydane w tym miesiącu: <b>'+zl(sum)+'</b>.</p>'}
+  else{
+   var p=sum/D.b,cl=p>=1?'x':(p>=0.8?'o':'');
+   h='<p class="big">'+zl(sum)+' z '+zl(D.b)+'</p><div class="pb '+cl+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,Math.round(p*100))+'" aria-label="Wykorzystany budżet"><i style="width:'+Math.min(100,p*100).toFixed(1)+'%"></i></div>';
+   h+='<p class="mut">Wykorzystane '+Math.round(p*100)+'%. '+(p<1?'Zostało '+zl(D.b-sum)+'.':'Budżet przekroczony o '+zl(sum-D.b)+'.')+'</p>';
+   if(p>=1)h+='<p class="wr x"><b>Przekroczyłeś swój budżet na ten miesiąc.</b> Dobry moment, żeby zrobić przerwę do początku kolejnego miesiąca. Limit wpłat możesz też ustawić u bukmachera.</p>';
+   else if(p>=0.8)h+='<p class="wr o"><b>Masz za sobą '+Math.round(p*100)+'% budżetu.</b> Zostało '+zl(D.b-sum)+' do końca miesiąca.</p>';
+  }
+  $('stan').innerHTML=h;
+  var l=tm.slice().sort(function(a,b){return b.t-a.t});
+  $('lst').innerHTML=l.length?'<table><thead><tr><th>Data</th><th>Opis</th><th style="text-align:right">Stawka</th><th></th></tr></thead><tbody>'+l.map(function(x){return '<tr><td>'+new Date(x.t).toLocaleDateString('pl-PL',{day:'numeric',month:'short'})+'</td><td>'+esc(x.o||'')+'</td><td class="n">'+zl(x.k)+'</td><td class="n"><button class="del" type="button" data-t="'+x.t+'" aria-label="Usuń stawkę '+zl(x.k)+'">Usuń</button></td></tr>'}).join('')+'</tbody></table>':'<p class="mut">W tym miesiącu nie zapisałeś jeszcze żadnej stawki.</p>';
+ }
+ $('bzap').addEventListener('click',function(){var v=num($('bud').value);if(!(v>0&&v<=1000000)){err('Wpisz budżet od 1 do 1 000 000 zł.');return}err('');D.b=v;save(D);render()});
+ $('dod').addEventListener('click',function(){var v=num($('kw').value);if(!(v>0&&v<=1000000)){err('Wpisz stawkę większą od 0 zł.');return}err('');D.s.push({t:Date.now(),k:v,o:$('op').value.trim().slice(0,60)});
+  var lim=new Date();lim.setMonth(lim.getMonth()-13);D.s=D.s.filter(function(x){return x.t>=lim.getTime()});
+  if(save(D)){$('kw').value='';$('op').value='';render()}});
+ $('lst').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;var t=+b.getAttribute('data-t');D.s=D.s.filter(function(x){return x.t!==t});save(D);render()});
+ $('wyc').addEventListener('click',function(){try{localStorage.removeItem(K)}catch(e){}D={s:[]};$('bud').value='';render()});
+ render();
+})();
+</script>
+<script src="/ruch.js?v=20261206" defer></script>
+</body>
+</html>

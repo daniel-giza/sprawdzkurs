@@ -269,6 +269,7 @@ function renderOdds(){
   h+='<section class="card" id="gole" aria-labelledby="gh"><h2 id="gh">Gole i obie strzelą</h2><div id="golb"></div></section>';
   h+='<section class="card" id="szanse" aria-labelledby="sh"><h2 id="sh">Co mówią kursy</h2><div id="prob"></div></section>';
   h+='<section class="card" id="ruch" aria-labelledby="rh"><h2 id="rh">Jak zmieniały się kursy</h2><p class="sub" id="rs">Wczytuję historię kursów…</p><div id="rch"></div></section>';
+  h+=tvSection();
   h+='<div id="rest"><p class="ld">Wczytuję tabelę, formę i H2H…</p></div>';
   $('main').innerHTML=h;
   $('main').querySelectorAll('.add').forEach(b=>b.onclick=()=>{const o=b.dataset.o,id=mid(M),j=slip.findIndex(x=>x.id===id);slip=load('cm-slip');const k=slip.findIndex(x=>x.id===id);
@@ -396,6 +397,18 @@ function renderStk(){let e=$('stk');if(!e){e=document.createElement('div');e.id=
 /* 4. Tabela, forma, H2H */
 const res=(g,s)=>g>s?'W':g<s?'P':'R';
 function fstats(a){if(!a||!a.length)return null;const n=a.length;return{n,gz:a.reduce((s,x)=>s+x.g,0)/n,gs:a.reduce((s,x)=>s+x.s,0)/n,o25:a.filter(x=>x.g+x.s>2.5).length/n,btts:a.filter(x=>x.g>0&&x.s>0).length/n,w:a.filter(x=>x.g>x.s).length,r:a.filter(x=>x.g===x.s).length,p:a.filter(x=>x.g<x.s).length}}
+// Gdzie obejrzeć: prawa TV w Polsce, sezon 2026/27. Sprawdzane ręcznie raz na sezon (źródła w opisie PR).
+const TV={
+ 'Ekstraklasa':'CANAL+ pokazuje wszystkie mecze. Wybrane mecze pokazuje też TVP (TVP Sport, sport.tvp.pl).',
+ 'I liga':'TVP: wszystkie mecze w sport.tvp.pl i aplikacji TVP Sport, wybrane także w TVP Sport i TVP3.',
+ 'Premier League':'CANAL+ pokazuje wszystkie mecze.',
+ 'LaLiga':'CANAL+ (wszystkie mecze w pakiecie Ultra).',
+ 'Serie A':'Eleven Sports.',
+ 'Bundesliga':'Eleven Sports.',
+ 'Ligue 1':'Eleven Sports.'
+};
+function tvSection(){const t=TV[M.l];
+ return '<section class="card" id="tv" aria-labelledby="tvh"><h2 id="tvh">Gdzie obejrzeć</h2>'+(t?'<p>'+esc(t)+'</p><p class="mut">Nadawca ligi w Polsce w sezonie 2026/27. Dokładny kanał i godzinę podaje nadawca w swoim programie. Pokazujemy tylko legalne transmisje.</p>':'<p class="mut">Dla tej ligi nie mamy jeszcze sprawdzonego nadawcy w Polsce.</p>')+'</section>'}
 let FM={h:'all',a:'all'};
 const dn=(a,b)=>Math.round((Date.parse(String(a).slice(0,10))-Date.parse(String(b).slice(0,10)))/864e5);
 const dwk=d=>{const z=new Date(String(d).slice(0,10)+'T12:00:00');return ['nd','pn','wt','śr','cz','pt','sob'][z.getDay()]+' '+String(z.getDate()).padStart(2,'0')+'.'+String(z.getMonth()+1).padStart(2,'0')};
