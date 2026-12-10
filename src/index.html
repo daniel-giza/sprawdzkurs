@@ -326,13 +326,26 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .hxb .abar i span{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;font-size:16px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}.hxb .abar.best i span{color:#0b1220}
 .hxb .abar small{font-size:12px;color:#94a3b8;text-align:right;white-space:nowrap}
 @media(max-width:380px){.hxb .abar{grid-template-columns:70px 1fr 56px;gap:6px}.hxb .abar i span{font-size:15px}}
+
+/* Plan zapisów i powrotów (Daniel „buduj” 10.12): blok „Co dalej z tym kuponem?” za flagą ?zapisy=1 */
+.cod{background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:14px;padding:14px 16px;margin:12px 0}
+.codh{margin:0 0 2px;font-weight:800;font-size:17px;letter-spacing:-.2px}
+.codp{margin:0 0 10px;color:#475569;font-size:14px;line-height:1.45}
+.codb{display:block;width:100%;min-height:48px;border:0;border-radius:12px;background:#facc15;color:#0b1220;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.codb:disabled{background:#dcfce7;color:#166534;cursor:default}
+.codhr{border:0;border-top:1px solid #e2e8f0;margin:14px 0}
+.zf{display:grid;gap:8px}.zl{font-weight:700;font-size:14px}
+.zi{width:100%;min-height:46px;padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px}
+.zc{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:#334155}.zc input{width:20px;height:20px;margin:0;flex:0 0 auto}
+.zb{min-height:48px;border:2px solid #0b1220;border-radius:12px;background:#fff;color:#0b1220;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.zb:disabled{opacity:.6;cursor:default}
+.zn{margin:0;font-size:12px;color:#475569}.zm{margin:0;font-weight:700;font-size:14px}.zm.ok{color:#15803d}.zm.er{color:#b91c1c}
 </style>
 </head>
 <body>
 <header class="top">
  <div class="in">
   <div class="bar1"><a class="logo" href="/">Sprawdź<span>Kurs</span></a><span class="tag">kursy legalnych bukmacherów po podatku</span>
-   <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open>Kalkulator</a><a href="/wyszukiwarka.html">Wyszukiwarka</a><a href="/serie.html">Serie</a><a href="/metoda.html">O metodzie</a></nav>
+   <nav class="nav" aria-label="Sekcje"><a href="#mecze">Mecze</a><a href="#calc" data-open>Kalkulator</a><a href="/wyszukiwarka.html">Wyszukiwarka</a><a href="/serie.html">Serie</a><a href="/zaawansowany.html">Plus i Pro</a><a href="/metoda.html">O metodzie</a></nav>
    <span class="age" title="Tylko dla pełnoletnich">18+</span></div>
   <section class="hero" aria-live="polite">
     <h1 class="cth">Sprawdź, gdzie Twój kupon <span>wypłaci najwięcej</span></h1>
@@ -415,6 +428,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
     <div class="qs" role="group" aria-label="Szybka stawka"><button type="button" data-q="10">10</button><button type="button" data-q="30">30</button><button type="button" data-q="50">50</button><button type="button" data-q="100">100</button></div></div></div>
   <div class="slip" id="slip" hidden></div>
   <div class="whr" id="whr" hidden><label class="lb" for="where">Twój bukmacher (opcjonalnie): porównamy kupon z nim</label><select id="where"><option value="">Nie wybrano</option></select></div>
+  <div class="cod" id="cod" hidden></div>
   <details class="adv" id="adv" open><summary id="advs">Własny kurs i podatki</summary>
   <div class="row">
     <div><label class="lb" for="od">Kurs łączny</label><input id="od" type="number" inputmode="decimal" min="1.01" step="0.01" value="3.00"></div>
@@ -444,6 +458,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 <button class="sbar" id="bar" type="button"></button>
 <script src="/serie.js?v=20261206122623"></script>
 <script src="/alerty.js?v=20261206122623"></script>
+<script src="/zestawienie.js?v=20261210"></script>
 <script>
 {
 const BK={'sts.pl':'STS','efortuna.pl':'Fortuna','superbet.pl':'Superbet','betclic.pl':'Betclic','betfan.pl':'Betfan'};
@@ -600,7 +615,7 @@ function renderSlip(){
   $('clrslip').hidden=!(slip.length||extra.length);
   const s=+$('st').value||0;
   document.querySelectorAll('.qs [data-q]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.q===s)));
-  if(!DATA||!slip.length){window.updFix&&updFix();box.hidden=true;ul.hidden=true;$('slipempty').hidden=!!extra.length||!$('add').hidden;$('calch').textContent='Gdzie wypłacę najwięcej?';$('whr').hidden=true;$('st').closest('.stk').style.display=adv.open?'':'none';adv.setAttribute('data-solo','');adv.open=false;renderExbox();prevOrder='';bar.innerHTML='<span>Kliknij kurs — zobacz, gdzie wypłacisz najwięcej</span><b>Kupon ›</b>';return}
+  if(!DATA||!slip.length){window.updFix&&updFix();box.hidden=true;ul.hidden=true;$('slipempty').hidden=!!extra.length||!$('add').hidden;$('calch').textContent='Gdzie wypłacę najwięcej?';$('whr').hidden=true;$('st').closest('.stk').style.display=adv.open?'':'none';adv.setAttribute('data-solo','');adv.open=false;renderExbox();coDalej([],0);prevOrder='';bar.innerHTML='<span>Kliknij kurs — zobacz, gdzie wypłacisz najwięcej</span><b>Kupon ›</b>';return}
   if(adv.hasAttribute('data-solo')){adv.removeAttribute('data-solo');adv.open=false}
   $('slipempty').hidden=true;$('exbox').hidden=true;$('whr').hidden=false;$('st').closest('.stk').style.display='';$('bar').classList.remove('away');window.updFix&&updFix();$('clrslip').hidden=false;$('calch').textContent='Twój kupon: '+zm(slip.length);
   const books=my.length?my:BKS;
@@ -654,6 +669,7 @@ function renderSlip(){
   box.querySelectorAll('[data-btx]').forEach(e=>e.onchange=()=>{save('cm-btx',e.checked);promo();render()});
   $('howk').onclick=()=>{const p=$('howp');p.hidden=!p.hidden;$('howk').setAttribute('aria-expanded',String(!p.hidden))};
   if(hi&&($('od').value!==ok[0].k.toFixed(2)||$('od').dataset.raw!==String(ok[0].k))){$('od').value=ok[0].k.toFixed(2);$('od').dataset.raw=String(ok[0].k);calc();return}
+  coDalej(ok,s);
   bar.innerHTML='<span>Twój kupon: '+zd(slip.length)+(hi?' · najlepiej wypłaci <b>'+BK[ok[0].b]+'</b>':'')+'</span><b>'+(hi?zl(whi):'zobacz')+' ▲</b>';
 }
 
@@ -787,7 +803,25 @@ function qsearch(){const q=$('q').value.trim(),box=$('qres');
   box.innerHTML='<p class="qh">Kliknij typ, który masz na kuponie:</p>'+res.map((m,i)=>{const id=mid(m),cur=slip.find(x=>x.id===id);return '<div class="qr"><div class="qm">'+esc(m.h)+' – '+esc(m.a)+'</div><div class="qt">'+esc(m.l)+' · '+new Date(m.t).toLocaleString('pl-PL',{weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',timeZone:TZ})+'</div><div class="qb">'+['1','X','2'].map(o=>{const v=best(m,o);return '<button type="button" data-qi="'+i+'" data-qo="'+o+'" aria-pressed="'+(cur&&cur.o===o)+'"'+(v?'':' disabled')+'>'+o+'<b>'+(v?n2(v):'–')+'</b></button>'}).join('')+'</div></div>'}).join('');
   box.querySelectorAll('[data-qo]').forEach(b=>b.onclick=()=>{addPick(res[+b.dataset.qi],b.dataset.qo);addOpen=false;window.srchOff&&srchOff();$('q').blur();$('q').value='';qsearch();render();setTimeout(()=>{const k=document.querySelector('#slip .aud');if(k)k.scrollIntoView({block:'nearest',behavior:'smooth'})},60)})}
 /* Twoje typy: kupony zapisane w przeglądarce, wynik po meczach z public.sk_wyniki */
-function renderTypy(open){const el=$('typy');if(!load('cm-kupon',false)||!typy.length){el.hidden=true;return}
+/* Plan zapisów i powrotów (Daniel „buduj” 10.12): blok „Co dalej z tym kuponem?” pod wynikiem kuponu.
+   Za flagą ?zapisy=1 (zapamiętane w przeglądarce), wyłącza ?zapisy=0. Formularz e-mail wstawiany raz, żeby odświeżenie kursów nie kasowało wpisanego adresu. */
+{const q=location.search.match(/[?&]zapisy=([01])/);if(q)save('cm-zapisy',q[1]==='1')}
+function ZAP(){return load('cm-zapisy',false)}
+function coDalej(ok,s){const el=$('cod');if(!el)return;if(!ZAP()||!ok.length||!slip.length){el.hidden=true;return}
+  if(!el.dataset.on){el.dataset.on='1';
+    el.innerHTML='<p class="codh">Co dalej z tym kuponem?</p><p class="codp">Sprawdzimy go po meczach: wynik po podatku i ile wypłaciłby u pozostałych bukmacherów. Kupon zostaje tylko w Twojej przeglądarce.</p>'+
+      '<button type="button" class="codb" id="codsave">Zapisz kupon do sprawdzenia</button>'+
+      '<hr class="codhr"><p class="codh">Kursy na weekend po podatku</p><p class="codp">Co piątek o 12:00 jeden mail: mecze weekendu z największą różnicą wypłaty. Bez typów. Wypisujesz się jednym kliknięciem.</p>'+
+      (window.ZEST?ZEST.blok('cz'):'')+
+      '<hr class="codhr"><p class="codp" style="margin:0">Wszystkie kupony i wyniki w jednym miejscu? <a href="/zaawansowany.html">Plus od 9,99 zł/mc ›</a></p><p class="codp" style="margin:6px 0 0;font-size:12px">18+. Hazard może uzależniać. <a href="/limity.html">Ustaw limit wydatków</a></p>';
+    if(window.ZEST&&$('czf'))ZEST.formularz($('czf'),'kupon')}
+  el.hidden=false;
+  const ms=new Map(DATA.mecze.map(m=>[mid(m),m])),b=(where&&ok.some(r=>r.b===where))?where:ok[0].b,kk=slip.map(x=>x.id+':'+x.o).join(',')+'|'+s,jest=typy.some(t=>t.kk===kk),bt=$('codsave');
+  bt.disabled=jest;bt.textContent=jest?'✓ Zapisany w „Twoich typach”':'Zapisz kupon do sprawdzenia';
+  bt.onclick=()=>{if(typy.some(t=>t.kk===kk))return;
+    typy.unshift({id:Date.now(),kk,b,s,z:slip.map(x=>{const m=ms.get(x.id);return {f:m.f||'',h:m.h,a:m.a,t:m.t,o:x.o,k:kv(m,x.o,b)||null}}),ko:Object.fromEntries(ok.map(r=>[r.b,r.k]))});
+    typy=typy.slice(0,30);save('cm-typy',typy);window.skRuch&&skRuch('typ_zapisz',{gdzie:'co_dalej'});renderTypy(true);coDalej(ok,s);toast('Zapisane w <b>Twoich typach</b>. Po meczach pokażemy wynik.')}}
+function renderTypy(open){const el=$('typy');if(!(load('cm-kupon',false)||ZAP())||!typy.length){el.hidden=true;return}
   el.hidden=false;if(open)el.open=true;$('typys').textContent='Twoje typy ('+typy.length+')';
   $('typyl').innerHTML=typy.map(t=>{const rs=t.z.map(z=>wyn[z.f]),won=t.z.every((z,i)=>rs[i]&&hit(z.o,rs[i])),lost=t.z.some((z,i)=>rs[i]&&!hit(z.o,rs[i])),wait=t.z.filter((z,i)=>!rs[i]).length,k=t.z.reduce((a,z)=>a*(z.k||0),1);
     const pay=b=>payout(t.s,t.ko[b]||0,b),worst=Object.keys(t.ko).sort((a,b)=>pay(a)-pay(b))[0],best=Object.keys(t.ko).sort((a,b)=>pay(b)-pay(a))[0];
