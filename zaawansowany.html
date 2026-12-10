@@ -46,7 +46,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
 .st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}.st.p{background:#fef3c7;color:#92400e}.st.j{background:#dcfce7;color:#166534}
 form{display:grid;gap:10px;margin-top:6px}label.e{font-weight:700;font-size:15px}
 input[type=email]{width:100%;min-height:48px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px}
-.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#334155}.ck input{width:22px;height:22px;margin:1px 0 0;flex:0 0 auto}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#334155}.ck.dk{background:#fefce8;border:1px solid #fde68a;border-radius:10px;padding:10px 12px}.ck input{width:22px;height:22px;margin:1px 0 0;flex:0 0 auto}
 button.go{min-height:52px;border:0;border-radius:12px;background:var(--y);color:var(--nav);font:inherit;font-weight:800;font-size:17px;cursor:pointer}button.go:disabled{opacity:.6;cursor:default}
 main.wide,.top .in,footer .in{max-width:1040px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:10px}.col{border:1px solid var(--line);border-radius:14px;padding:12px 14px}.col.pro{border:2px solid var(--nav)}.col h2{font-size:18px}.pz{background:var(--y);color:var(--nav);border-radius:6px;padding:0 6px;font-size:15px;white-space:nowrap}.alw{margin-top:16px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:12px 14px}.alw h2{font-size:18px}
 .cols.c3{grid-template-columns:1fr 1fr 1fr}@media(max-width:900px){.cols.c3{grid-template-columns:1fr}}@media(max-width:700px){.cols{grid-template-columns:1fr}}
@@ -74,6 +74,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:700
   <p>Wybierz pakiet i zostaw e-mail. Napiszemy raz, gdy ruszy. Bez płatności i bez zobowiązań.</p>
   <form id="f" novalidate>
    <fieldset><legend>Który pakiet Cię interesuje?</legend><label class="pl"><input type="radio" name="pk" value="plus"><span><b>Plus</b>, 9,99 zł/mc: alerty bez limitu, dziennik i eksport kuponów</span></label><label class="pl"><input type="radio" name="pk" value="pro"><span><b>Pro</b>, 29 zł/mc: wszystko z Plus, składy, wyniki na żywo, statystyki rynków, CLV</span></label></fieldset>
+   <label class="ck dk"><input type="checkbox" id="dk"><span><b>Zapłacę za wybrany pakiet, gdy ruszy.</b> To tylko deklaracja: teraz nic nie płacisz i nic Cię nie zobowiązuje. Dzięki niej wiemy, który pakiet budować najpierw.</span></label>
    <label class="e" for="em">Twój e-mail</label>
    <input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="np. jan@poczta.pl">
    <label class="ck"><input type="checkbox" id="z1" required><span>Zgadzam się, żeby Daniel Giza (SprawdźKurs) przechowywał mój e-mail, aby jednorazowo poinformować mnie o uruchomieniu wybranego pakietu. Zgodę mogę wycofać w każdej chwili, pisząc na <a href="mailto:kontakt@sprawdzkurs.pl">kontakt@sprawdzkurs.pl</a>. Szczegóły w <a href="/prywatnosc.html#zapisy">polityce prywatności</a>.</span></label>
@@ -97,8 +98,8 @@ f.addEventListener('submit',e=>{e.preventDefault();const em=$('em').value.trim()
  const pk=(f.querySelector('input[name=pk]:checked')||{}).value;if(!pk){msg.className='msg er';msg.textContent='Wybierz pakiet: Plus albo Pro.';return}
  if(!$('z1').checked||!$('z2').checked){msg.className='msg er';msg.textContent='Zaznacz obie zgody, żeby się zapisać.';return}
  $('go').disabled=true;msg.textContent='Zapisuję…';
- fetch('https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/zapis_zaawansowany',{method:'POST',headers:{apikey:'sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw','Content-Type':'application/json'},body:JSON.stringify({p_email:em,p_plan:pk})})
- .then(r=>r.ok?r.json():Promise.reject(r.status)).then(v=>{if(window.skRuch&&v!=='juz')skRuch('zapis_zaawansowany',{plan:pk});msg.className='msg ok';msg.textContent=v==='juz'?'Ten e-mail jest już zapisany. Dziękujemy.':v==='zmiana'?'Zmieniliśmy Twój wybór pakietu. Dziękujemy.':'Zapisane. Napiszemy raz, gdy pakiet ruszy.';f.querySelectorAll('input').forEach(i=>i.disabled=true)})
+ fetch('https://ovtdvigcacwtzvafujst.supabase.co/rest/v1/rpc/zapis_zaawansowany',{method:'POST',headers:{apikey:'sb_publishable_HC24eiWrHcgfdU69__nsow_rYltQECw','Content-Type':'application/json'},body:JSON.stringify({p_email:em,p_plan:pk,p_dekl:$('dk').checked})})
+ .then(r=>r.ok?r.json():Promise.reject(r.status)).then(v=>{if(window.skRuch&&v!=='juz'){skRuch('zapis_zaawansowany',{plan:pk});if($('dk').checked)skRuch('zaaw_deklaracja',{plan:pk})}msg.className='msg ok';msg.textContent=v==='juz'?'Ten e-mail jest już zapisany. Dziękujemy.':v==='zmiana'?'Zmieniliśmy Twój wybór pakietu. Dziękujemy.':$('dk').checked?'Zapisane razem z deklaracją. Napiszemy raz, gdy pakiet ruszy. Dziękujemy.':'Zapisane. Napiszemy raz, gdy pakiet ruszy.';f.querySelectorAll('input').forEach(i=>i.disabled=true)})
  .catch(()=>{$('go').disabled=false;msg.className='msg er';msg.textContent='Nie udało się zapisać. Spróbuj za chwilę.'})})})();
 </script>
 <script src="/ruch.js?v=20261206" defer></script>
