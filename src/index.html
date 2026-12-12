@@ -196,6 +196,8 @@ select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.acts .btn{margin:0}
 .btn{font-size:13.5px;font-weight:700;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--ink);background:#fff;cursor:pointer;margin:6px 6px 0 0}
 .add{margin:0 0 14px}
+/* 12.12: bez modułu „własny kupon” (flaga) nadal musi być widoczna droga do kolejnego meczu */
+.addlist{display:flex;width:100%;min-height:52px;align-items:center;justify-content:center;border:2px dashed #16a34a;border-radius:12px;background:#f0fdf4;color:#15803d;font:inherit;font-weight:800;font-size:16px;margin:0 0 14px;cursor:pointer}.addlist[hidden]{display:none!important}
 .add select{width:100%;min-height:44px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .pres{font-size:13.5px;margin-top:8px}.pres p{margin:0 0 4px}.pres ul{margin:4px 0 0;padding-left:18px;color:#92400e}
 .xw{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;font-size:14px;line-height:1.4}.xck{padding:8px 10px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12}.xsv{margin-top:10px;padding:10px;border-radius:12px;background:#ecfdf5}.xsv p{margin:0 0 8px;font-size:14px}
@@ -410,6 +412,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:18px 0 10px;marg
   <div class="empty" id="slipempty"><p>Dodaj mecze ze swojego kuponu: kliknij kurs przy meczu na liście. Porównamy wypłatę u wszystkich bukmacherów.</p><button type="button" class="emb" id="emgo">Wybierz mecze z listy ↓</button></div><div class="exbox" id="exbox" hidden></div>
   <div id="slipx" hidden></div>
   <ul class="sl" id="slipl" hidden></ul>
+  <button type="button" class="addlist" id="addlist" hidden>+ Dodaj kolejny mecz z listy</button>
   <div class="stk"><label class="lb" for="st">Stawka (zł): wpisz własną albo kliknij kwotę</label>
    <div class="stkr"><input id="st" type="number" inputmode="decimal" min="1" step="1" value="30">
     <div class="qs" role="group" aria-label="Szybka stawka"><button type="button" data-q="10">10</button><button type="button" data-q="30">30</button><button type="button" data-q="50">50</button><button type="button" data-q="100">100</button></div></div></div>
@@ -589,7 +592,7 @@ const zd=n=>n+' '+(n===1?'zdarzenie':(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?'z
 let prevOrder='',flashT=0;
 function renderSlip(){
   const box=$('slip'),bar=$('bar'),ul=$('slipl'),adv=$('adv');
-  $('add').classList.toggle('mini',slip.length>0&&!addOpen);$('addh').hidden=slip.length!==1;
+  $('add').classList.toggle('mini',slip.length>0&&!addOpen);$('addh').hidden=slip.length!==1;$('addlist').hidden=!slip.length||!$('add').hidden;
   {const ad=$('add'),u=$('slipl');if(slip.length){if(ad.previousElementSibling!==u)u.after(ad)}else if(ad.previousElementSibling!==$('typy'))$('typy').after(ad)}
   {const live=new Set(slip.map(x=>x.id+'|'+x.o));let ch=false;for(const k of Object.keys(dod)){const r=k.slice(k.indexOf('|')+1);if(!live.has(r)){delete dod[k];ch=true}}if(ch)save('cm-dod',dod)}
   const ms=DATA?new Map(DATA.mecze.map(m=>[mid(m),m])):new Map();
@@ -797,7 +800,7 @@ function renderTypy(open){const el=$('typy');if(!load('cm-kupon',false)||!typy.l
 function fetchWyniki(){const ids=[...new Set(typy.flatMap(t=>t.z).filter(z=>z.f&&!wyn[z.f]&&Date.now()-new Date(z.t)>105*6e4).map(z=>z.f))].slice(0,20);if(!ids.length)return;
   fetch(API.replace('sk_dane','sk_wyniki'),{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({ids})}).then(r=>r.ok?r.json():{}).then(w=>{Object.assign(wyn,w||{});save('cm-wyn',wyn);renderTypy()}).catch(()=>{})}
 /* Moduł „własny kupon” za flagą do bramki 13.12: włącza ?kupon=1 (zapamiętane w przeglądarce), wyłącza ?kupon=0 */
-{const q=location.search.match(/[?&]kupon=([01])/);if(q)save('cm-kupon',q[1]==='1');$('add').hidden=!load('cm-kupon',false)}
+{const q=location.search.match(/[?&]kupon=([01])/);if(q)save('cm-kupon',q[1]==='1');$('add').hidden=!load('cm-kupon',false);$('addlist').hidden=!slip.length||!$('add').hidden}
 /* telefon (5.12, Daniel): jeden komplet przycisków. Pasek z „Porównaj kursy” i „Sprawdź kupon” jest przypięty na dole od pierwszego ekranu,
    dopóki gracz nie dojdzie do listy meczów; potem jego miejsce zajmuje pasek „Kupon”. Na komputerze zostają przyciski w banerze. */
 {const cf=$('ctafix'),mm=$('mecze');let raf=0;window.updFix=()=>{const top=mm?mm.getBoundingClientRect().top:0,on=innerWidth<=700&&!slip.length&&top>innerHeight*0.55&&!$('side').classList.contains('open');cf.classList.toggle('on',on);cf.setAttribute('aria-hidden',String(!on));cf.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1);$('bar').classList.toggle('away',on||(!slip.length&&top>innerHeight*0.55))};
@@ -810,6 +813,7 @@ const SHOW_EX=false;function renderExbox(){const el=$('exbox'),c=HEX[0];if(!c||!
 $('pastego').onclick=()=>{$('paste').open=true;$('ptxt').focus();$('paste').scrollIntoView({block:'nearest'})};$('shot').addEventListener('change',()=>{$('paste').open=true});document.querySelector('label.pbig[for=shot]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('shot').click()}});
 $('adv').addEventListener('toggle',()=>{if(!slip.length)$('st').closest('.stk').style.display=$('adv').open?'':'none'});
 $('emgo').onclick=()=>{sheet(false);const m=document.querySelector('#list .m'),t=m||$('mecze');if(!t)return;const tb=document.querySelector('.tools'),off=(tb?tb.offsetHeight:0)+16,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-off),behavior:rm?'auto':'smooth'});if(!m)return;const os=[...document.querySelectorAll('#list .m')].slice(0,3).flatMap(x=>[...x.querySelectorAll('.odd')]);os.forEach(o=>{o.classList.remove('pick');void o.offsetWidth;o.classList.add('pick')});setTimeout(()=>os.forEach(o=>o.classList.remove('pick')),2600)},innerWidth<=980?250:0)};
+$('addlist').onclick=()=>$('emgo').onclick();
 $('addmore').onclick=()=>{addOpen=true;$('add').classList.remove('mini');$('q').focus();$('q').scrollIntoView({block:'center',behavior:'smooth'})};
 setTimeout(()=>{renderTypy();fetchWyniki()},0);
 addEventListener('pageshow',e=>{if(e.persisted){dod=load('cm-dod',{});calc()}});
